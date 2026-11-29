@@ -56,7 +56,7 @@ function getTableList(
   file: ProcessFile,
   tableRefList: React.RefObject<Map<Blind, ProcessTableRefHandler>>
 ) {
-  return map.entries().map(([blindType, lineList]) => {
+  return [...map].map(([blindType, lineList]) => {
     return (
       <Suspense
         fallback={TableFallBack(blindType)}

@@ -1,9 +1,6 @@
 import { getProcessPageTableColumnDef } from '@/components/processPageForm/columnDef'
 import { ProcessTableRefHandler } from '@/components/processPageForm/ProcessPageForm'
-import {
-  ProcessPageTableColumn,
-  ProcessPageTableFeatures
-} from '@/components/processPageForm/ProcessPageTableUtility'
+import { ProcessPageTableFeatures } from '@/components/processPageForm/ProcessPageTableUtility'
 import { Marker, MarkerContent } from '@/components/ui/marker'
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 import {
@@ -67,8 +64,6 @@ function ProcessPageTable(props: Props) {
 
   const headerList = getTableHeader(table)
   const bodyList = getTableBody(table)
-
-  console.log(headerList)
 
   return (
     <div className="flex flex-col w-full gap-8">
