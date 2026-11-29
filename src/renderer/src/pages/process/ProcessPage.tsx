@@ -6,6 +6,7 @@ import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 import ProcessPageForm from '@/components/processPageForm/ProcessPageForm'
+import ProcessPageSubmitSheet from '@/components/processPageSubmitSheet/ProcessPageSubmitSheet'
 
 /**
  *
@@ -18,7 +19,7 @@ import ProcessPageForm from '@/components/processPageForm/ProcessPageForm'
  */
 function ProcessPage() {
   const { fileId } = useParams({ from: '/process/$fileId' })
-  const { data, isPending, isLoading, isError, error } = useProcessFile(fileId)
+  const { data: file, isPending, isLoading, isError, error } = useProcessFile(fileId)
 
   const [isSheetOpen, setIsSheetOpen] = useState(false)
 
@@ -39,7 +40,7 @@ function ProcessPage() {
     )
 
   function startProcess(windowTableEntryList: WindowTableEntry[]) {
-    setSubmitData(windowTableEntryList)
+    setSubmitData([...windowTableEntryList])
     setIsSheetOpen(true)
   }
 
@@ -50,8 +51,13 @@ function ProcessPage() {
   return (
     <div className="w-full h-full flex flex-col p-6 gap-8 items-center">
       <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-        <ProcessPageHeader file={data} />
-        <ProcessPageForm file={data} startProcess={startProcess} />
+        <ProcessPageHeader file={file} />
+        <ProcessPageForm file={file} startProcess={startProcess} />
+        <ProcessPageSubmitSheet
+          closeSheet={closeSheet}
+          windowTableEntryList={submitData}
+          file={file}
+        />
       </Sheet>
     </div>
   )

@@ -19,7 +19,7 @@ export type ProcessTableRefHandler = {
 }
 
 function ProcessPageForm(props: Props) {
-  const { file } = props
+  const { file, startProcess } = props
   const tableRefList = useRef<Map<Blind, ProcessTableRefHandler>>(new Map())
 
   const map = mapProcessFileLineListToBlindType(file)
@@ -30,7 +30,7 @@ function ProcessPageForm(props: Props) {
     tableRefList.current.forEach((handle) => {
       data.push(...handle.getData())
     })
-    console.log(data)
+    startProcess(data)
   }
 
   const tableList = getTableList(map, file, tableRefList)
