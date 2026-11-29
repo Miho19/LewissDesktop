@@ -10,8 +10,13 @@ function CustomerFieldSet(props: Props) {
   const { customer } = file
 
   return (
-    <FieldSet>
+    <FieldSet className="flex flex-col gap-8">
       <FieldLegend>Customer</FieldLegend>
+
+      <Field>
+        <FieldLabel htmlFor="customerName">Full Name</FieldLabel>
+        <Input id="customerName" name="customerName" value={customer.name} />
+      </Field>
 
       <Field>
         <FieldLabel htmlFor="customerName">Full Name</FieldLabel>
