@@ -36,7 +36,7 @@ function ConsultantFileList(props: Props) {
 
   function onRowClickHandler(fileId: string) {
     navigate({
-      from: '/consultant/$consultantName/project/$projectId',
+      to: '/consultant/$consultantName/project/$projectId',
       params: { consultantName: consultantName, projectId: fileId }
     })
   }

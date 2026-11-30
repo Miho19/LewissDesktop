@@ -56,7 +56,7 @@ function SearchInvoiceTable() {
   }
 
   function rowOnClickHandler(fileId: string) {
-    navigate({ from: '/process/$fileId', params: { fileId: fileId } })
+    navigate({ to: '/process/$fileId', params: { fileId: fileId } })
   }
 
   return (
