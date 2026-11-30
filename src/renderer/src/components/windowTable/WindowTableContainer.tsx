@@ -10,6 +10,7 @@ import { WindowDisplay } from '@shared/types/WindowDisplay.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { Suspense, useState } from 'react'
 import { toast } from 'sonner'
+import { Customer } from '@shared/types/worksheet/Customer.types'
 
 type Props = {
   file: ProjectFile
@@ -44,6 +45,12 @@ function WindowTableContainer(props: Props) {
 
   const windowTableFormList = getWindowTableFormList(map, file, openSheet)
 
+  const customer: Customer = {
+    customerName: file.name,
+    reference: file.reference,
+    salesConsultant: file.salesConsultant
+  }
+
   return (
     <div className="w-full h-full flex flex-col gap-8">
       <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
@@ -52,7 +59,7 @@ function WindowTableContainer(props: Props) {
           windowTableEntryList={submitData}
           showToast={toastWindowTableForm}
           closeSheet={closeSheet}
-          file={file}
+          customer={customer}
         />
       </Sheet>
     </div>

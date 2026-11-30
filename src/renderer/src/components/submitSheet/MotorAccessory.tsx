@@ -1,18 +1,24 @@
-import { SubmitSheetErrorObject, SubmitSheetInputValue } from '@/components/submitSheet/SubmitSheet'
 import { FieldSet, FieldLegend, Field, FieldLabel, FieldDescription } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Blind } from '@shared/types/blind/blind.types'
+import {
+  isProcessSheetInputValueKinetics,
+  ProcessSheetErrorObject,
+  ProcessSheetInputValue
+} from '@shared/types/process/SubmitSheet.types'
 import { ChangeEvent } from 'react'
 
 type Props = {
   blindType: Blind
-  value: SubmitSheetInputValue
+  value: ProcessSheetInputValue
   onInputChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
-  errorObject: SubmitSheetErrorObject
+  errorObject: ProcessSheetErrorObject
 }
 
 function MotorAccessory(props: Props) {
-  const fields = getMotorFields(props)
+  const { blindType, value, onInputChange, errorObject } = props
+
+  const fields = getMotorFields(blindType, value, onInputChange, errorObject)
 
   return (
     <FieldSet className="w-full">
@@ -22,9 +28,12 @@ function MotorAccessory(props: Props) {
   )
 }
 
-function getMotorFields(props: Props) {
-  const { blindType } = props
-
+function getMotorFields(
+  blindType: Blind,
+  value: ProcessSheetInputValue,
+  onInputChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void,
+  errorObject: ProcessSheetErrorObject
+) {
   switch (blindType) {
     case 'Kinetics 10mm Cellular Blind':
     case 'Kinetics 20mm Cellular Blind':
@@ -32,13 +41,20 @@ function getMotorFields(props: Props) {
     case 'Kinetics Light Filtering Roller Blind':
     case 'Kinetics Sunscreen Roller Blind':
     case 'Kinetics Mikronwood 50mm Venetian':
-      return kineticsFieldSet(props)
+      return kineticsFieldSet(value, onInputChange, errorObject)
     default:
       return <p>Not implemented yet</p>
   }
 }
 
-function kineticsFieldSet({ value, onInputChange, errorObject }: Props) {
+function kineticsFieldSet(
+  value: ProcessSheetInputValue,
+  onInputChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void,
+  errorObject: ProcessSheetErrorObject
+) {
+  if (!isProcessSheetInputValueKinetics(value))
+    throw new Error('incorrect process sheet input value type for Kinetics')
+
   return (
     <>
       <Field data-invalid={!!errorObject.remote.isError}>

@@ -9,6 +9,8 @@ export const LewissVenetianBlindOptions = [
 
 export const KineticsVenetianBlindOptions = ['Kinetics Mikronwood 50mm Venetian'] as const
 
+export type KineticsMikronwood = (typeof KineticsVenetianBlindOptions)[number]
+
 export const VenetianBlindOptions = [...LewissVenetianBlindOptions, ...KineticsVenetianBlindOptions]
 
 export type VenetianBlind = (typeof VenetianBlindOptions)[number]

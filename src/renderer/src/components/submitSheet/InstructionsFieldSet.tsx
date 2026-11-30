@@ -1,10 +1,10 @@
-import { SubmitSheetInputValue } from '@/components/submitSheet/SubmitSheet'
-import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
+import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
+import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { ChangeEvent } from 'react'
 
 type Props = {
-  value: SubmitSheetInputValue
+  value: ProcessSheetInputValue
   onInputChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
 }
 
@@ -14,14 +14,25 @@ function InstructionsFieldSet(props: Props) {
   return (
     <FieldSet className="w-full">
       <FieldLegend>Special Instructions</FieldLegend>
-      <FieldDescription>Instructions will be placed on PDF</FieldDescription>
-      <Field>
-        <FieldLabel htmlFor="instructions">Factory Instructions</FieldLabel>
-        <Textarea
-          id="instructions"
-          name="instructions"
 
-          value={value.instructions}
+      <Field>
+        <FieldLabel htmlFor="factoryInstructions">Factory Instructions</FieldLabel>
+        <Textarea
+          id="factoryInstructions"
+          name="factoryInstructions"
+          value={value.factoryInstructions}
+          onChange={onInputChange}
+          rows={5}
+          cols={40}
+        />
+      </Field>
+
+      <Field>
+        <FieldLabel htmlFor="installInstructions">Install Instructions</FieldLabel>
+        <Textarea
+          id="installInstructions"
+          name="installInstructions"
+          value={value.installInstructions}
           onChange={onInputChange}
           rows={5}
           cols={40}

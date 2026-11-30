@@ -1,4 +1,3 @@
-import { SubmitSheetErrorObject, SubmitSheetInputValue } from '@/components/submitSheet/SubmitSheet'
 import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'
@@ -13,15 +12,19 @@ import {
 import { Skeleton } from '@/components/ui/skeleton'
 import useStaffList from '@/hook/useStaffList'
 import { capitalise } from '@/utility/general/capitalise'
+import {
+  ProcessSheetErrorObject,
+  ProcessSheetInputValue
+} from '@shared/types/process/SubmitSheet.types'
 import { ChangeEvent } from 'react'
 import { toast } from 'sonner'
 
 type Props = {
-  value: SubmitSheetInputValue
+  value: ProcessSheetInputValue
   onInputChange: (event: ChangeEvent<HTMLInputElement>) => void
   referenceOnChange: (newValue: string) => void
-  errorObject: SubmitSheetErrorObject
-  onSelectChange: (inputName: keyof SubmitSheetErrorObject, value: string) => void
+  errorObject: ProcessSheetErrorObject
+  onSelectChange: (inputName: keyof ProcessSheetErrorObject, value: string) => void
 }
 
 function CustomerFieldSet(props: Props) {
