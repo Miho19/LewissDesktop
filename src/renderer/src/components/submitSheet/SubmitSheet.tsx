@@ -1,4 +1,5 @@
 import CustomerFieldSet from '@/components/submitSheet/CustomerFieldSet'
+import { processSheetIsError } from '@/components/submitSheet/errorCheck'
 import InstructionsFieldSet from '@/components/submitSheet/InstructionsFieldSet'
 import MotorAccessory from '@/components/submitSheet/MotorAccessory'
 
@@ -119,6 +120,7 @@ function SubmitSheet(props: Props) {
 
   async function onSubmitHandler(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
+
     if (isSubmitPending) return
 
     if (page !== 2) {
@@ -128,7 +130,12 @@ function SubmitSheet(props: Props) {
 
     try {
       setIsSubmitPending(true)
-      console.log(value)
+
+      if (processSheetIsError(blindType, value, setError)) {
+        return
+      }
+
+      // preprocess
     } catch (error) {
       console.error(error)
       return
@@ -242,3 +249,65 @@ function SheetContentEmpty() {
 }
 
 export default SubmitSheet
+
+// const preProcessedList = preProcessAsync(windowTableEntryList, file)
+// const tableEntryList = preProcessedList.map((wt) => wt.tableEntry)
+
+// const worksheetCost = await kineticsGetWorksheetCostAsync(tableEntryList, remote, charger, smartHub)
+
+// if (typeof worksheetCost === 'undefined') {
+//   showToast('worksheet cost returned undefined', 'error')
+//   closeSheet()
+//   return
+// }
+
+// const worksheet: Worksheet = {
+//   blindType,
+//   customer,
+//   worksheetCost,
+//   tableEntryList: tableEntryList,
+//   instructions: value.instructions
+// }
+
+// // manual edit of reference here
+
+// const oldRef = worksheet.customer.reference
+// const newRef = `${oldRef.slice(0, 5)}-${oldRef.slice(5)}`
+
+// worksheet.customer.reference = newRef
+
+// const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)
+
+// if (!uploadWorksheetResponse.ok) {
+//   showToast(uploadWorksheetResponse.error, 'error')
+//   closeSheet()
+//   return
+// }
+
+// const pdfResponse = await createWorksheetPDF(worksheet)
+
+// const pdfToSharePointResponse = await uploadWorksheetPDFToSharePoint(worksheet, pdfResponse)
+// if (!pdfToSharePointResponse.ok) {
+//   showToast(pdfToSharePointResponse.error, 'error')
+//   closeSheet()
+//   return
+// }
+
+// const writeToOrderResponse = await uploadWorksheetPDFToOrder(worksheet, pdfResponse)
+// if (!writeToOrderResponse.ok) {
+//   showToast(writeToOrderResponse.error, 'error')
+//   closeSheet()
+//   return
+// }
+
+// const writeToPendingResponse = await uploadWorksheetPDFToPending(worksheet, pdfResponse)
+// if (!writeToPendingResponse.ok) {
+//   showToast(writeToPendingResponse.error, 'error')
+//   closeSheet()
+//   return
+// }
+
+// await openWorksheetPDF(worksheet, pdfResponse)
+// showToast('PDF created', 'success')
+
+// closeSheet()

@@ -6,10 +6,10 @@ import {
   ProcessSheetInputValue
 } from '@shared/types/process/SubmitSheet.types'
 
-export function processSheetErrorCheck(
+export function processSheetIsError(
   blindType: Blind,
   values: ProcessSheetInputValue,
-  setError: (inputName: keyof ProcessSheetErrorObject, message: string) => void
+  setError: (inputName: keyof ProcessSheetErrorObject, message: string, pageNumber: number) => void
 ) {
   const errorCheckFn = map[blindType]
   if (typeof errorCheckFn === 'undefined')
