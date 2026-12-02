@@ -35,7 +35,7 @@ import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { Customer } from '@shared/types/worksheet/Customer.types'
 import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
-import { ChangeEvent, useEffect, useState } from 'react'
+import { ChangeEvent, useEffect, useRef, useState } from 'react'
 
 type Props = {
   windowTableEntryList: WindowTableEntry[]
@@ -97,6 +97,9 @@ function getInitialErrorObject(blindType: Blind): ProcessSheetErrorObject {
 function SubmitSheet(props: Props) {
   const { windowTableEntryList, showToast, closeSheet, customer } = props
 
+  const [isSubmitPending, setIsSubmitPending] = useState(false)
+  const isSubmitPendingRef = useRef(false)
+
   const blindType: Blind =
     windowTableEntryList.length === 0
       ? 'Kinetics 10mm Cellular Blind'
@@ -105,8 +108,6 @@ function SubmitSheet(props: Props) {
   const [value, setValue] = useState<ProcessSheetInputValue>(() =>
     getInitialInputValue(blindType, customer)
   )
-
-  const [isSubmitPending, setIsSubmitPending] = useState(false)
 
   const [page, setPage] = useState<number>(0)
 
@@ -122,6 +123,7 @@ function SubmitSheet(props: Props) {
     event.preventDefault()
 
     if (isSubmitPending) return
+    if (isSubmitPendingRef.current) return
 
     if (page !== 2) {
       setPage((prev) => prev + 1)
@@ -130,18 +132,19 @@ function SubmitSheet(props: Props) {
 
     try {
       setIsSubmitPending(true)
+      isSubmitPendingRef.current = true
 
-      if (processSheetIsError(blindType, value, setError)) {
-        return
-      }
+      if (processSheetIsError(blindType, value, setError)) return
 
       // preprocess
+
+      closeSheet()
     } catch (error) {
       console.error(error)
       return
     } finally {
       setIsSubmitPending(false)
-      closeSheet()
+      isSubmitPendingRef.current = false
     }
   }
 

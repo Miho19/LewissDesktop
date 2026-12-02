@@ -21,11 +21,13 @@ export function kineticsProcessSheetInputValueIsError(
     salesConsultant: values.salesConsultant
   }
 
-  if (!isCustomerValid(customer, setError)) return false
+  if (!isCustomerValid(customer, setError)) return true
 
   const { remote, charger, smartHub } = values
 
   if (!isMotorAccessoryValid(remote, charger, smartHub, setError)) return true
+
+  return false
 }
 
 function isCustomerValid(
@@ -56,22 +58,20 @@ function isMotorAccessoryValid(
   smartHub: number,
   setError: (inputName: keyof ProcessSheetErrorObject, message: string, pageNumber: number) => void
 ) {
-  let errorFound = false
-
   if (remote < 0) {
-    setError('remote', 'Must be a positive number')
-    errorFound = true
+    setError('remote', 'Must be a positive number', MOTOR_ACCESSORIES_PAGE_NUMBER)
+    return false
   }
 
   if (charger < 0) {
-    setError('charger', 'Must be a positive number')
-    errorFound = true
+    setError('charger', 'Must be a positive number', MOTOR_ACCESSORIES_PAGE_NUMBER)
+    return false
   }
 
   if (smartHub < 0) {
-    setError('smartHub', 'Must be a positive number')
-    errorFound = true
+    setError('smartHub', 'Must be a positive number', MOTOR_ACCESSORIES_PAGE_NUMBER)
+    return false
   }
 
-  return !errorFound
+  return true
 }
