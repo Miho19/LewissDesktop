@@ -10,13 +10,7 @@ import {
 } from '@/components/windowTable/utility/columnDefinitions/venetian'
 import { SantaFeShutterWindowTableColumnDefinition } from '@/components/windowTable/utility/columnDefinitions/santaFeShutter'
 import { capitalise } from '@/utility/general/capitalise'
-import { SelectGroup, SelectItem, SelectLabel } from '@/components/ui/select'
-import {
-  KineticsRollerBracketColourOption,
-  KineticsRollerBracketSizeOption,
-  KineticsRollerConnectedBracketColourOption,
-  KineticsRollerConnectedBracketOption
-} from '@shared/types/spec/kineticsRoller.types'
+import { SelectItem } from '@/components/ui/select'
 
 export * from './kineticsCellular'
 export * from './kineticsRoller'
@@ -66,54 +60,4 @@ export function getSelectItemList(blindType: Blind, arr: readonly string[]) {
         {option}
       </SelectItem>
     ))
-}
-
-export function getKineticsRollerBracketSelectItemList(blindType: Blind) {
-  const bracketColour = KineticsRollerBracketColourOption.map((colour) => capitalise(colour))
-  const bracketSize = KineticsRollerBracketSizeOption.map((size) => capitalise(size))
-
-  const output: React.JSX.Element[] = []
-
-  for (const colour of bracketColour) {
-    output.push(
-      <SelectGroup key={`${blindType} bracket ${colour}`}>
-        <SelectLabel>{colour}</SelectLabel>
-        {bracketSize.map((size) => (
-          <SelectItem value={getBracket(size, colour)} key={`${blindType} ${size} ${colour}`}>
-            {getBracket(size, colour)}
-          </SelectItem>
-        ))}
-      </SelectGroup>
-    )
-  }
-
-  const connectedBracketColour = KineticsRollerConnectedBracketColourOption.map((colour) =>
-    capitalise(colour)
-  )
-
-  const connectedBracketOption = KineticsRollerConnectedBracketOption.map((option) =>
-    capitalise(option)
-  )
-
-  for (const option of connectedBracketOption) {
-    output.push(
-      <SelectGroup key={`${blindType} connected bracket ${option}`}>
-        <SelectLabel>{option}</SelectLabel>
-        {connectedBracketColour.map((colour) => (
-          <SelectItem
-            value={getBracket(option, colour)}
-            key={`${blindType} ${option} ${colour} connected`}
-          >
-            {getBracket(option, colour)}
-          </SelectItem>
-        ))}
-      </SelectGroup>
-    )
-  }
-
-  return output
-}
-
-function getBracket(size: string, colour: string) {
-  return `${size} - ${colour}`
 }
