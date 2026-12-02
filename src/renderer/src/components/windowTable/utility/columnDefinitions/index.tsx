@@ -10,13 +10,7 @@ import {
 } from '@/components/windowTable/utility/columnDefinitions/venetian'
 import { SantaFeShutterWindowTableColumnDefinition } from '@/components/windowTable/utility/columnDefinitions/santaFeShutter'
 import { capitalise } from '@/utility/general/capitalise'
-import { SelectGroup, SelectItem, SelectLabel } from '@/components/ui/select'
-import {
-  KineticsRollerBracketColourOption,
-  KineticsRollerBracketSizeOption,
-  KineticsRollerConnectedBracketColourOption,
-  KineticsRollerConnectedBracketOption
-} from '@shared/types/spec/kineticsRoller.types'
+import { SelectItem } from '@/components/ui/select'
 
 export * from './kineticsCellular'
 export * from './kineticsRoller'
