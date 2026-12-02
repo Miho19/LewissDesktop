@@ -45,3 +45,22 @@ export const KineticsRollerBracketSizeOption = [
 
 export const KineticsRollerConnectedBracketOption = ['inline', 'intermediate'] as const
 export const KineticsRollerConnectedBracketColourOption = ['white', 'black'] as const
+
+export const KineticsRollerBottomRailOption = ['round', 'oval', 'flat bottom'] as const
+
+export const KineticsRollerBottomRailColourOption = [
+  'pearl white',
+  'ivory',
+  'canvas cloth',
+  'champagne',
+  'bright rilver',
+  'pewter',
+  'spice',
+  'cocoa',
+  'electric cow',
+  'black',
+  'anodised'
+]
+
+export const KineticsRollerDeluxeBottomRailOption = ['deluxe'] as const
+export const KineticsRollerDeluxeBottomRailColourOption = ['anodised', 'white', 'black'] as const

@@ -1,18 +1,29 @@
-import {
-  getKineticsRollerBracketSelectItemList,
-  getSelectItemList
-} from '@/components/windowTable/utility/columnDefinitions'
+import { SelectGroup, SelectItem, SelectLabel } from '@/components/ui/select'
+import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions'
 import { windowTableColumnBase } from '@/components/windowTable/utility/columnDefinitions/defaultDefinition'
 import EditableCell from '@/components/windowTable/utility/columnDefinitions/EditableCell'
 import SelectValueCell from '@/components/windowTable/utility/columnDefinitions/SelectValueCell'
 import { WindowFormTableFeatures } from '@/components/windowTable/utility/features'
+import { capitalise } from '@/utility/general/capitalise'
 import {
   KineticsRollerChainColour,
   KineticsRollerChainLength,
   KineticsRollerControlOption,
   kineticsRollerDestructureControlString
 } from '@/utility/process/tableEntry/kineticsRoller'
-import { KineticsRollerRollOption } from '@shared/types/spec/kineticsRoller.types'
+
+import { Blind } from '@shared/types/blind/blind.types'
+import {
+  KineticsRollerBottomRailColourOption,
+  KineticsRollerBottomRailOption,
+  KineticsRollerBracketColourOption,
+  KineticsRollerBracketSizeOption,
+  KineticsRollerConnectedBracketColourOption,
+  KineticsRollerConnectedBracketOption,
+  KineticsRollerDeluxeBottomRailColourOption,
+  KineticsRollerDeluxeBottomRailOption,
+  KineticsRollerRollOption
+} from '@shared/types/spec/kineticsRoller.types'
 import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
 import { WindowTableEntry } from '@shared/types/WindowTableForm.types'
@@ -161,8 +172,19 @@ export const kineticsRollerWindowTableColumnDefinition = columnHelper.columns([
       return row.tableEntry['bottom rail']
     },
     {
+      size: 200,
+      minSize: 150,
+      maxSize: 250,
       id: 'bottom rail',
-      header: 'Bottom Rail'
+      header: 'Bottom Rail',
+      cell: (props) => (
+        <SelectValueCell
+          {...props}
+          selectOptions={getKineticsRollerGetBottomRailSelectItemList(
+            props.cell.row.original.blindType
+          )}
+        />
+      )
     }
   ),
 
@@ -243,3 +265,103 @@ export const kineticsRollerWindowTableColumnDefinition = columnHelper.columns([
     }
   )
 ])
+
+function getKineticsRollerBracketSelectItemList(blindType: Blind) {
+  const bracketColour = KineticsRollerBracketColourOption.map((colour) => capitalise(colour))
+  const bracketSize = KineticsRollerBracketSizeOption.map((size) => capitalise(size))
+
+  const output: React.JSX.Element[] = []
+
+  for (const colour of bracketColour) {
+    output.push(
+      <SelectGroup key={`${blindType} bracket ${colour}`}>
+        <SelectLabel>{colour}</SelectLabel>
+        {bracketSize.map((size) => (
+          <SelectItem value={getBracket(size, colour)} key={`${blindType} ${size} ${colour}`}>
+            {getBracket(size, colour)}
+          </SelectItem>
+        ))}
+      </SelectGroup>
+    )
+  }
+
+  const connectedBracketColour = KineticsRollerConnectedBracketColourOption.map((colour) =>
+    capitalise(colour)
+  )
+
+  const connectedBracketOption = KineticsRollerConnectedBracketOption.map((option) =>
+    capitalise(option)
+  )
+
+  for (const option of connectedBracketOption) {
+    output.push(
+      <SelectGroup key={`${blindType} connected bracket ${option}`}>
+        <SelectLabel>{option}</SelectLabel>
+        {connectedBracketColour.map((colour) => (
+          <SelectItem
+            value={getBracket(option, colour)}
+            key={`${blindType} ${option} ${colour} connected`}
+          >
+            {getBracket(option, colour)}
+          </SelectItem>
+        ))}
+      </SelectGroup>
+    )
+  }
+
+  return output
+}
+
+function getBracket(size: string, colour: string) {
+  return `${size} - ${colour}`
+}
+
+function getKineticsRollerGetBottomRailSelectItemList(blindType: Blind) {
+  const bottomRailType = KineticsRollerBottomRailOption.map((t) => capitalise(t))
+  const bottomRailColour = KineticsRollerBottomRailColourOption.map((c) => capitalise(c))
+
+  const output: React.JSX.Element[] = []
+
+  for (const railType of bottomRailType) {
+    output.push(
+      <SelectGroup key={`${blindType} bottom rail ${railType}`}>
+        <SelectLabel>{railType}</SelectLabel>
+        {bottomRailColour.map((colour) => (
+          <SelectItem
+            key={`${blindType} - ${railType} - ${colour}`}
+            value={getBottomRail(railType, colour)}
+          >
+            {getBottomRail(railType, colour)}
+          </SelectItem>
+        ))}
+      </SelectGroup>
+    )
+  }
+
+  const deluxeBottomRailType = KineticsRollerDeluxeBottomRailOption.map((t) => capitalise(t))
+  const deluxeBottomRailColour = KineticsRollerDeluxeBottomRailColourOption.map((c) =>
+    capitalise(c)
+  )
+
+  for (const railType of deluxeBottomRailType) {
+    output.push(
+      <SelectGroup key={`${blindType} bottom rail ${railType}`}>
+        <SelectLabel>{railType}</SelectLabel>
+        {deluxeBottomRailColour.map((colour) => (
+          <SelectItem
+            key={`${blindType} - ${railType} - ${colour}`}
+            value={getBottomRail(railType, colour)}
+          >
+            {getBottomRail(railType, colour)}
+          </SelectItem>
+        ))}
+      </SelectGroup>
+    )
+  }
+
+  return output
+}
+
+function getBottomRail(type: string, colour: string) {
+  return `${type} - ${colour}`
+}
