@@ -53,7 +53,7 @@ export const KineticsRollerBottomRailColourOption = [
   'ivory',
   'canvas cloth',
   'champagne',
-  'bright rilver',
+  'bright silver',
   'pewter',
   'spice',
   'cocoa',
