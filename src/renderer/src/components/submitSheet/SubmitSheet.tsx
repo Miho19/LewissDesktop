@@ -289,4 +289,6 @@ function getInitialErrorObject(blindType: Blind): ProcessSheetErrorObject {
   }
 }
 
+function showToast(title: string, message: string, isError: boolean) {}
+
 export default SubmitSheet

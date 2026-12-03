@@ -1,3 +1,4 @@
+import ToastMessage from '@/components/toastMessage/ToastMessage'
 import { Marker, MarkerContent } from '@/components/ui/marker'
 import { getWindowFormTableColumnDefinition } from '@/components/windowTable/utility/columnDefinitions'
 import { windowFormTableFeatures } from '@/components/windowTable/utility/features'
@@ -5,7 +6,6 @@ import { updateWindowTableEntryData } from '@/components/windowTable/utility/upd
 import { updateWindowTableEntryCost } from '@/components/windowTable/utility/updatePrice'
 import WindowFormTableFooter from '@/components/windowTable/WindowFormTableFooter'
 import WindowTable from '@/components/windowTable/WindowTable'
-import { ToastDisplayOptions } from '@/components/windowTable/WindowTableContainer'
 import { getTableEntryListAsync } from '@/utility/process/tableEntry'
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProjectFile } from '@shared/types/Project.types'
@@ -21,11 +21,10 @@ type Props = {
   windowDisplayList: WindowDisplay[]
   file: ProjectFile
   openSheet: (WindowTableEntryList: WindowTableEntry[]) => void
-  toastMessage: (message: string, type: ToastDisplayOptions) => void
 }
 
 function WindowFormTable(props: Props) {
-  const { blindType, windowDisplayList, file, openSheet, toastMessage } = props
+  const { blindType, windowDisplayList, file, openSheet } = props
 
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
 
@@ -90,7 +89,12 @@ function WindowFormTable(props: Props) {
     const WindowTableEntryList = table.getFilteredSelectedRowModel().rows.map((row) => row.original)
 
     if (WindowTableEntryList.length === 0) {
-      toastMessage(`No '${blindType} windows selected'`, 'error')
+      ToastMessage({
+        id: 'WindowFormTable',
+        title: 'Window Form Table',
+        message: 'Must select windows to process',
+        type: 'info'
+      })
       return
     }
 

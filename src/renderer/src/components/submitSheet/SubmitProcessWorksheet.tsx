@@ -1,3 +1,5 @@
+import { createWorksheetPDF } from '@/utility/process/pdf/createWorksheetPDF'
+import { openWorksheetPDF } from '@/utility/process/pdf/openWorksheetPDF'
 import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import {
@@ -6,6 +8,7 @@ import {
 } from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
+import { Customer } from '@shared/types/worksheet/Customer.types'
 import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
 
 export async function SubmitProcessWorksheet(
@@ -13,7 +16,13 @@ export async function SubmitProcessWorksheet(
   processSheetInputValue: ProcessSheetInputValue,
   file: ProjectFile | ProcessFile
 ) {
+  throw new Error('test')
   const worksheet = await getWorksheet(windowTableEntryList, processSheetInputValue, file)
+
+  const pdfResponse = await createWorksheetPDF(worksheet)
+  await openWorksheetPDF(worksheet, pdfResponse)
+
+  // showToast('PDF created', 'success')
 }
 
 function adjustReference(reference: string) {
@@ -40,18 +49,21 @@ async function getWorksheet(
   const { customerName, reference, salesConsultant, factoryInstructions, installInstructions } =
     processSheetInputValue
 
+  const customer: Customer = {
+    customerName,
+    reference: adjustReference(reference),
+    salesConsultant
+  }
+
   const worksheet: Worksheet = {
     blindType,
-    customer: {
-      customerName,
-      reference,
-      salesConsultant
-    },
-    worksheetCost: worksheetCost,
+    customer,
+    worksheetCost,
     windowTableEntryList: windowTableEntryList,
     factoryInstructions,
     installInstructions
   }
+
   return worksheet
 }
 

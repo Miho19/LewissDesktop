@@ -9,18 +9,9 @@ import { ProjectFile } from '@shared/types/Project.types'
 import { WindowDisplay } from '@shared/types/WindowDisplay.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { Suspense, useState } from 'react'
-import { toast } from 'sonner'
 
 type Props = {
   file: ProjectFile
-}
-
-export type ToastDisplayOptions = 'error' | 'success' | 'info'
-
-export type ToastErrorOption = {
-  message: string
-  showToast?: boolean
-  type?: ToastDisplayOptions
 }
 
 function WindowTableContainer(props: Props) {
@@ -67,7 +58,6 @@ function getWindowTableFormList(
           windowDisplayList={value}
           file={file}
           openSheet={openSheet}
-          toastMessage={toastWindowTableForm}
         />
       </Suspense>
     )
@@ -80,27 +70,6 @@ function WindowTableContainerEmpty() {
       <p className="text-center">No windows to process</p>
     </div>
   )
-}
-
-export function toastWindowTableForm(message: string, type: ToastDisplayOptions) {
-  const name = 'Window Table Form'
-  const id = 'window-table-form'
-
-  function getDescription(message: string) {
-    return <p className="bg-background text-foreground font-sans">{message}</p>
-  }
-
-  const sonnerMap = {
-    error: toast.error,
-    success: toast.success,
-    info: toast.info
-  }
-
-  const toastFunction = sonnerMap[type] ?? toast
-  toastFunction(name, {
-    id,
-    description: getDescription(message)
-  })
 }
 
 function WindowTableLoading() {
