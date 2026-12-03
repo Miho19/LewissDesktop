@@ -4,6 +4,7 @@ import { Cost, Extra } from './Cost.types'
 import { Customer } from './Customer.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
+import { ProcessFile } from '@shared/types/process/Process.types'
 
 export type Worksheet = {
   blindType: Blind
@@ -16,7 +17,7 @@ export type Worksheet = {
 export type GetWorksheetExtraCostFn = (
   blindType: Blind,
   windowTableEntryList: WindowTableEntry[],
-  file: ProjectFile
+  file: ProjectFile | ProcessFile
 ) => Promise<Extra[] | undefined>
 
 export type InstallWorksheet = {

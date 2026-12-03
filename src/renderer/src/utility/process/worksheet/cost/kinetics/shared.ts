@@ -8,8 +8,8 @@ import { Extra } from '@shared/types/worksheet/Cost.types'
 import { retrieveAccessorySchedule } from '@renderer/utility/process/pricingSchedule/retrievePricingSchedule'
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProjectFile } from '@shared/types/Project.types'
-import { WindowDisplay } from '@shared/types/WindowDisplay.types'
 import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
+import { ProcessFile } from '@shared/types/process/Process.types'
 
 /**
  *
@@ -23,7 +23,7 @@ import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
 export async function getExtraMotorProductsAsync(
   blindType: Blind,
   tableEntryList: KineticsTableEntry[],
-  _file: ProjectFile
+  _file: ProjectFile | ProcessFile
 ): Promise<Extra[] | undefined> {
   const accessorySchedule = await retrieveAccessorySchedule(blindType)
   if (typeof accessorySchedule === 'undefined') return undefined

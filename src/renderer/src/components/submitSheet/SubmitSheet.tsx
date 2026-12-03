@@ -96,22 +96,6 @@ function SubmitSheet(props: Props) {
         await SubmitInstallWorksheet(preProcessedWindowTableEntryList, value, file)
       }
 
-      // const worksheetCost = await kineticsGetWorksheetCostAsync(tableEntryList, remote, charger, smartHub)
-
-      // if (typeof worksheetCost === 'undefined') {
-      //   showToast('worksheet cost returned undefined', 'error')
-      //   closeSheet()
-      //   return
-      // }
-
-      // const worksheet: Worksheet = {
-      //   blindType,
-      //   customer,
-      //   worksheetCost,
-      //   tableEntryList: tableEntryList,
-      //   instructions: value.instructions
-      // }
-
       closeSheet()
     } catch (error) {
       console.error(error)
@@ -305,39 +289,3 @@ function getInitialErrorObject(blindType: Blind): ProcessSheetErrorObject {
 }
 
 export default SubmitSheet
-
-// const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)
-
-// if (!uploadWorksheetResponse.ok) {
-//   showToast(uploadWorksheetResponse.error, 'error')
-//   closeSheet()
-//   return
-// }
-
-// const pdfResponse = await createWorksheetPDF(worksheet)
-
-// const pdfToSharePointResponse = await uploadWorksheetPDFToSharePoint(worksheet, pdfResponse)
-// if (!pdfToSharePointResponse.ok) {
-//   showToast(pdfToSharePointResponse.error, 'error')
-//   closeSheet()
-//   return
-// }
-
-// const writeToOrderResponse = await uploadWorksheetPDFToOrder(worksheet, pdfResponse)
-// if (!writeToOrderResponse.ok) {
-//   showToast(writeToOrderResponse.error, 'error')
-//   closeSheet()
-//   return
-// }
-
-// const writeToPendingResponse = await uploadWorksheetPDFToPending(worksheet, pdfResponse)
-// if (!writeToPendingResponse.ok) {
-//   showToast(writeToPendingResponse.error, 'error')
-//   closeSheet()
-//   return
-// }
-
-// await openWorksheetPDF(worksheet, pdfResponse)
-// showToast('PDF created', 'success')
-
-// closeSheet()

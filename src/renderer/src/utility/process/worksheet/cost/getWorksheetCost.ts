@@ -8,20 +8,23 @@ import { Cost, Extra } from '@shared/types/worksheet/Cost.types'
 import { getKineticsMikronwoodWorksheetExtraCostAsync } from '@/utility/process/worksheet/cost/kinetics/getKineticsMikronwoodWorksheetExtraCost'
 import { kineticsGetExtraListAsync } from '@/utility/process/worksheet/cost/kinetics/shared'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
+import { ProcessFile } from '@shared/types/process/Process.types'
 
 export async function getWorksheetCostAsync(
   blindType: Blind,
   windowTableEntryList: WindowTableEntry[],
-  file: ProjectFile
+  file: ProjectFile | ProcessFile
 ) {
   const blindTotal = getTableEntryCost(windowTableEntryList)
-  if (typeof blindTotal === 'undefined') return undefined
+  if (typeof blindTotal === 'undefined') return undefined // fine
 
   const getWorksheetExtraCostFn = blindTypeMappedToGetWorksheetExtraCostFn[blindType]
   if (typeof getWorksheetExtraCostFn === 'undefined')
     throw new Error(`${blindType} does not have a get worksheet extra cost function`)
 
-  const extraCostList = await getWorksheetExtraCostFn(blindType, tableEntryList, file)
+  const extraCostList = await getWorksheetExtraCostFn(blindType, windowTableEntryList, file) // need to respect the input values
+
+  // kineticsGetExtraListAsync use this
 
   if (typeof extraCostList === 'undefined')
     throw new Error('Unable to generate worksheet extra cost')
