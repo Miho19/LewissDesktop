@@ -1,12 +1,13 @@
 import { preProcessKineticsCellular } from '@/utility/process/tableEntry/kineticsCellular/preProcessKineticsCellular'
 import { preProcessKineticsRoller } from '@/utility/process/tableEntry/kineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
+import { ProcessSheetSubmit } from '@shared/types/process/SubmitSheet.types'
 import { WindowTableEntry, PreProcessFn } from '@shared/types/WindowTableEntry.types'
 
 function noPreProcess(
   _blindType: Blind,
   windowTableEntry: WindowTableEntry[],
-  _removeCost: boolean
+  _submitType: ProcessSheetSubmit
 ) {
   return [...windowTableEntry]
 }
@@ -41,7 +42,10 @@ const preProcessFunctionMap: Record<Blind, PreProcessFn> = {
   'Interlined Curtain': noPreProcess
 }
 
-export function preProcessAsync(windowTableEntryList: WindowTableEntry[], removeCost: boolean) {
+export function preProcessAsync(
+  windowTableEntryList: WindowTableEntry[],
+  submitType: ProcessSheetSubmit
+) {
   const blindType = windowTableEntryList[0].blindType
   const preProcessFunction = preProcessFunctionMap[blindType]
   if (typeof preProcessFunction === 'undefined')
@@ -50,7 +54,7 @@ export function preProcessAsync(windowTableEntryList: WindowTableEntry[], remove
   const updatedList = preProcessFunction(
     blindType,
     structuredClone(windowTableEntryList),
-    removeCost
+    submitType
   )
 
   return updatedList

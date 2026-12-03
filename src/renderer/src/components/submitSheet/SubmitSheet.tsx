@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/sheet'
 import { Spinner } from '@/components/ui/spinner'
 import { ToastDisplayOptions } from '@/components/windowTable/WindowTableContainer'
+import { preProcessAsync } from '@/utility/process/tableEntry/shared/preProcess'
 
 import { Blind } from '@shared/types/blind/blind.types'
 import { isProcessFile, ProcessFile } from '@shared/types/process/Process.types'
@@ -83,6 +84,11 @@ function SubmitSheet(props: Props) {
       isSubmitPendingRef.current = true
 
       if (processSheetIsError(blindType, value, setError)) return
+
+      console.log(windowTableEntryList)
+
+      const preProcessedList = preProcessAsync(windowTableEntryList, submitType)
+      console.log(preProcessedList)
 
       // preprocess
 
@@ -186,7 +192,7 @@ function SubmitSheet(props: Props) {
           className="gap-4"
         >
           {isSubmitPending && <Spinner />}
-          {page !== 2 ? 'Next' : 'Process'}
+          {page !== MAX_PAGE_NUMBER ? 'Next' : 'Process'}
         </Button>
         <Button variant={'outline'} type="button" onClick={backButtonOnClick}>
           {page !== 0 ? 'Back' : 'Cancel'}

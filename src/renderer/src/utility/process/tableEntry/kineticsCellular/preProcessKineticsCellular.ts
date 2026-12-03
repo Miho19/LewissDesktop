@@ -3,13 +3,14 @@ import {
   getKineticsUpdatedIndexPreProcessing
 } from '@/utility/process/tableEntry/shared/kinetics'
 import { Blind } from '@shared/types/blind/blind.types'
+import { ProcessSheetSubmit } from '@shared/types/process/SubmitSheet.types'
 
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 export function preProcessKineticsCellular(
   _blindType: Blind,
   windowTableEntry: WindowTableEntry[],
-  removeCost: boolean
+  _submitType: ProcessSheetSubmit
 ) {
   const updatedIndex = getKineticsUpdatedIndexPreProcessing(windowTableEntry)
 

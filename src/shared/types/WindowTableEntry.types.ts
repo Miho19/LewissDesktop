@@ -1,5 +1,6 @@
 import { Blind } from '@shared/types/blind/blind.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
+import { ProcessSheetSubmit } from '@shared/types/process/SubmitSheet.types'
 import { WindowMeasurement } from '@shared/types/Project.types'
 import { Spec } from '@shared/types/spec/Spec.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
@@ -12,7 +13,7 @@ export type WindowTableEntry = {
 export type PreProcessFn = (
   blindType: Blind,
   windowTableEntryList: WindowTableEntry[],
-  removeCost: boolean
+  submitType: ProcessSheetSubmit
 ) => WindowTableEntry[]
 
 export type UpdateWindowTablePriceFn = (

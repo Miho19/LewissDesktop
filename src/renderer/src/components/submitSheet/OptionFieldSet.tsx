@@ -50,6 +50,7 @@ function OptionFieldSet(props: Props) {
           <FieldLabel
             htmlFor={option}
             className="cursor-pointer transition-colors has-data-checked:border-primary/5 has-data-checked:bg-primary/5"
+            key={`submit option ${option}`}
           >
             <Field orientation="horizontal">
               <FieldContent>
