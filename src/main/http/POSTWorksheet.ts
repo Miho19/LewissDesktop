@@ -1,5 +1,6 @@
 import { Blind } from '@shared/types/blind/blind.types'
 import { POSTFileResponse } from '@shared/types/Folder.types'
+import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
 
@@ -28,7 +29,7 @@ function POSTWorksheetFetchOption(
 
 export async function POSTWorksheet(
   worksheet: Worksheet,
-  file: ProjectFile,
+  file: ProjectFile | ProcessFile,
   endpoint: URL = POSTWorksheetEndpoint()
 ) {
   const fileName = getFileName(worksheet)

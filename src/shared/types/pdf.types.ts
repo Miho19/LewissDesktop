@@ -8,7 +8,7 @@ type Success = {
 
 type Failure = {
   status: 'failure'
-  error: Error[]
+  error: Error
 }
 
 export type PDFResponse = Success | Failure

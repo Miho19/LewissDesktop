@@ -19,6 +19,7 @@ import { POSTWorksheet } from '@main/http/POSTWorksheet'
 import { POSTFileResponse } from '@shared/types/Folder.types'
 import { POSTHistoryPDF, writePDFToDisk } from '@main/http/POSTHistoryPDF'
 import { GETProcessFile } from '@main/http/GETProcessFile'
+import { ProcessFile } from '@shared/types/process/Process.types'
 
 function createWindow(): void {
   // Create the browser window.
@@ -150,7 +151,7 @@ ipcMain.handle('create-worksheet-pdf', async (_event, worksheet: Worksheet) => {
     return { status: 'success', pdf: response }
   } catch (error) {
     if (error instanceof Error && log) console.error(error)
-    return { status: 'failure', error: [error as Error] }
+    return { status: 'failure', error: error as Error }
   }
 })
 
@@ -180,7 +181,7 @@ ipcMain.handle('get-application-information', async () => {
 
 ipcMain.handle(
   'write-worksheet-sharepoint',
-  async (_event, worksheet: Worksheet, file: ProjectFile) => {
+  async (_event, worksheet: Worksheet, file: ProjectFile | ProcessFile) => {
     try {
       const response = await POSTWorksheet(worksheet, file)
       return response

@@ -1,6 +1,13 @@
+import ToastMessage from '@/components/toastMessage/ToastMessage'
 import { createWorksheetPDF } from '@/utility/process/pdf/createWorksheetPDF'
 import { openWorksheetPDF } from '@/utility/process/pdf/openWorksheetPDF'
+import {
+  uploadWorksheetPDFToOrder,
+  uploadWorksheetPDFToPending,
+  uploadWorksheetPDFToSharePoint
+} from '@/utility/process/pdf/uploadWorksheetPDF'
 import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost'
+import { uploadWorksheet } from '@/utility/process/worksheet/uploadWorksheet'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import {
   isProcessSheetInputValueKinetics,
@@ -16,13 +23,41 @@ export async function SubmitProcessWorksheet(
   processSheetInputValue: ProcessSheetInputValue,
   file: ProjectFile | ProcessFile
 ) {
-  throw new Error('test')
   const worksheet = await getWorksheet(windowTableEntryList, processSheetInputValue, file)
 
-  const pdfResponse = await createWorksheetPDF(worksheet)
-  await openWorksheetPDF(worksheet, pdfResponse)
+  const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)
+  if (!uploadWorksheetResponse.ok) {
+    throw new Error(uploadWorksheetResponse.error)
+  }
 
-  // showToast('PDF created', 'success')
+  const createPDFResponse = await createWorksheetPDF(worksheet)
+  if (createPDFResponse.status === 'failure') {
+    throw new Error(createPDFResponse.error.message)
+  }
+
+  const pdfToSharePointResponse = await uploadWorksheetPDFToSharePoint(worksheet, createPDFResponse)
+  if (!pdfToSharePointResponse.ok) {
+    throw new Error(pdfToSharePointResponse.error)
+  }
+
+  const writeToOrderResponse = await uploadWorksheetPDFToOrder(worksheet, createPDFResponse)
+  if (!writeToOrderResponse.ok) {
+    throw new Error(writeToOrderResponse.error)
+  }
+
+  const writeToPendingResponse = await uploadWorksheetPDFToPending(worksheet, createPDFResponse)
+  if (!writeToPendingResponse.ok) {
+    throw new Error(writeToPendingResponse.error)
+  }
+
+  await openWorksheetPDF(worksheet, createPDFResponse)
+
+  ToastMessage({
+    id: 'SubmitProcessWorksheet',
+    title: 'Process Worksheet',
+    message: 'Successfully submitted worksheet',
+    type: 'success'
+  })
 }
 
 function adjustReference(reference: string) {
@@ -66,39 +101,3 @@ async function getWorksheet(
 
   return worksheet
 }
-
-// const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)
-
-// if (!uploadWorksheetResponse.ok) {
-//   showToast(uploadWorksheetResponse.error, 'error')
-//   closeSheet()
-//   return
-// }
-
-// const pdfResponse = await createWorksheetPDF(worksheet)
-
-// const pdfToSharePointResponse = await uploadWorksheetPDFToSharePoint(worksheet, pdfResponse)
-// if (!pdfToSharePointResponse.ok) {
-//   showToast(pdfToSharePointResponse.error, 'error')
-//   closeSheet()
-//   return
-// }
-
-// const writeToOrderResponse = await uploadWorksheetPDFToOrder(worksheet, pdfResponse)
-// if (!writeToOrderResponse.ok) {
-//   showToast(writeToOrderResponse.error, 'error')
-//   closeSheet()
-//   return
-// }
-
-// const writeToPendingResponse = await uploadWorksheetPDFToPending(worksheet, pdfResponse)
-// if (!writeToPendingResponse.ok) {
-//   showToast(writeToPendingResponse.error, 'error')
-//   closeSheet()
-//   return
-// }
-
-// await openWorksheetPDF(worksheet, pdfResponse)
-// showToast('PDF created', 'success')
-
-// closeSheet()

@@ -21,7 +21,10 @@ export interface Api {
   createWorksheetPDF: (worksheet: Worksheet) => Promise<PDFResponse>
   openPDF: (fileName: string, pdfBase64: string) => Promise<void>
   getApplicationInformation: () => Promise<ApplicationInformation>
-  writeWorksheetToSharePoint: (worksheet: Worksheet, file: ProjectFile) => Promise<POSTFileResponse>
+  writeWorksheetToSharePoint: (
+    worksheet: Worksheet,
+    file: ProjectFile | ProcessFile
+  ) => Promise<POSTFileResponse>
   writeWorksheetPDFToSharePoint: (
     worksheet: Worksheet,
     pdfBase64: string

@@ -5,6 +5,7 @@ import MotorAccessory from '@/components/submitSheet/MotorAccessory'
 import OptionFieldSet from '@/components/submitSheet/OptionFieldSet'
 import { SubmitInstallWorksheet } from '@/components/submitSheet/SubmitInstallWorksheet'
 import { SubmitProcessWorksheet } from '@/components/submitSheet/SubmitProcessWorksheet'
+import ToastMessage from '@/components/toastMessage/ToastMessage'
 
 import { Button } from '@/components/ui/button'
 
@@ -99,7 +100,17 @@ function SubmitSheet(props: Props) {
 
       closeSheet()
     } catch (error) {
+      const message = error instanceof Error ? error.message : 'Submit Sheet Failure'
+
+      ToastMessage({
+        id: 'SubmitSheet',
+        message: message,
+        title: `Submit Sheet: '${submitType}'`,
+        type: 'error'
+      })
+
       console.error(error)
+
       return
     } finally {
       setIsSubmitPending(false)
@@ -288,7 +299,5 @@ function getInitialErrorObject(blindType: Blind): ProcessSheetErrorObject {
       throw new Error(`${blindType} does not have initial state`)
   }
 }
-
-function showToast(title: string, message: string, isError: boolean) {}
 
 export default SubmitSheet
