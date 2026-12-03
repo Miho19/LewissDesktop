@@ -51,3 +51,7 @@ export function isProcessSheetInputValueKinetics(
   if (!('smartHub' in inputValue)) return false
   return true
 }
+
+export const ProcessSheetSubmitOption = ['process', 'install'] as const
+
+export type ProcessSheetSubmit = (typeof ProcessSheetSubmitOption)[number]

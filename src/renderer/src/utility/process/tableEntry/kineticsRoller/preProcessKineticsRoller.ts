@@ -7,14 +7,13 @@ import {
   getKineticsUpdatedIndexPreProcessing
 } from '@/utility/process/tableEntry/shared/kinetics'
 import { Blind } from '@shared/types/blind/blind.types'
-import { ProjectFile } from '@shared/types/Project.types'
 import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 export function preProcessKineticsRoller(
   _blindType: Blind,
   windowTableEntry: WindowTableEntry[],
-  _file: ProjectFile
+  removeCost: boolean
 ) {
   const updatedIndex = getKineticsUpdatedIndexPreProcessing(windowTableEntry)
   const updatedButting = getKineticsUpdatedButtingPreProcessing(updatedIndex)

@@ -1,10 +1,13 @@
 import { preProcessKineticsCellular } from '@/utility/process/tableEntry/kineticsCellular/preProcessKineticsCellular'
 import { preProcessKineticsRoller } from '@/utility/process/tableEntry/kineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
-import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry, PreProcessFn } from '@shared/types/WindowTableEntry.types'
 
-function noPreProcess(_blindType: Blind, windowTableEntry: WindowTableEntry[], _file: ProjectFile) {
+function noPreProcess(
+  _blindType: Blind,
+  windowTableEntry: WindowTableEntry[],
+  _removeCost: boolean
+) {
   return [...windowTableEntry]
 }
 
@@ -38,13 +41,17 @@ const preProcessFunctionMap: Record<Blind, PreProcessFn> = {
   'Interlined Curtain': noPreProcess
 }
 
-export function preProcessAsync(windowTableEntryList: WindowTableEntry[], file: ProjectFile) {
+export function preProcessAsync(windowTableEntryList: WindowTableEntry[], removeCost: boolean) {
   const blindType = windowTableEntryList[0].blindType
   const preProcessFunction = preProcessFunctionMap[blindType]
   if (typeof preProcessFunction === 'undefined')
     throw new Error(`${blindType} does not have a pre process function`)
 
-  const updatedList = preProcessFunction(blindType, structuredClone(windowTableEntryList), file)
+  const updatedList = preProcessFunction(
+    blindType,
+    structuredClone(windowTableEntryList),
+    removeCost
+  )
 
   return updatedList
 }

@@ -3,13 +3,13 @@ import {
   getKineticsUpdatedIndexPreProcessing
 } from '@/utility/process/tableEntry/shared/kinetics'
 import { Blind } from '@shared/types/blind/blind.types'
-import { ProjectFile } from '@shared/types/Project.types'
+
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 export function preProcessKineticsCellular(
   _blindType: Blind,
   windowTableEntry: WindowTableEntry[],
-  _file: ProjectFile
+  removeCost: boolean
 ) {
   const updatedIndex = getKineticsUpdatedIndexPreProcessing(windowTableEntry)
 

@@ -15,27 +15,19 @@ import {
 } from '@/components/ui/sheet'
 import { Spinner } from '@/components/ui/spinner'
 import { ToastDisplayOptions } from '@/components/windowTable/WindowTableContainer'
-import { createWorksheetPDF } from '@/utility/process/pdf/createWorksheetPDF'
-import { openWorksheetPDF } from '@/utility/process/pdf/openWorksheetPDF'
-import {
-  uploadWorksheetPDFToOrder,
-  uploadWorksheetPDFToPending,
-  uploadWorksheetPDFToSharePoint
-} from '@/utility/process/pdf/uploadWorksheetPDF'
-import { preProcessAsync } from '@/utility/process/tableEntry/shared/preProcess'
-import { kineticsGetWorksheetCostAsync } from '@/utility/process/worksheet/cost'
-import { uploadWorksheet } from '@/utility/process/worksheet/uploadWorksheet'
+
 import { Blind } from '@shared/types/blind/blind.types'
 import {
   ProcessSheetErrorObject,
   ProcessSheetInputBase,
-  ProcessSheetInputValue
+  ProcessSheetInputValue,
+  ProcessSheetSubmit
 } from '@shared/types/process/SubmitSheet.types'
-import { ProjectFile } from '@shared/types/Project.types'
+
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { Customer } from '@shared/types/worksheet/Customer.types'
-import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
-import { ChangeEvent, useEffect, useRef, useState } from 'react'
+
+import { ChangeEvent, useRef, useState } from 'react'
 
 type Props = {
   windowTableEntryList: WindowTableEntry[]
@@ -44,58 +36,10 @@ type Props = {
   customer: Customer
 }
 
-function getInitialInputValue(blindType: Blind, customer: Customer): ProcessSheetInputValue {
-  const base: ProcessSheetInputBase = {
-    customerName: customer.customerName,
-    factoryInstructions: '',
-    installInstructions: '',
-    reference: customer.reference,
-    salesConsultant: customer.salesConsultant
-  }
-
-  switch (blindType) {
-    case 'Kinetics 10mm Cellular Blind':
-    case 'Kinetics 20mm Cellular Blind':
-    case 'Kinetics Blockout Roller Blind':
-    case 'Kinetics Light Filtering Roller Blind':
-    case 'Kinetics Mikronwood 50mm Venetian':
-    case 'Kinetics Sunscreen Roller Blind':
-      return { blindType, ...base, remote: 0, charger: 0, smartHub: 0 }
-    default:
-      throw new Error(`${blindType} does not have initial state`)
-  }
-}
-
-function getInitialErrorObject(blindType: Blind): ProcessSheetErrorObject {
-  const base = {
-    blindType: { isError: false, message: '' },
-    customerName: { isError: false, message: '' },
-    factoryInstructions: { isError: false, message: '' },
-    installInstructions: { isError: false, message: '' },
-    reference: { isError: false, message: '' },
-    salesConsultant: { isError: false, message: '' }
-  }
-
-  switch (blindType) {
-    case 'Kinetics 10mm Cellular Blind':
-    case 'Kinetics 20mm Cellular Blind':
-    case 'Kinetics Blockout Roller Blind':
-    case 'Kinetics Light Filtering Roller Blind':
-    case 'Kinetics Mikronwood 50mm Venetian':
-    case 'Kinetics Sunscreen Roller Blind':
-      return {
-        ...base,
-        remote: { isError: false, message: '' },
-        charger: { isError: false, message: '' },
-        smartHub: { isError: false, message: '' }
-      }
-    default:
-      throw new Error(`${blindType} does not have initial state`)
-  }
-}
-
 function SubmitSheet(props: Props) {
   const { windowTableEntryList, showToast, closeSheet, customer } = props
+
+  const [page, setPage] = useState<number>(0)
 
   const [isSubmitPending, setIsSubmitPending] = useState(false)
   const isSubmitPendingRef = useRef(false)
@@ -109,11 +53,11 @@ function SubmitSheet(props: Props) {
     getInitialInputValue(blindType, customer)
   )
 
-  const [page, setPage] = useState<number>(0)
-
   const [errorObject, setErrorObject] = useState<ProcessSheetErrorObject>(() =>
     getInitialErrorObject(blindType)
   )
+
+  const [submitType, setSubmitType] = useState<ProcessSheetSubmit>('process')
 
   if (windowTableEntryList.length === 0) {
     return <SheetContentEmpty />
@@ -249,6 +193,56 @@ function SubmitSheet(props: Props) {
 
 function SheetContentEmpty() {
   return <SheetContent side="right" showCloseButton={false}></SheetContent>
+}
+
+function getInitialInputValue(blindType: Blind, customer: Customer): ProcessSheetInputValue {
+  const base: ProcessSheetInputBase = {
+    customerName: customer.customerName,
+    factoryInstructions: '',
+    installInstructions: '',
+    reference: customer.reference,
+    salesConsultant: customer.salesConsultant
+  }
+
+  switch (blindType) {
+    case 'Kinetics 10mm Cellular Blind':
+    case 'Kinetics 20mm Cellular Blind':
+    case 'Kinetics Blockout Roller Blind':
+    case 'Kinetics Light Filtering Roller Blind':
+    case 'Kinetics Mikronwood 50mm Venetian':
+    case 'Kinetics Sunscreen Roller Blind':
+      return { blindType, ...base, remote: 0, charger: 0, smartHub: 0 }
+    default:
+      throw new Error(`${blindType} does not have initial state`)
+  }
+}
+
+function getInitialErrorObject(blindType: Blind): ProcessSheetErrorObject {
+  const base = {
+    blindType: { isError: false, message: '' },
+    customerName: { isError: false, message: '' },
+    factoryInstructions: { isError: false, message: '' },
+    installInstructions: { isError: false, message: '' },
+    reference: { isError: false, message: '' },
+    salesConsultant: { isError: false, message: '' }
+  }
+
+  switch (blindType) {
+    case 'Kinetics 10mm Cellular Blind':
+    case 'Kinetics 20mm Cellular Blind':
+    case 'Kinetics Blockout Roller Blind':
+    case 'Kinetics Light Filtering Roller Blind':
+    case 'Kinetics Mikronwood 50mm Venetian':
+    case 'Kinetics Sunscreen Roller Blind':
+      return {
+        ...base,
+        remote: { isError: false, message: '' },
+        charger: { isError: false, message: '' },
+        smartHub: { isError: false, message: '' }
+      }
+    default:
+      throw new Error(`${blindType} does not have initial state`)
+  }
 }
 
 export default SubmitSheet
