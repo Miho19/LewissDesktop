@@ -1,28 +1,58 @@
 import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost'
 import { ProcessFile } from '@shared/types/process/Process.types'
-import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
+import {
+  isProcessSheetInputValueKinetics,
+  ProcessSheetInputValue
+} from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
-
-export function adjustReference(reference: string) {
-  return `${reference.slice(0, 5)}-${reference.slice(5)}`
-}
+import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
 
 export async function SubmitProcessWorksheet(
   windowTableEntryList: WindowTableEntry[],
   processSheetInputValue: ProcessSheetInputValue,
   file: ProjectFile | ProcessFile
 ) {
+  const worksheet = await getWorksheet(windowTableEntryList, processSheetInputValue, file)
+}
+
+function adjustReference(reference: string) {
+  return `${reference.slice(0, 5)}-${reference.slice(5)}`
+}
+
+async function getWorksheet(
+  windowTableEntryList: WindowTableEntry[],
+  processSheetInputValue: ProcessSheetInputValue,
+  file: ProjectFile | ProcessFile
+) {
   const blindType = windowTableEntryList[0].blindType
-  const worksheetCost = getWorksheetCostAsync(
+
+  const worksheetCost = await getWorksheetCostAsync(
     blindType,
     windowTableEntryList,
     processSheetInputValue,
     file
   )
 
-  // get worksheet cost
-  // create worksheet object
+  if (!isProcessSheetInputValueKinetics(processSheetInputValue))
+    throw new Error('Incorrect process input value format')
+
+  const { customerName, reference, salesConsultant, factoryInstructions, installInstructions } =
+    processSheetInputValue
+
+  const worksheet: Worksheet = {
+    blindType,
+    customer: {
+      customerName,
+      reference,
+      salesConsultant
+    },
+    worksheetCost: worksheetCost,
+    windowTableEntryList: windowTableEntryList,
+    factoryInstructions,
+    installInstructions
+  }
+  return worksheet
 }
 
 // const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)

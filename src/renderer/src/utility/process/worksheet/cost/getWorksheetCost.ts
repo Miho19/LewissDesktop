@@ -14,7 +14,6 @@ export async function getWorksheetCostAsync(
   file: ProjectFile | ProcessFile
 ) {
   const blindTotal = getTableEntryCost(windowTableEntryList)
-  if (typeof blindTotal === 'undefined') return undefined // fine
 
   const getWorksheetExtraCostFn = blindTypeMappedToGetWorksheetExtraCostFn[blindType]
   if (typeof getWorksheetExtraCostFn === 'undefined')
@@ -51,15 +50,11 @@ const blindTypeMappedToGetWorksheetExtraCostFn: Record<Blind, GetWorksheetExtraC
 }
 
 function getTableEntryCost(windowTableEntryList: WindowTableEntry[]) {
-  try {
-    const blindTotal = windowTableEntryList.reduce(
-      (acc, curr) => acc + parseFloat(curr.tableEntry.price),
-      0
-    )
-    return blindTotal
-  } catch (error) {
-    return undefined
-  }
+  const blindTotal = windowTableEntryList.reduce(
+    (acc, curr) => acc + parseFloat(curr.tableEntry.price),
+    0
+  )
+  return blindTotal
 }
 
 function getGST(blindTotal: number, extraList: Extra[], GST: number = 0.15) {

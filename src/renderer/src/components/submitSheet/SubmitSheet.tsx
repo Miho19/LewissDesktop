@@ -88,12 +88,13 @@ function SubmitSheet(props: Props) {
 
       const preProcessedWindowTableEntryList = preProcessAsync(windowTableEntryList)
 
-      if (submitType === 'process') {
-        await SubmitProcessWorksheet(preProcessedWindowTableEntryList, value, file)
-      }
-
-      if (submitType === 'install') {
-        await SubmitInstallWorksheet(preProcessedWindowTableEntryList, value, file)
+      switch (submitType) {
+        case 'process':
+          await SubmitProcessWorksheet(preProcessedWindowTableEntryList, value, file)
+          break
+        case 'install':
+          await SubmitInstallWorksheet(preProcessedWindowTableEntryList, value, file)
+          break
       }
 
       closeSheet()

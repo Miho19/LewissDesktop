@@ -12,7 +12,8 @@ export type Worksheet = {
   customer: Customer
   worksheetCost: Cost
   windowTableEntryList: WindowTableEntry[]
-  instructions: string
+  factoryInstructions: string
+  installInstructions: string
 }
 
 export type GetWorksheetExtraCostFn = (
