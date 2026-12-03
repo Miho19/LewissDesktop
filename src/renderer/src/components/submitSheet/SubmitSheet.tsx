@@ -15,7 +15,6 @@ import {
   SheetTitle
 } from '@/components/ui/sheet'
 import { Spinner } from '@/components/ui/spinner'
-import { ToastDisplayOptions } from '@/components/windowTable/WindowTableContainer'
 import { preProcessAsync } from '@/utility/process/tableEntry/shared/preProcess'
 
 import { Blind } from '@shared/types/blind/blind.types'
@@ -85,10 +84,8 @@ function SubmitSheet(props: Props) {
 
       if (processSheetIsError(blindType, value, setError)) return
 
-      console.log(windowTableEntryList)
-
-      const preProcessedList = preProcessAsync(windowTableEntryList, submitType)
-      console.log(preProcessedList)
+      const preProcessedTableEntryList = preProcessAsync(windowTableEntryList, submitType)
+      console.log(preProcessedTableEntryList)
 
       // preprocess
 
@@ -285,9 +282,6 @@ function getInitialErrorObject(blindType: Blind): ProcessSheetErrorObject {
 }
 
 export default SubmitSheet
-
-// const preProcessedList = preProcessAsync(windowTableEntryList, file)
-// const tableEntryList = preProcessedList.map((wt) => wt.tableEntry)
 
 // const worksheetCost = await kineticsGetWorksheetCostAsync(tableEntryList, remote, charger, smartHub)
 
