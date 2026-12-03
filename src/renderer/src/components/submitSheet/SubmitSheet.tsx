@@ -2,6 +2,7 @@ import CustomerFieldSet from '@/components/submitSheet/CustomerFieldSet'
 import { processSheetIsError } from '@/components/submitSheet/errorCheck'
 import InstructionsFieldSet from '@/components/submitSheet/InstructionsFieldSet'
 import MotorAccessory from '@/components/submitSheet/MotorAccessory'
+import OptionFieldSet from '@/components/submitSheet/OptionFieldSet'
 
 import { Button } from '@/components/ui/button'
 
@@ -36,6 +37,8 @@ type Props = {
   customer: Customer
 }
 
+const MAX_PAGE_NUMBER = 3
+
 function SubmitSheet(props: Props) {
   const { windowTableEntryList, showToast, closeSheet, customer } = props
 
@@ -69,7 +72,7 @@ function SubmitSheet(props: Props) {
     if (isSubmitPending) return
     if (isSubmitPendingRef.current) return
 
-    if (page !== 2) {
+    if (page !== MAX_PAGE_NUMBER) {
       setPage((prev) => prev + 1)
       return
     }
@@ -171,6 +174,7 @@ function SubmitSheet(props: Props) {
             errorObject={errorObject}
           />
         )}
+        {page === 3 && <OptionFieldSet submitType={submitType} setSubmitType={setSubmitType} />}
       </form>
       <SheetFooter>
         <Button
