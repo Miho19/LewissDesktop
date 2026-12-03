@@ -6,7 +6,7 @@ import {
 } from '../utility'
 import { vi, describe, it, expect, afterAll } from 'vitest'
 import {
-  getWindowTableEntryListAsync,
+  getProcessFileWindowTableEntryListAsync,
   mapProcessFileLineListToBlindType
 } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { isKineticsCellularTableEntryList } from '@shared/types/tableEntry/kineticsCellular.types'
@@ -44,7 +44,7 @@ describe('Window Table Entry List Kinetics', () => {
       return
     }
 
-    const result = await getWindowTableEntryListAsync(blindType, lineList, processFile)
+    const result = await getProcessFileWindowTableEntryListAsync(blindType, lineList, processFile)
 
     const tableEntryList = result.filter((w) => w.blindType === blindType).map((w) => w.tableEntry)
     expect(tableEntryList.length).toBeGreaterThan(0)
@@ -62,7 +62,7 @@ describe('Window Table Entry List Kinetics', () => {
       expect.fail('line list is undefined')
       return
     }
-    const result = await getWindowTableEntryListAsync(blindType, lineList, processFile)
+    const result = await getProcessFileWindowTableEntryListAsync(blindType, lineList, processFile)
 
     const tableEntryList = result.filter((w) => w.blindType === blindType).map((w) => w.tableEntry)
     expect(tableEntryList.length).toBeGreaterThan(0)

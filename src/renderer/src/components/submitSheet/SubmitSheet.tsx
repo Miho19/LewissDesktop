@@ -84,8 +84,7 @@ function SubmitSheet(props: Props) {
 
       if (processSheetIsError(blindType, value, setError)) return
 
-      const preProcessedTableEntryList = preProcessAsync(windowTableEntryList, submitType)
-      console.log(preProcessedTableEntryList)
+      const preProcessedWindowTableEntryList = preProcessAsync(windowTableEntryList)
 
       // const worksheetCost = await kineticsGetWorksheetCostAsync(tableEntryList, remote, charger, smartHub)
 

@@ -7,13 +7,14 @@ import { getKineticsRollerWorksheetExtraCostAsync } from '@renderer/utility/proc
 import { Cost, Extra } from '@shared/types/worksheet/Cost.types'
 import { getKineticsMikronwoodWorksheetExtraCostAsync } from '@/utility/process/worksheet/cost/kinetics/getKineticsMikronwoodWorksheetExtraCost'
 import { kineticsGetExtraListAsync } from '@/utility/process/worksheet/cost/kinetics/shared'
+import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 export async function getWorksheetCostAsync(
   blindType: Blind,
-  tableEntryList: TableEntry[],
+  windowTableEntryList: WindowTableEntry[],
   file: ProjectFile
 ) {
-  const blindTotal = getTableEntryCost(tableEntryList)
+  const blindTotal = getTableEntryCost(windowTableEntryList)
   if (typeof blindTotal === 'undefined') return undefined
 
   const getWorksheetExtraCostFn = blindTypeMappedToGetWorksheetExtraCostFn[blindType]
@@ -48,9 +49,12 @@ const blindTypeMappedToGetWorksheetExtraCostFn: Record<Blind, GetWorksheetExtraC
   'Kinetics Mikronwood 50mm Venetian': getKineticsMikronwoodWorksheetExtraCostAsync
 }
 
-export function getTableEntryCost(tableEntryList: TableEntry[]) {
+export function getTableEntryCost(windowTableEntryList: WindowTableEntry[]) {
   try {
-    const blindTotal = tableEntryList.reduce((acc, curr) => acc + parseFloat(curr.price), 0)
+    const blindTotal = windowTableEntryList.reduce(
+      (acc, curr) => acc + parseFloat(curr.tableEntry.price),
+      0
+    )
     return blindTotal
   } catch (error) {
     return undefined

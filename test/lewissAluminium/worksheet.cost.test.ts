@@ -38,12 +38,7 @@ describe('getWorksheetCostAsync', () => {
 
     const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
 
-    const result = await getWorksheetCostAsync(
-      blindType,
-      tableEntryList,
-      windowDisplayList,
-      projectFile
-    )
+    const result = await getWorksheetCostAsync(blindType, tableEntryList, projectFile)
 
     expect(result).toBeDefined()
 
