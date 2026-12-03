@@ -3,6 +3,8 @@ import { processSheetIsError } from '@/components/submitSheet/errorCheck'
 import InstructionsFieldSet from '@/components/submitSheet/InstructionsFieldSet'
 import MotorAccessory from '@/components/submitSheet/MotorAccessory'
 import OptionFieldSet from '@/components/submitSheet/OptionFieldSet'
+import { SubmitInstallWorksheet } from '@/components/submitSheet/SubmitInstallWorksheet'
+import { SubmitProcessWorksheet } from '@/components/submitSheet/SubmitProcessWorksheet'
 
 import { Button } from '@/components/ui/button'
 
@@ -86,6 +88,14 @@ function SubmitSheet(props: Props) {
 
       const preProcessedWindowTableEntryList = preProcessAsync(windowTableEntryList)
 
+      if (submitType === 'process') {
+        await SubmitProcessWorksheet(preProcessedWindowTableEntryList, value, file)
+      }
+
+      if (submitType === 'install') {
+        await SubmitInstallWorksheet(preProcessedWindowTableEntryList, value, file)
+      }
+
       // const worksheetCost = await kineticsGetWorksheetCostAsync(tableEntryList, remote, charger, smartHub)
 
       // if (typeof worksheetCost === 'undefined') {
@@ -101,13 +111,6 @@ function SubmitSheet(props: Props) {
       //   tableEntryList: tableEntryList,
       //   instructions: value.instructions
       // }
-
-      // // manual edit of reference here
-
-      // const oldRef = worksheet.customer.reference
-      // const newRef = `${oldRef.slice(0, 5)}-${oldRef.slice(5)}`
-
-      // worksheet.customer.reference = newRef
 
       closeSheet()
     } catch (error) {
