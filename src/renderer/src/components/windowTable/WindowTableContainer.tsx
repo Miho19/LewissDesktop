@@ -45,22 +45,11 @@ function WindowTableContainer(props: Props) {
 
   const windowTableFormList = getWindowTableFormList(map, file, openSheet)
 
-  const customer: Customer = {
-    customerName: file.name,
-    reference: file.reference,
-    salesConsultant: file.salesConsultant
-  }
-
   return (
     <div className="w-full h-full flex flex-col gap-8">
       <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
         <div className="flex flex-col w-full gap-16">{windowTableFormList}</div>
-        <SubmitSheet
-          windowTableEntryList={submitData}
-          showToast={toastWindowTableForm}
-          closeSheet={closeSheet}
-          customer={customer}
-        />
+        <SubmitSheet windowTableEntryList={submitData} closeSheet={closeSheet} file={file} />
       </Sheet>
     </div>
   )

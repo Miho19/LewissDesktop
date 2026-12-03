@@ -7,6 +7,7 @@ import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 import ProcessPageForm from '@/components/processPageForm/ProcessPageForm'
 import ProcessPageSubmitSheet from '@/components/processPageSubmitSheet/ProcessPageSubmitSheet'
+import SubmitSheet from '@/components/submitSheet/SubmitSheet'
 
 /**
  *
@@ -53,11 +54,7 @@ function ProcessPage() {
       <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
         <ProcessPageHeader file={file} />
         <ProcessPageForm file={file} startProcess={startProcess} />
-        <ProcessPageSubmitSheet
-          closeSheet={closeSheet}
-          windowTableEntryList={submitData}
-          file={file}
-        />
+        <SubmitSheet closeSheet={closeSheet} windowTableEntryList={submitData} file={file} />
       </Sheet>
     </div>
   )

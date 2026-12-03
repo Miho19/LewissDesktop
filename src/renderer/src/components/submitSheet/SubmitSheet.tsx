@@ -18,12 +18,14 @@ import { Spinner } from '@/components/ui/spinner'
 import { ToastDisplayOptions } from '@/components/windowTable/WindowTableContainer'
 
 import { Blind } from '@shared/types/blind/blind.types'
+import { isProcessFile, ProcessFile } from '@shared/types/process/Process.types'
 import {
   ProcessSheetErrorObject,
   ProcessSheetInputBase,
   ProcessSheetInputValue,
   ProcessSheetSubmit
 } from '@shared/types/process/SubmitSheet.types'
+import { isProjectFile, ProjectFile } from '@shared/types/Project.types'
 
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { Customer } from '@shared/types/worksheet/Customer.types'
@@ -32,15 +34,14 @@ import { ChangeEvent, useRef, useState } from 'react'
 
 type Props = {
   windowTableEntryList: WindowTableEntry[]
-  showToast: (message: string, type: ToastDisplayOptions) => void
   closeSheet: () => void
-  customer: Customer
+  file: ProjectFile | ProcessFile
 }
 
 const MAX_PAGE_NUMBER = 3
 
 function SubmitSheet(props: Props) {
-  const { windowTableEntryList, showToast, closeSheet, customer } = props
+  const { windowTableEntryList, closeSheet, file } = props
 
   const [page, setPage] = useState<number>(0)
 
@@ -53,7 +54,7 @@ function SubmitSheet(props: Props) {
       : windowTableEntryList[0].blindType
 
   const [value, setValue] = useState<ProcessSheetInputValue>(() =>
-    getInitialInputValue(blindType, customer)
+    getInitialInputValue(blindType, file)
   )
 
   const [errorObject, setErrorObject] = useState<ProcessSheetErrorObject>(() =>
@@ -199,7 +200,35 @@ function SheetContentEmpty() {
   return <SheetContent side="right" showCloseButton={false}></SheetContent>
 }
 
-function getInitialInputValue(blindType: Blind, customer: Customer): ProcessSheetInputValue {
+function getCustomerInformation(file: ProjectFile | ProcessFile) {
+  if (isProjectFile(file)) {
+    const customer: Customer = {
+      customerName: file.name,
+      reference: file.reference,
+      salesConsultant: file.salesConsultant
+    }
+
+    return customer
+  }
+
+  if (isProcessFile(file)) {
+    const customer: Customer = {
+      customerName: file.customer.name,
+      reference: file.scheduleRef.replace('-', ''),
+      salesConsultant: file.salesConsultant
+    }
+    return customer
+  }
+
+  throw new Error('input file is invalid format')
+}
+
+function getInitialInputValue(
+  blindType: Blind,
+  file: ProjectFile | ProcessFile
+): ProcessSheetInputValue {
+  const customer = getCustomerInformation(file)
+
   const base: ProcessSheetInputBase = {
     customerName: customer.customerName,
     factoryInstructions: '',

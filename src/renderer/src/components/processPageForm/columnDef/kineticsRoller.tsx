@@ -3,8 +3,9 @@ import ProcessPageEditableCell from '@/components/processPageForm/columnDef/Proc
 import ProcessPageSelectValueCell from '@/components/processPageForm/columnDef/ProcessPageSelectValueCell'
 import { ProcessPageTableFeatures } from '@/components/processPageForm/ProcessPageTableUtility'
 import {
-  getSelectItemList,
-  getKineticsRollerBracketSelectItemList
+  getKineticsRollerBracketSelectItemList,
+  getKineticsRollerGetBottomRailSelectItemList,
+  getSelectItemList
 } from '@/components/windowTable/utility/columnDefinitions'
 
 import {
@@ -162,8 +163,19 @@ export const kineticsRollerProcessPageTableColumnDef = columnHelper.columns([
       return row.tableEntry['bottom rail']
     },
     {
+      size: 200,
+      minSize: 150,
+      maxSize: 250,
       id: 'bottom rail',
-      header: 'Bottom Rail'
+      header: 'Bottom Rail',
+      cell: (props) => (
+        <ProcessPageSelectValueCell
+          {...props}
+          selectOptions={getKineticsRollerGetBottomRailSelectItemList(
+            props.cell.row.original.blindType
+          )}
+        />
+      )
     }
   ),
 

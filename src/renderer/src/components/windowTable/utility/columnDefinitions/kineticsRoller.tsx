@@ -266,7 +266,7 @@ export const kineticsRollerWindowTableColumnDefinition = columnHelper.columns([
   )
 ])
 
-function getKineticsRollerBracketSelectItemList(blindType: Blind) {
+export function getKineticsRollerBracketSelectItemList(blindType: Blind) {
   const bracketColour = KineticsRollerBracketColourOption.map((colour) => capitalise(colour))
   const bracketSize = KineticsRollerBracketSizeOption.map((size) => capitalise(size))
 
@@ -316,7 +316,7 @@ function getBracket(size: string, colour: string) {
   return `${size} - ${colour}`
 }
 
-function getKineticsRollerGetBottomRailSelectItemList(blindType: Blind) {
+export function getKineticsRollerGetBottomRailSelectItemList(blindType: Blind) {
   const bottomRailType = KineticsRollerBottomRailOption.map((t) => capitalise(t))
   const bottomRailColour = KineticsRollerBottomRailColourOption.map((c) => capitalise(c))
 

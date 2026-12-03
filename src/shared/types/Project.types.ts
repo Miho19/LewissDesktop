@@ -5,6 +5,28 @@ export type GETProjectFileResponse = {
   content: string
 }
 
+export function isProjectFile(file: unknown): file is ProjectFile {
+  if (file == null) return false
+  if (typeof file !== 'object') return false
+
+  if (!('id' in file)) return false
+
+  // customer information
+  if (!('name' in file)) return false
+  if (!('phone' in file)) return false
+  if (!('email' in file)) return false
+  if (!('reference' in file)) return false
+  if (!('address' in file)) return false
+  if (!('addressNumber' in file)) return false
+  if (!('addressSuburb' in file)) return false
+  if (!('addressPostcode' in file)) return false
+  if (!('salesConsultant' in file)) return false
+
+  if (!('project' in file)) return false
+
+  return true
+}
+
 export type ProjectFile = {
   id: number
   name: string

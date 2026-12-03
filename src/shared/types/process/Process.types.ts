@@ -1,4 +1,4 @@
-import { Fabric, Room } from '@shared/types/Project.types'
+import { Fabric, ProjectFile, Room } from '@shared/types/Project.types'
 import { Spec } from '@shared/types/spec/Spec.types'
 
 export type ProcessFile = {
@@ -92,4 +92,21 @@ export type Cover = {
   fixingType: string
   controlSide: string
   notSquare: boolean
+}
+
+export function isProcessFile(file: unknown): file is ProcessFile {
+  if (file == null) return false
+  if (typeof file !== 'object') return false
+
+  if (!('scheduleRef' in file)) return false
+  if (!('invoiceNumber' in file)) return false
+  if (!('customer' in file)) return false
+  if (!('salesConsultant' in file)) return false
+  if (!('measurer' in file)) return false
+
+  if (!('order' in file)) return false
+  if (!('lines' in file)) return false
+  if (!('rooms' in file)) return false
+
+  return true
 }
