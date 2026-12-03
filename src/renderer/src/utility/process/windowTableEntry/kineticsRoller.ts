@@ -25,6 +25,8 @@ export async function getKineticsRollerWindowTableEntryListAsync(
   spec: Spec,
   cover: Cover,
   window: WindowMeasurement,
+  roomId: string,
+  windowId: string,
   _file: ProcessFile
 ) {
   if (!isKineticsRollerSpec(spec))
@@ -90,6 +92,8 @@ export async function getKineticsRollerWindowTableEntryListAsync(
 
   const leftWindowTableEntry: WindowTableEntry = {
     blindType,
+    roomId,
+    windowId,
     tableEntry: leftEntry
   }
 

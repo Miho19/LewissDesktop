@@ -23,7 +23,6 @@ import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
 export async function getExtraMotorProductsAsync(
   blindType: Blind,
   tableEntryList: KineticsTableEntry[],
-  _windowDisplayList: WindowDisplay[],
   _file: ProjectFile
 ): Promise<Extra[] | undefined> {
   const accessorySchedule = await retrieveAccessorySchedule(blindType)

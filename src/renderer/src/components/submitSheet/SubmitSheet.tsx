@@ -87,7 +87,28 @@ function SubmitSheet(props: Props) {
       const preProcessedTableEntryList = preProcessAsync(windowTableEntryList, submitType)
       console.log(preProcessedTableEntryList)
 
-      // preprocess
+      // const worksheetCost = await kineticsGetWorksheetCostAsync(tableEntryList, remote, charger, smartHub)
+
+      // if (typeof worksheetCost === 'undefined') {
+      //   showToast('worksheet cost returned undefined', 'error')
+      //   closeSheet()
+      //   return
+      // }
+
+      // const worksheet: Worksheet = {
+      //   blindType,
+      //   customer,
+      //   worksheetCost,
+      //   tableEntryList: tableEntryList,
+      //   instructions: value.instructions
+      // }
+
+      // // manual edit of reference here
+
+      // const oldRef = worksheet.customer.reference
+      // const newRef = `${oldRef.slice(0, 5)}-${oldRef.slice(5)}`
+
+      // worksheet.customer.reference = newRef
 
       closeSheet()
     } catch (error) {
@@ -282,29 +303,6 @@ function getInitialErrorObject(blindType: Blind): ProcessSheetErrorObject {
 }
 
 export default SubmitSheet
-
-// const worksheetCost = await kineticsGetWorksheetCostAsync(tableEntryList, remote, charger, smartHub)
-
-// if (typeof worksheetCost === 'undefined') {
-//   showToast('worksheet cost returned undefined', 'error')
-//   closeSheet()
-//   return
-// }
-
-// const worksheet: Worksheet = {
-//   blindType,
-//   customer,
-//   worksheetCost,
-//   tableEntryList: tableEntryList,
-//   instructions: value.instructions
-// }
-
-// // manual edit of reference here
-
-// const oldRef = worksheet.customer.reference
-// const newRef = `${oldRef.slice(0, 5)}-${oldRef.slice(5)}`
-
-// worksheet.customer.reference = newRef
 
 // const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)
 

@@ -21,7 +21,7 @@ export async function getTableEntryListAsync(
   blindType: Blind,
   windowDisplayList: WindowDisplay[],
   file: ProjectFile,
-  cb?: (blindType: Blind, tableEntry: TableEntry) => void
+  cb?: (blindType: Blind, tableEntry: TableEntry, roomId: string, windowId: string) => void
 ) {
   const createFn = getTableEntryFunctionMap[blindType]
   if (typeof createFn === 'undefined')
@@ -30,10 +30,12 @@ export async function getTableEntryListAsync(
   const entries: TableEntry[] = []
 
   for (const windowDisplay of windowDisplayList) {
-    const room = getRoom(windowDisplay.roomId, file)
+    const { roomId, windowId } = windowDisplay
+
+    const room = getRoom(roomId, file)
     if (typeof room === 'undefined')
       throw new Error('Window Display room Id did not return a valid room')
-    const windowMeasurement = getWindow(windowDisplay.windowId, file)
+    const windowMeasurement = getWindow(windowId, file)
     if (typeof windowMeasurement === 'undefined')
       throw new Error('Window Display window Id did not return a valid window measurement')
 
@@ -52,7 +54,7 @@ export async function getTableEntryListAsync(
     for (const newEntry of result) {
       if (typeof newEntry === 'undefined') continue
       entries.push(newEntry)
-      cb?.(blindType, newEntry)
+      cb?.(blindType, newEntry, roomId, windowId)
     }
   }
 

@@ -16,7 +16,6 @@ import { Extra } from '@shared/types/worksheet/Cost.types'
 export async function getSantaFeShutterWorksheetExtraCostAsync(
   blindType: Blind,
   tableEntryList: TableEntry[],
-  windowDisplayList: WindowDisplay[],
   _file: ProjectFile
 ) {
   if (!isSantaFeShutterBlindType(blindType)) return undefined

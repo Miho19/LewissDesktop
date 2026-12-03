@@ -1,4 +1,3 @@
-import { WindowDisplay } from '@shared/types/WindowDisplay.types'
 import { Blind } from '@shared/types/blind/blind.types'
 import { TableEntry } from '../tableEntry/TableEntry.types'
 import { Cost, Extra } from './Cost.types'
@@ -16,6 +15,12 @@ export type Worksheet = {
 export type GetWorksheetExtraCostFn = (
   blindType: Blind,
   tableEntryList: TableEntry[],
-  windowDisplayList: WindowDisplay[],
   file: ProjectFile
 ) => Promise<Extra[] | undefined>
+
+export type InstallWorksheet = {
+  blindType: Blind
+  customer: Customer
+  tableEntryList: Omit<TableEntry, 'price'>[]
+  installInstructions: string
+}

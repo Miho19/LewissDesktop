@@ -10,15 +10,7 @@ import {
   WindowTableEntry
 } from '@shared/types/WindowTableEntry.types'
 
-/**
- *
- * @param file
- *
- * @returns @type WindowTableEntry[]
- *
- * take file --> map into
- */
-export async function getWindowTableEntryListAsync(
+export async function getProcessFileWindowTableEntryListAsync(
   blindType: Blind,
   lineList: Line[],
   file: ProcessFile
@@ -44,12 +36,23 @@ async function applyCreateFnToLineList(
   const output: WindowTableEntry[] = []
 
   for (const line of lineList) {
-    const { room, spec, covers } = line
+    const { room, spec, covers, roomId } = line
 
     for (const cover of covers) {
+      const { windowId } = cover
       const index = getCurrentIndex(output)
       const window = getWindowFromProcessFile(cover, file)
-      const result = await createFn(blindType, index, room, spec, cover, window, file)
+      const result = await createFn(
+        blindType,
+        index,
+        room,
+        spec,
+        cover,
+        window,
+        roomId,
+        windowId,
+        file
+      )
       output.push(...result)
     }
   }
@@ -96,194 +99,7 @@ const createFnMap: Record<Blind, CreateWindowTableEntryListFn> = {
   'Kinetics 20mm Cellular Blind': getKineticsCellularWindowTableEntryListAsync,
   'Kinetics Sunscreen Roller Blind': getKineticsRollerWindowTableEntryListAsync,
   'Kinetics Blockout Roller Blind': getKineticsRollerWindowTableEntryListAsync,
-  'Kinetics Light Filtering Roller Blind': getKineticsRollerWindowTableEntryListAsync,
-  "Lewis's 25mm Aluminium Venetian": function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  "Lewis's 50mm Aluminium Venetian": function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  "Lewis's 50mm Fauxwood Venetian": function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  "Lewis's 63mm Fauxwood Venetian": function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  "Lewis's 50mm Phoenixwood Venetian": function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  "Lewis's 63mm Phoenixwood Venetian": function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Kinetics Mikronwood 50mm Venetian': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Santa Fe Woodlore Shutter': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Santa Fe Woodlore Plus Shutter': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Santa Fe Waterproof Woodlore Plus Shutter': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Santa Fe Normandy Shutter': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Roman Blind': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Separate Lining': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Unlined Curtain': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Lined Curtain': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Sheer Curtain': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Interlined Curtain': function (
-    blindType: Blind,
-    index: number,
-    roomName: string,
-    spec: Spec,
-    cover: Cover,
-    window: WindowMeasurement,
-    file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  }
+  'Kinetics Light Filtering Roller Blind': getKineticsRollerWindowTableEntryListAsync
 }
 
 export function windowTableEntryThrowError(blindType: Blind, errorMessage: string) {

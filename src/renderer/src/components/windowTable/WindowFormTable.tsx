@@ -130,9 +130,16 @@ async function getWindowTableEntryList(
 
   const entries: WindowTableEntry[] = []
 
-  function createWindowTableEntry(blindType: Blind, tableEntry: TableEntry) {
+  function createWindowTableEntry(
+    blindType: Blind,
+    tableEntry: TableEntry,
+    roomId: string,
+    windowId: string
+  ) {
     const newEntry: WindowTableEntry = {
       blindType,
+      roomId: roomId,
+      windowId: windowId,
       tableEntry
     }
 

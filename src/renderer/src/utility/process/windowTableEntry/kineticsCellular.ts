@@ -26,6 +26,8 @@ export async function getKineticsCellularWindowTableEntryListAsync(
   spec: Spec,
   cover: Cover,
   window: WindowMeasurement,
+  roomId: string,
+  windowId: string,
   _file: ProcessFile
 ) {
   if (!isKineticsCellularSpec(spec))
@@ -90,6 +92,8 @@ export async function getKineticsCellularWindowTableEntryListAsync(
 
   const leftWindowTableEntry: WindowTableEntry = {
     blindType,
+    roomId,
+    windowId,
     tableEntry: leftEntry
   }
 

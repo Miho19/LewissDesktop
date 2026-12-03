@@ -8,6 +8,8 @@ import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 export type WindowTableEntry = {
   blindType: Blind
   tableEntry: TableEntry
+  roomId: string
+  windowId: string
 }
 
 export type PreProcessFn = (
@@ -37,5 +39,7 @@ export type CreateWindowTableEntryListFn = (
   spec: Spec,
   cover: Cover,
   window: WindowMeasurement,
+  roomId: string,
+  windowId: string,
   file: ProcessFile
 ) => Promise<WindowTableEntry[]>

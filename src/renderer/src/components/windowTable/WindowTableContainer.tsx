@@ -10,7 +10,6 @@ import { WindowDisplay } from '@shared/types/WindowDisplay.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { Suspense, useState } from 'react'
 import { toast } from 'sonner'
-import { Customer } from '@shared/types/worksheet/Customer.types'
 
 type Props = {
   file: ProjectFile

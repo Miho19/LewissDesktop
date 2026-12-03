@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table'
-import { getWindowTableEntryListAsync } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
+import { getProcessFileWindowTableEntryListAsync } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { Line, ProcessFile } from '@shared/types/process/Process.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
@@ -35,7 +35,7 @@ function ProcessPageTable(props: Props) {
     isFetching
   } = useSuspenseQuery<WindowTableEntry[]>({
     queryKey: ['process file window table entry list', blindType, file.scheduleRef],
-    queryFn: async () => await getWindowTableEntryListAsync(blindType, lineList, file)
+    queryFn: async () => await getProcessFileWindowTableEntryListAsync(blindType, lineList, file)
   })
 
   const [data, setData] = useState<WindowTableEntry[]>(initialTableData)
