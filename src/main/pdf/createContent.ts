@@ -14,9 +14,9 @@ import { Content } from 'pdfmake'
 export async function createContentAsync(worksheet: Worksheet) {
   const content: Content[] = []
 
-  const { blindType, customer, tableEntryList, worksheetCost, instructions } = worksheet
+  const { blindType, customer, windowTableEntryList, worksheetCost, instructions } = worksheet
 
-  if (tableEntryList.length === 0) throw new Error(`Table Entry List is empty`)
+  if (windowTableEntryList.length === 0) throw new Error(`Window table entry list is empty`)
 
   const headerFunction = createPDFHeaderLogoFunctionMap[blindType]
   if (typeof headerFunction === 'undefined')
@@ -29,11 +29,13 @@ export async function createContentAsync(worksheet: Worksheet) {
   if (typeof titleFunction === 'undefined')
     throw new Error(`${blindType} does not have a title function`)
 
-  const title = titleFunction(blindType, tableEntryList.length)
+  const title = titleFunction(blindType, windowTableEntryList.length)
   content.push(title)
 
   const customerInformationColumn = createCustomerInformationColumn(customer)
   content.push(customerInformationColumn)
+
+  const tableEntryList = windowTableEntryList.map((w) => w.tableEntry)
 
   const blindInformation = createTable(tableEntryList)
   content.push(blindInformation)
