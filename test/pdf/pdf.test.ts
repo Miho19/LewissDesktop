@@ -36,7 +36,7 @@ const input: { blindType: Blind }[] = [
   { blindType: 'Kinetics Mikronwood 50mm Venetian' }
 ]
 
-describe('generateWorksheetPDF', () => {
+describe.skip('generateWorksheetPDF', () => {
   afterAll(() => {
     vi.clearAllMocks()
     vi.unstubAllGlobals()

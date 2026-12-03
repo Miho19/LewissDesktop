@@ -2,11 +2,13 @@ import { describe, vi, it, expect } from 'vitest'
 import {
   getExampleAccessorySchedule,
   getExamplePricingSchedule,
-  getWindowDisplayAndProjectFile
+  getWindowDisplayAndProjectFile,
+  tableEntryListMapToWindowTableEntryList
 } from '../utility'
 import { Blind } from '@shared/types/blind/blind.types'
 import { getTableEntryListAsync } from '@renderer/utility/process/tableEntry'
-import { getKineticsMikronwoodWorksheetExtraCostAsync } from '@renderer/utility/process/worksheet/cost'
+import { getKineticsExtraListAsync } from '@/utility/process/worksheet/cost'
+import { KineticsProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',
@@ -26,18 +28,35 @@ vi.mock(
     }
   }
 )
-describe('getKineticsMikronwoodWorksheetExtraCostAsync', () => {
+describe('getKineticsExtraListAsync', () => {
   const blindType: Blind = 'Kinetics Mikronwood 50mm Venetian'
 
   const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
 
   it('should return a list of extras', async () => {
     const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
+    const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
 
-    const extraList = await getKineticsMikronwoodWorksheetExtraCostAsync(
+    const remote = 6
+    const charger = 7
+    const smartHub = 1
+
+    const extraInput: KineticsProcessSheetInputValue = {
       blindType,
-      tableEntryList,
-      windowDisplayList,
+      charger,
+      remote,
+      smartHub,
+      customerName: '',
+      factoryInstructions: '',
+      installInstructions: '',
+      reference: '',
+      salesConsultant: ''
+    }
+
+    const extraList = await getKineticsExtraListAsync(
+      blindType,
+      windowTableEntryList,
+      extraInput,
       projectFile
     )
 

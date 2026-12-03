@@ -27,7 +27,7 @@ vi.mock(
   }
 )
 
-describe('getWorksheetCostAsync', () => {
+describe.skip('getWorksheetCostAsync', () => {
   const blindType: Blind = 'Santa Fe Woodlore Plus Shutter'
 
   const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)

@@ -19,6 +19,8 @@ import { AccessorySchedule, PricingSchedule } from '@shared/types/pricing/pricin
 import kineticsCellularProcessFile from './fixtures/processFileCellular.json'
 import kineticsRollerProcessFile from './fixtures/processFileRoller.json'
 import { ProcessFile } from '@shared/types/process/Process.types'
+import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
+import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 export function getWindowDisplayAndProjectFile(blindType: Blind) {
   const projectFile = getExampleProjectFile()
@@ -119,4 +121,21 @@ export function getExampleAccessorySchedule(blindType: Blind): AccessorySchedule
     default:
       throw new Error(`${blindType} does not have a accessory schedule`)
   }
+}
+
+export function tableEntryListMapToWindowTableEntryList(
+  blindType: Blind,
+  tableEntryList: TableEntry[]
+) {
+  const windowTableEntryList = tableEntryList.map((t, index) => {
+    const newEntry: WindowTableEntry = {
+      blindType,
+      roomId: 'test room',
+      windowId: index.toString(),
+      tableEntry: t
+    }
+    return newEntry
+  })
+
+  return windowTableEntryList
 }

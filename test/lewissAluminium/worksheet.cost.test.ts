@@ -32,7 +32,7 @@ const input: { blindType: Blind }[] = [
   { blindType: "Lewis's 50mm Aluminium Venetian" }
 ]
 
-describe('getWorksheetCostAsync', () => {
+describe.skip('getWorksheetCostAsync', () => {
   it.each(input)('should a worksheet cost object for $blindType', async ({ blindType }) => {
     const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
 

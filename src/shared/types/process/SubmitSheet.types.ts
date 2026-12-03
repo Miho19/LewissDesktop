@@ -9,7 +9,7 @@ export type ProcessSheetInputBase = {
   installInstructions: string
 } & Customer
 
-type KineticsProcessSheetInputValue = {
+export type KineticsProcessSheetInputValue = {
   blindType: Extract<Blind, KineticsCellularBlind | KineticsRollerBlind | KineticsMikronwood>
   remote: number
   charger: number
