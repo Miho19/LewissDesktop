@@ -8,7 +8,7 @@ export async function getCustomerHeaderAsync(customer: InstallCustomer) {
 
   const column: Column = {
     marginBottom: 10,
-    columns: [customerInformation, '*', logo]
+    columns: [customerInformation, { text: '', width: '*' }, logo]
   }
 
   return column
@@ -18,7 +18,7 @@ async function getLewissLogoAsync() {
   const lewissLogo = await import('../../../resources/lewissLogoBlack.png?inline')
   const logo: ContentImage = {
     image: lewissLogo.default,
-    width: 256
+    width: 128
   }
 
   return logo
@@ -38,9 +38,10 @@ function getCustomerInformationStack(customer: InstallCustomer) {
 
   const customerNameText: ContentText = {
     text: customerName,
-    fontSize: 36,
+    fontSize: 32,
     bold: true,
-    marginBottom: 5
+    marginBottom: 5,
+    noWrap: true
   }
 
   const phoneText: ContentText = {
@@ -56,11 +57,11 @@ function getCustomerInformationStack(customer: InstallCustomer) {
     text: `${addressNumber} ${addressStreet}`
   }
 
-  const addressLine3: ContentText = {
+  const addressLine2: ContentText = {
     text: `${addressSuburb}`
   }
 
-  const addressLine2: ContentText = {
+  const addressLine3: ContentText = {
     text: `${addressCity} ${addressPostcode}`
   }
 

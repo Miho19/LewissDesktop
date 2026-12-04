@@ -1,4 +1,5 @@
 import { getCustomerHeaderAsync } from '@main/installPDF/getCustomerHeader'
+import { getInstallWorksheetInformation } from '@main/installPDF/getInstallWorksheetInformation'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { InstallWorksheet } from '@shared/types/worksheet/InstallWorksheet.types'
@@ -16,6 +17,9 @@ export async function createInstallWorksheetContentAsync(
 
   const customerHeader = await getCustomerHeaderAsync(customer)
   content.push(customerHeader)
+
+  const worksheetContent = getInstallWorksheetInformation(worksheet)
+  content.push(worksheetContent)
 
   return content
 }

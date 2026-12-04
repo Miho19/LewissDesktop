@@ -181,7 +181,7 @@ function getAdjustedValue(value: string | number) {
   return value
 }
 
-function createColumn(leftContent: Content, rightContent: Content) {
+export function createColumn(leftContent: Content, rightContent: Content) {
   return {
     columns: [leftContent, { text: ' ', width: 'auto' }, rightContent],
     columnGap: 10
@@ -399,7 +399,7 @@ export function getDeliverToText(): Content {
   }
 }
 
-function createHorizontalLineWithText(
+export function createHorizontalLineWithText(
   text: string,
   bold: boolean,
   margin: [number, number, number, number] = [0, 0, 0, 0],
