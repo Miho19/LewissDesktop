@@ -1,6 +1,7 @@
 import { getProcessPageTableColumnDef } from '@/components/processPageForm/columnDef'
 import { ProcessTableRefHandler } from '@/components/processPageForm/ProcessPageForm'
 import { ProcessPageTableFeatures } from '@/components/processPageForm/ProcessPageTableUtility'
+import { Button } from '@/components/ui/button'
 import { Marker, MarkerContent } from '@/components/ui/marker'
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 import {
@@ -103,6 +104,16 @@ function ProcessPageTable(props: Props) {
         </Table>
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
+
+      <div className="flex w-full justify-end">
+        <Button
+          type="submit"
+          variant="default"
+          className="group cursor-pointer transition-all duration-200 hover:bg-primary/90 hover:shadow-md active:scale-[0.98]"
+        >
+          Submit
+        </Button>
+      </div>
     </div>
   )
 }
