@@ -6,8 +6,8 @@ import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { Customer } from '@shared/types/worksheet/Customer.types'
 import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
 
-function adjustReference(reference: string) {
-  return `${reference.slice(0, 5)}-${reference.slice(5)}`
+function getReference(customerNumber: string, invoiceNumber: string) {
+  return `${customerNumber}-${invoiceNumber}`
 }
 
 export async function getWorksheetAsync(
@@ -24,12 +24,18 @@ export async function getWorksheetAsync(
     file
   )
 
-  const { customerName, reference, salesConsultant, factoryInstructions, installInstructions } =
-    processSheetInputValue
+  const {
+    customerName,
+    customerNumber,
+    invoiceNumber,
+    salesConsultant,
+    factoryInstructions,
+    installInstructions
+  } = processSheetInputValue
 
   const customer: Customer = {
     customerName,
-    reference: adjustReference(reference),
+    reference: getReference(customerNumber, invoiceNumber),
     salesConsultant
   }
 

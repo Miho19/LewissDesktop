@@ -23,6 +23,7 @@ import { preProcessAsync } from '@/utility/process/tableEntry/shared/preProcess'
 import { Blind } from '@shared/types/blind/blind.types'
 import { isProcessFile, ProcessFile } from '@shared/types/process/Process.types'
 import {
+  ProcessSheetCustomerInformation,
   ProcessSheetErrorObject,
   ProcessSheetInputBase,
   ProcessSheetInputValue,
@@ -223,26 +224,29 @@ function SheetContentEmpty() {
 }
 
 function getCustomerInformation(file: ProjectFile | ProcessFile) {
-  let customerName = ''
-  let customerNumber = ''
-  let invoiceNumber = ''
-  let salesConsultant = ''
-
   if (isProjectFile(file)) {
-    customerName = file.name
-    customerName = file.reference
-    invoiceNumber = ''
-    salesConsultant = file.salesConsultant
+    const customer: ProcessSheetCustomerInformation = {
+      customerName: file.name,
+      customerNumber: file.reference,
+      invoiceNumber: '',
+      salesConsultant: file.salesConsultant
+    }
+
+    return customer
   }
 
   if (isProcessFile(file)) {
-    customerName = file.customer.name
-    customerName = file.customer.reference
-    invoiceNumber = file.invoiceNumber
-    salesConsultant = file.salesConsultant
+    const customer: ProcessSheetCustomerInformation = {
+      customerName: file.customer.name,
+      customerNumber: file.customer.reference,
+      invoiceNumber: file.invoiceNumber,
+      salesConsultant: file.salesConsultant
+    }
+
+    return customer
   }
 
-  return { customerName, customerNumber, invoiceNumber, salesConsultant }
+  throw new Error('Invalid file format')
 }
 
 function getInitialInputValue(

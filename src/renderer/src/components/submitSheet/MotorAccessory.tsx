@@ -1,4 +1,4 @@
-import { FieldSet, FieldLegend, Field, FieldLabel, FieldDescription } from '@/components/ui/field'
+import { FieldSet, FieldLegend, Field, FieldLabel, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Blind } from '@shared/types/blind/blind.types'
 import {
@@ -68,9 +68,7 @@ function kineticsFieldSet(
           onChange={onInputChange}
           aria-invalid={!!errorObject.remote.isError}
         />
-        {errorObject.remote.isError && (
-          <FieldDescription>{errorObject.remote.message}</FieldDescription>
-        )}
+        {errorObject.remote.isError && <FieldError>{errorObject.remote.message}</FieldError>}
       </Field>
       <Field data-invalid={!!errorObject.charger.isError}>
         <FieldLabel htmlFor="charger">USB Charger Cable</FieldLabel>
@@ -83,9 +81,7 @@ function kineticsFieldSet(
           onChange={onInputChange}
           aria-invalid={!!errorObject.charger.isError}
         />
-        {errorObject.charger.isError && (
-          <FieldDescription>{errorObject.charger.message}</FieldDescription>
-        )}
+        {errorObject.charger.isError && <FieldError>{errorObject.charger.message}</FieldError>}
       </Field>
       <Field data-invalid={!!errorObject.smartHub.isError}>
         <FieldLabel htmlFor="smartHub">SmartHub</FieldLabel>
@@ -98,9 +94,7 @@ function kineticsFieldSet(
           onChange={onInputChange}
           aria-invalid={!!errorObject.smartHub.isError}
         />
-        {errorObject.smartHub.isError && (
-          <FieldDescription>{errorObject.smartHub.message}</FieldDescription>
-        )}
+        {errorObject.smartHub.isError && <FieldError>{errorObject.smartHub.message}</FieldError>}
       </Field>
     </>
   )

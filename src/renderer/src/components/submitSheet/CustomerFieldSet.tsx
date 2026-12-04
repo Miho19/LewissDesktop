@@ -1,6 +1,6 @@
-import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
+import { Field, FieldError, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
 import {
   Select,
   SelectContent,
@@ -58,8 +58,6 @@ function CustomerFieldSet(props: Props) {
     consultant.functions.includes('Consultant')
   )
 
-  console.log(value)
-
   return (
     <FieldSet className="w-full">
       <FieldLegend>Customer</FieldLegend>
@@ -74,7 +72,7 @@ function CustomerFieldSet(props: Props) {
           aria-invalid={!!errorObject.customerName.isError}
         />
         {errorObject.customerName.isError && (
-          <FieldDescription>{errorObject.customerName.message}</FieldDescription>
+          <FieldError>{errorObject.customerName.message}</FieldError>
         )}
       </Field>
 
@@ -87,17 +85,19 @@ function CustomerFieldSet(props: Props) {
           value={value.customerNumber}
           onChange={(newValue) => referenceOnChange('customerNumber', newValue)}
         >
-          {[...Array(6)].map((_, index) => (
-            <InputOTPSlot
-              index={index}
-              aria-invalid={!!errorObject.customerNumber.isError}
-              key={index}
-            />
-          ))}
+          <InputOTPGroup>
+            {[...Array(6)].map((_, index) => (
+              <InputOTPSlot
+                index={index}
+                aria-invalid={!!errorObject.customerNumber.isError}
+                key={index}
+              />
+            ))}
+          </InputOTPGroup>
         </InputOTP>
 
         {errorObject.customerNumber.isError && (
-          <FieldDescription>{errorObject.customerNumber.message}</FieldDescription>
+          <FieldError>{errorObject.customerNumber.message}</FieldError>
         )}
       </Field>
 
@@ -110,17 +110,19 @@ function CustomerFieldSet(props: Props) {
           value={value.invoiceNumber}
           onChange={(newValue) => referenceOnChange('invoiceNumber', newValue)}
         >
-          {[...Array(5)].map((_, index) => (
-            <InputOTPSlot
-              index={index}
-              aria-invalid={!!errorObject.invoiceNumber.isError}
-              key={index}
-            />
-          ))}
+          <InputOTPGroup>
+            {[...Array(5)].map((_, index) => (
+              <InputOTPSlot
+                index={index}
+                aria-invalid={!!errorObject.invoiceNumber.isError}
+                key={index}
+              />
+            ))}
+          </InputOTPGroup>
         </InputOTP>
 
         {errorObject.invoiceNumber.isError && (
-          <FieldDescription>{errorObject.invoiceNumber.message}</FieldDescription>
+          <FieldError>{errorObject.invoiceNumber.message}</FieldError>
         )}
       </Field>
 
@@ -147,7 +149,7 @@ function CustomerFieldSet(props: Props) {
         </Select>
 
         {errorObject.salesConsultant.isError && (
-          <FieldDescription>{errorObject.salesConsultant.message}</FieldDescription>
+          <FieldError>{errorObject.salesConsultant.message}</FieldError>
         )}
       </Field>
     </FieldSet>
