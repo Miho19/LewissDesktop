@@ -6,7 +6,6 @@ import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 import ProcessPageForm from '@/components/processPageForm/ProcessPageForm'
-import ProcessPageSubmitSheet from '@/components/processPageSubmitSheet/ProcessPageSubmitSheet'
 import SubmitSheet from '@/components/submitSheet/SubmitSheet'
 
 /**

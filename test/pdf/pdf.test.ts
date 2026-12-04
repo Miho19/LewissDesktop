@@ -3,10 +3,15 @@ import { describe, vi, it, expect, afterAll, beforeEach } from 'vitest'
 import {
   getExamplePricingSchedule,
   getExampleAccessorySchedule,
-  getWindowDisplayAndProjectFile
+  getWindowDisplayAndProjectFile,
+  tableEntryListMapToWindowTableEntryList
 } from '../utility'
-import { createWorksheetAsync } from '@/utility/process/worksheet/getWorksheetList'
 import { generateWorksheetPDF } from '@main/pdf/generateWorksheetPDF'
+import { getWorksheetAsync } from '@/utility/process/worksheet/getWorksheet'
+import { getTableEntryListAsync } from '@/utility/process/tableEntry'
+import { KineticsProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
+import { KineticsCellularBlind, KineticsRollerBlind } from '@shared/types/blind/kinetics.types'
+import { KineticsMikronwood } from '@shared/types/blind/venetian.types'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',
@@ -27,7 +32,9 @@ vi.mock(
   }
 )
 
-const input: { blindType: Blind }[] = [
+const input: {
+  blindType: Extract<Blind, KineticsCellularBlind | KineticsRollerBlind | KineticsMikronwood>
+}[] = [
   { blindType: 'Kinetics 10mm Cellular Blind' },
   { blindType: 'Kinetics 20mm Cellular Blind' },
   { blindType: 'Kinetics Blockout Roller Blind' },
@@ -36,7 +43,7 @@ const input: { blindType: Blind }[] = [
   { blindType: 'Kinetics Mikronwood 50mm Venetian' }
 ]
 
-describe.skip('generateWorksheetPDF', () => {
+describe('Kinetics Generate Worksheet PDF', () => {
   afterAll(() => {
     vi.clearAllMocks()
     vi.unstubAllGlobals()
@@ -56,12 +63,24 @@ describe.skip('generateWorksheetPDF', () => {
   it.each(input)('should return a worksheet pdf for $blindType', async ({ blindType }) => {
     const { projectFile, windowDisplayList } = getWindowDisplayAndProjectFile(blindType)
 
+    const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
+    const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
+
+    const extraInput: KineticsProcessSheetInputValue = {
+      blindType,
+      charger: 1,
+      remote: 1,
+      smartHub: 0,
+      customerName: '',
+      factoryInstructions: '',
+      installInstructions: '',
+      reference: '',
+      salesConsultant: ''
+    }
+
     if (windowDisplayList.length === 0) return
 
-    // const map = new Map<Blind, WindowDisplay[]>()
-    // map.set(blindType, windowDisplayList)
-
-    const worksheet = await createWorksheetAsync(blindType, windowDisplayList, projectFile)
+    const worksheet = await getWorksheetAsync(windowTableEntryList, extraInput, projectFile)
     expect(worksheet).toBeDefined()
     if (typeof worksheet === 'undefined') expect.fail('worksheet is undefined')
 

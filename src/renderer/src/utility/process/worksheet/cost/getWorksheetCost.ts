@@ -6,6 +6,10 @@ import { getKineticsExtraListAsync } from '@/utility/process/worksheet/cost/kine
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
+import { getSantaFeShutterExtraListAsync } from '@/utility/process/worksheet/cost/santaFe/getSantaFeShutterExtraList'
+import { getLewissAluminiumExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissAluminiumExtraList'
+import { getLewissFauxwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissFauxwoodExtraList'
+import { getLewissPhoenixwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissPhoenixwoodExtraList'
 
 export async function getWorksheetCostAsync(
   blindType: Blind,
@@ -15,7 +19,7 @@ export async function getWorksheetCostAsync(
 ) {
   const blindTotal = getTableEntryCost(windowTableEntryList)
 
-  const getWorksheetExtraCostFn = blindTypeMappedToGetWorksheetExtraCostFn[blindType]
+  const getWorksheetExtraCostFn = getWorksheetExtraCostFunctionMap[blindType]
   if (typeof getWorksheetExtraCostFn === 'undefined')
     throw new Error(`${blindType} does not have a get worksheet extra cost function`)
 
@@ -40,13 +44,75 @@ export async function getWorksheetCostAsync(
   return worksheetCost
 }
 
-const blindTypeMappedToGetWorksheetExtraCostFn: Record<Blind, GetWorksheetExtraCostFn> = {
+export const getWorksheetExtraCostFunctionMap: Record<Blind, GetWorksheetExtraCostFn> = {
   'Kinetics 10mm Cellular Blind': getKineticsExtraListAsync,
   'Kinetics 20mm Cellular Blind': getKineticsExtraListAsync,
   'Kinetics Blockout Roller Blind': getKineticsExtraListAsync,
   'Kinetics Light Filtering Roller Blind': getKineticsExtraListAsync,
   'Kinetics Sunscreen Roller Blind': getKineticsExtraListAsync,
-  'Kinetics Mikronwood 50mm Venetian': getKineticsExtraListAsync
+  'Kinetics Mikronwood 50mm Venetian': getKineticsExtraListAsync,
+
+  'Roman Blind': function (
+    _blindType: Blind,
+    _windowTableEntryList: WindowTableEntry[],
+    _processInputSheetValue: ProcessSheetInputValue,
+    _file: ProjectFile | ProcessFile
+  ): Promise<Extra[]> {
+    throw new Error('Function not implemented.')
+  },
+  'Separate Lining': function (
+    _blindType: Blind,
+    _windowTableEntryList: WindowTableEntry[],
+    _processInputSheetValue: ProcessSheetInputValue,
+    _file: ProjectFile | ProcessFile
+  ): Promise<Extra[]> {
+    throw new Error('Function not implemented.')
+  },
+  'Unlined Curtain': function (
+    _blindType: Blind,
+    _windowTableEntryList: WindowTableEntry[],
+    _processInputSheetValue: ProcessSheetInputValue,
+    _file: ProjectFile | ProcessFile
+  ): Promise<Extra[]> {
+    throw new Error('Function not implemented.')
+  },
+  'Lined Curtain': function (
+    _blindType: Blind,
+    _windowTableEntryList: WindowTableEntry[],
+    _processInputSheetValue: ProcessSheetInputValue,
+    _file: ProjectFile | ProcessFile
+  ): Promise<Extra[]> {
+    throw new Error('Function not implemented.')
+  },
+  'Sheer Curtain': function (
+    _blindType: Blind,
+    _windowTableEntryList: WindowTableEntry[],
+    _processInputSheetValue: ProcessSheetInputValue,
+    _file: ProjectFile | ProcessFile
+  ): Promise<Extra[]> {
+    throw new Error('Function not implemented.')
+  },
+  'Interlined Curtain': function (
+    _blindType: Blind,
+    _windowTableEntryList: WindowTableEntry[],
+    _processInputSheetValue: ProcessSheetInputValue,
+    _file: ProjectFile | ProcessFile
+  ): Promise<Extra[]> {
+    throw new Error('Function not implemented.')
+  },
+  "Lewis's 25mm Aluminium Venetian": getLewissAluminiumExtraListAsync,
+  "Lewis's 50mm Aluminium Venetian": getLewissAluminiumExtraListAsync,
+
+  "Lewis's 50mm Fauxwood Venetian": getLewissFauxwoodExtraListAsync,
+  "Lewis's 63mm Fauxwood Venetian": getLewissFauxwoodExtraListAsync,
+
+  "Lewis's 50mm Phoenixwood Venetian": getLewissPhoenixwoodExtraListAsync,
+  "Lewis's 63mm Phoenixwood Venetian": getLewissPhoenixwoodExtraListAsync,
+
+  'Santa Fe Woodlore Shutter': getSantaFeShutterExtraListAsync,
+  'Santa Fe Woodlore Plus Shutter': getSantaFeShutterExtraListAsync,
+  'Santa Fe Waterproof Woodlore Plus Shutter': getSantaFeShutterExtraListAsync,
+  'Santa Fe Normandy Shutter': getSantaFeShutterExtraListAsync
 }
 
 function getTableEntryCost(windowTableEntryList: WindowTableEntry[]) {
@@ -65,3 +131,17 @@ function getGST(blindTotal: number, extraList: Extra[], GST: number = 0.15) {
 function sumExtraList(extraList: Extra[]) {
   return extraList.reduce((acc, curr) => curr.cost * curr.quantity + acc, 0)
 }
+
+// 'Santa Fe Woodlore Shutter': getSantaFeShutterExtraListAsync,
+//   'Santa Fe Woodlore Plus Shutter': getSantaFeShutterExtraListAsync,
+//   'Santa Fe Waterproof Woodlore Plus Shutter': getSantaFeShutterExtraListAsync,
+//   'Santa Fe Normandy Shutter': getSantaFeShutterExtraListAsync,
+
+//   "Lewis's 25mm Aluminium Venetian": getLewissAluminiumExtraListAsync,
+//   "Lewis's 50mm Aluminium Venetian": getLewissAluminiumExtraListAsync,
+
+//   "Lewis's 50mm Fauxwood Venetian": getLewissFauxwoodExtraListAsync,
+//   "Lewis's 63mm Fauxwood Venetian": getLewissFauxwoodExtraListAsync,
+
+//   "Lewis's 50mm Phoenixwood Venetian": getLewissPhoenixwoodExtraListAsync,
+//   "Lewis's 63mm Phoenixwood Venetian": getLewissPhoenixwoodExtraListAsync,

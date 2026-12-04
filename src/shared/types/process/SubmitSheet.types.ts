@@ -2,12 +2,18 @@ import { Blind } from '@shared/types/blind/blind.types'
 import { KineticsCellularBlind, KineticsRollerBlind } from '@shared/types/blind/kinetics.types'
 import { SantaFeShutterBlind } from '@shared/types/blind/santaFe.types'
 import { KineticsMikronwood, VenetianBlind } from '@shared/types/blind/venetian.types'
-import { Customer } from '@shared/types/worksheet/Customer.types'
+
+export type ProcessSheetCustomerInformation = {
+  customerName: string
+  customerNumber: string
+  invoiceNumber: string
+  salesConsultant: string
+}
 
 export type ProcessSheetInputBase = {
   factoryInstructions: string
   installInstructions: string
-} & Customer
+} & ProcessSheetCustomerInformation
 
 export type KineticsProcessSheetInputValue = {
   blindType: Extract<Blind, KineticsCellularBlind | KineticsRollerBlind | KineticsMikronwood>
@@ -16,11 +22,11 @@ export type KineticsProcessSheetInputValue = {
   smartHub: number
 } & ProcessSheetInputBase
 
-type SantaFeShutterProcessInputValue = {
+export type SantaFeShutterProcessInputValue = {
   blindType: Extract<Blind, SantaFeShutterBlind>
 } & ProcessSheetInputBase
 
-type VenetianProcessInputValue = {
+export type VenetianProcessInputValue = {
   blindType: Extract<Blind, Exclude<VenetianBlind, 'Kinetics Mikronwood 50mm Venetian'>>
 } & ProcessSheetInputBase
 

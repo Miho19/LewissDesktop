@@ -1,4 +1,4 @@
-import { Fabric, ProjectFile, Room } from '@shared/types/Project.types'
+import { Fabric, Room } from '@shared/types/Project.types'
 import { Spec } from '@shared/types/spec/Spec.types'
 
 export type ProcessFile = {

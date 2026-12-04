@@ -11,6 +11,8 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table'
+import { updateWindowTableEntryData } from '@/components/windowTable/utility/updateData'
+import { updateWindowTableEntryCost } from '@/components/windowTable/utility/updatePrice'
 import { getProcessFileWindowTableEntryListAsync } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { Line, ProcessFile } from '@shared/types/process/Process.types'
@@ -46,6 +48,23 @@ function ProcessPageTable(props: Props) {
     }
   }))
 
+  async function updateData(rowIndex: number, columnId: string, value: unknown) {
+    const prevData = data.find((_, index) => index === rowIndex)
+
+    if (typeof prevData === 'undefined') return
+
+    const updatedData = updateWindowTableEntryData(prevData, columnId, value)
+
+    const priceUpdatedWindowTableEntry = await updateWindowTableEntryCost(updatedData)
+
+    setData((prev) => {
+      return prev.map((row, index) => {
+        if (index !== rowIndex) return row
+        return priceUpdatedWindowTableEntry
+      })
+    })
+  }
+
   const table = useTable({
     features: ProcessPageTableFeatures,
     columns: getProcessPageTableColumnDef(blindType),
@@ -55,6 +74,9 @@ function ProcessPageTable(props: Props) {
       size: 150,
       minSize: 50,
       maxSize: 350
+    },
+    meta: {
+      updateData
     }
   })
 

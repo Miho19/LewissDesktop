@@ -2,7 +2,7 @@ import SubmitSheet from '@/components/submitSheet/SubmitSheet'
 import { Sheet } from '@/components/ui/sheet'
 import { Spinner } from '@/components/ui/spinner'
 import WindowFormTable from '@/components/windowTable/WindowFormTable'
-import { mapWindowDisplayList } from '@/utility/process/worksheet/getWorksheetList'
+import { getBlindTypeFromSpec } from '@/utility/process/windowDisplay/getBlindTypeFromSpec'
 import { getWindowDisplayList } from '@/utility/process/windowDisplay/getWindowDisplayList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProjectFile } from '@shared/types/Project.types'
@@ -78,6 +78,29 @@ function WindowTableLoading() {
       <Spinner />
     </div>
   )
+}
+
+function mapWindowDisplayList(windowDisplayList: WindowDisplay[]) {
+  const map: Map<Blind, WindowDisplay[]> = new Map()
+
+  for (const w of windowDisplayList) {
+    const { spec } = w
+    const blindType = getBlindTypeFromSpec(spec)
+
+    if (typeof blindType === 'undefined') {
+      continue
+      // throw new Error('Blind type is undefined')
+    }
+
+    const current = map.get(blindType)
+    if (typeof current === 'undefined') {
+      map.set(blindType, [w])
+    } else {
+      map.set(blindType, [...current, w])
+    }
+  }
+
+  return map
 }
 
 export default WindowTableContainer

@@ -7,15 +7,6 @@ function noPreProcess(_blindType: Blind, windowTableEntry: WindowTableEntry[]) {
   return [...windowTableEntry]
 }
 
-function omitPriceFromWindowTableEntryList(windowTableEntry: WindowTableEntry[]) {
-  return windowTableEntry.map((w) => {
-    const { blindType, tableEntry } = w
-    const { price: _price, ...prop } = tableEntry
-
-    return { blindType: blindType, tableEntry: { ...prop } }
-  })
-}
-
 const preProcessFunctionMap: Record<Blind, PreProcessFn> = {
   'Kinetics 10mm Cellular Blind': preProcessKineticsCellular,
   'Kinetics 20mm Cellular Blind': preProcessKineticsCellular,

@@ -3,10 +3,13 @@ import { describe, vi, it, expect } from 'vitest'
 import {
   getExamplePricingSchedule,
   getExampleAccessorySchedule,
-  getWindowDisplayAndProjectFile
+  getWindowDisplayAndProjectFile,
+  tableEntryListMapToWindowTableEntryList
 } from '../utility'
 import { getWorksheetCostAsync } from '@renderer/utility/process/worksheet/cost'
 import { getTableEntryListAsync } from '@renderer/utility/process/tableEntry'
+import { SantaFeShutterProcessInputValue } from '@shared/types/process/SubmitSheet.types'
+import { SantaFeShutterBlind } from '@shared/types/blind/santaFe.types'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',
@@ -27,18 +30,33 @@ vi.mock(
   }
 )
 
-describe.skip('getWorksheetCostAsync', () => {
-  const blindType: Blind = 'Santa Fe Woodlore Plus Shutter'
+const input: { blindType: Extract<Blind, SantaFeShutterBlind> }[] = [
+  { blindType: 'Santa Fe Normandy Shutter' },
+  { blindType: 'Santa Fe Waterproof Woodlore Plus Shutter' },
+  { blindType: 'Santa Fe Woodlore Plus Shutter' },
+  { blindType: 'Santa Fe Woodlore Shutter' }
+]
 
-  const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
+describe('getWorksheetCostAsync', () => {
+  it.each(input)('should return a worksheet object for $blindType', async ({ blindType }) => {
+    const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
 
-  it('should a worksheet cost object', async () => {
     const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
+    const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
+
+    const extraInput: SantaFeShutterProcessInputValue = {
+      blindType,
+      customerName: '',
+      factoryInstructions: '',
+      installInstructions: '',
+      reference: '',
+      salesConsultant: ''
+    }
 
     const result = await getWorksheetCostAsync(
       blindType,
-      tableEntryList,
-      windowDisplayList,
+      windowTableEntryList,
+      extraInput,
       projectFile
     )
 

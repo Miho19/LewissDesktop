@@ -4,7 +4,9 @@ import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 export async function SubmitInstallWorksheet(
-  windowTableEntryList: WindowTableEntry[],
-  processSheetInputValue: ProcessSheetInputValue,
-  file: ProjectFile | ProcessFile
-) {}
+  _windowTableEntryList: WindowTableEntry[],
+  _processSheetInputValue: ProcessSheetInputValue,
+  _file: ProjectFile | ProcessFile
+) {
+  throw new Error('Function not implemented')
+}

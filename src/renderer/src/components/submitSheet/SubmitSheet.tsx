@@ -4,7 +4,7 @@ import InstructionsFieldSet from '@/components/submitSheet/InstructionsFieldSet'
 import MotorAccessory from '@/components/submitSheet/MotorAccessory'
 import OptionFieldSet from '@/components/submitSheet/OptionFieldSet'
 import { SubmitInstallWorksheet } from '@/components/submitSheet/SubmitInstallWorksheet'
-import { SubmitProcessWorksheet } from '@/components/submitSheet/SubmitProcessWorksheet'
+import { SubmitProcessWorksheetAsync } from '@/components/submitSheet/SubmitProcessWorksheet'
 import ToastMessage from '@/components/toastMessage/ToastMessage'
 
 import { Button } from '@/components/ui/button'
@@ -91,7 +91,7 @@ function SubmitSheet(props: Props) {
 
       switch (submitType) {
         case 'process':
-          await SubmitProcessWorksheet(preProcessedWindowTableEntryList, value, file)
+          await SubmitProcessWorksheetAsync(preProcessedWindowTableEntryList, value, file)
           break
         case 'install':
           await SubmitInstallWorksheet(preProcessedWindowTableEntryList, value, file)
@@ -126,11 +126,11 @@ function SubmitSheet(props: Props) {
     clearError(event.target.name as keyof ProcessSheetErrorObject)
   }
 
-  function referenceOnChange(newValue: string) {
+  function referenceOnChange(inputName: keyof ProcessSheetErrorObject, newValue: string) {
     setValue((prev) => {
-      return { ...prev, reference: newValue }
+      return { ...prev, [inputName]: newValue }
     })
-    clearError('reference')
+    clearError(inputName)
   }
 
   function backButtonOnClick() {
@@ -223,40 +223,42 @@ function SheetContentEmpty() {
 }
 
 function getCustomerInformation(file: ProjectFile | ProcessFile) {
-  if (isProjectFile(file)) {
-    const customer: Customer = {
-      customerName: file.name,
-      reference: file.reference,
-      salesConsultant: file.salesConsultant
-    }
+  let customerName = ''
+  let customerNumber = ''
+  let invoiceNumber = ''
+  let salesConsultant = ''
 
-    return customer
+  if (isProjectFile(file)) {
+    customerName = file.name
+    customerName = file.reference
+    invoiceNumber = ''
+    salesConsultant = file.salesConsultant
   }
 
   if (isProcessFile(file)) {
-    const customer: Customer = {
-      customerName: file.customer.name,
-      reference: file.scheduleRef.replace('-', ''),
-      salesConsultant: file.salesConsultant
-    }
-    return customer
+    customerName = file.customer.name
+    customerName = file.customer.reference
+    invoiceNumber = file.invoiceNumber
+    salesConsultant = file.salesConsultant
   }
 
-  throw new Error('input file is invalid format')
+  return { customerName, customerNumber, invoiceNumber, salesConsultant }
 }
 
 function getInitialInputValue(
   blindType: Blind,
   file: ProjectFile | ProcessFile
 ): ProcessSheetInputValue {
-  const customer = getCustomerInformation(file)
+  const { customerName, customerNumber, invoiceNumber, salesConsultant } =
+    getCustomerInformation(file)
 
   const base: ProcessSheetInputBase = {
-    customerName: customer.customerName,
+    customerName: customerName,
+    customerNumber: customerNumber,
+    invoiceNumber: invoiceNumber,
+    salesConsultant: salesConsultant,
     factoryInstructions: '',
-    installInstructions: '',
-    reference: customer.reference,
-    salesConsultant: customer.salesConsultant
+    installInstructions: ''
   }
 
   switch (blindType) {
@@ -278,7 +280,8 @@ function getInitialErrorObject(blindType: Blind): ProcessSheetErrorObject {
     customerName: { isError: false, message: '' },
     factoryInstructions: { isError: false, message: '' },
     installInstructions: { isError: false, message: '' },
-    reference: { isError: false, message: '' },
+    customerNumber: { isError: false, message: '' },
+    invoiceNumber: { isError: false, message: '' },
     salesConsultant: { isError: false, message: '' }
   }
 

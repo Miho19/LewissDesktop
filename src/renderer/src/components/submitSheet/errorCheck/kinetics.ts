@@ -1,9 +1,9 @@
 import {
   ProcessSheetInputValue,
   ProcessSheetErrorObject,
-  isProcessSheetInputValueKinetics
+  isProcessSheetInputValueKinetics,
+  ProcessSheetCustomerInformation
 } from '@shared/types/process/SubmitSheet.types'
-import { Customer } from '@shared/types/worksheet/Customer.types'
 
 const CUSTOMER_PAGE_NUMBER = 0
 const MOTOR_ACCESSORIES_PAGE_NUMBER = 2
@@ -15,9 +15,10 @@ export function kineticsProcessSheetInputValueIsError(
   if (!isProcessSheetInputValueKinetics(values))
     throw new Error('incorrect process sheet input value type for Kinetics')
 
-  const customer: Customer = {
+  const customer: ProcessSheetCustomerInformation = {
     customerName: values.customerName,
-    reference: values.reference,
+    customerNumber: values.customerNumber,
+    invoiceNumber: values.invoiceNumber,
     salesConsultant: values.salesConsultant
   }
 
@@ -31,7 +32,7 @@ export function kineticsProcessSheetInputValueIsError(
 }
 
 function isCustomerValid(
-  customer: Customer,
+  customer: ProcessSheetCustomerInformation,
   setError: (inputName: keyof ProcessSheetErrorObject, message: string, pageNumber: number) => void
 ) {
   if (customer.customerName.trim().length === 0) {
@@ -39,8 +40,21 @@ function isCustomerValid(
     return false
   }
 
-  if (customer.reference.trim().length !== 10) {
-    setError('reference', 'Must have a length of 10', CUSTOMER_PAGE_NUMBER)
+  const customerNumberAdjusted = customer.customerNumber.trim()
+
+  if (customerNumberAdjusted.length < 5) {
+    setError('customerNumber', 'Length must be at least 5', CUSTOMER_PAGE_NUMBER)
+    return false
+  }
+
+  if (customerNumberAdjusted.length > 6) {
+    setError('customerNumber', 'Maximum length is 6', CUSTOMER_PAGE_NUMBER)
+    return false
+  }
+
+  const invoiceNumberAdjusted = customer.invoiceNumber.trim()
+  if (invoiceNumberAdjusted.length !== 5) {
+    setError('invoiceNumber', 'Length must be 5', CUSTOMER_PAGE_NUMBER)
     return false
   }
 

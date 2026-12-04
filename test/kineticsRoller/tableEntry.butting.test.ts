@@ -6,7 +6,6 @@ import { getTableEntryListAsync } from '@/utility/process/tableEntry'
 import { Blind } from '@shared/types/blind/blind.types'
 import { getExamplePricingSchedule, getExampleAccessorySchedule } from '../utility'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
-import { WindowDisplay } from '@shared/types/WindowDisplay.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 vi.mock(
@@ -59,12 +58,14 @@ describe('Kinetics Roller Table Entry Butting', () => {
     const entries: WindowTableEntry[] = []
     function createWindowTableEntry(
       blindType: Blind,
-      windowDisplay: WindowDisplay,
-      tableEntry: TableEntry
+      tableEntry: TableEntry,
+      roomId: string,
+      windowId: string
     ) {
       const newEntry: WindowTableEntry = {
+        roomId,
+        windowId,
         blindType,
-        windowDisplay,
         tableEntry
       }
 

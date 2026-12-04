@@ -22,7 +22,7 @@ import { toast } from 'sonner'
 type Props = {
   value: ProcessSheetInputValue
   onInputChange: (event: ChangeEvent<HTMLInputElement>) => void
-  referenceOnChange: (newValue: string) => void
+  referenceOnChange: (inputName: keyof ProcessSheetErrorObject, newValue: string) => void
   errorObject: ProcessSheetErrorObject
   onSelectChange: (inputName: keyof ProcessSheetErrorObject, value: string) => void
 }
@@ -58,6 +58,8 @@ function CustomerFieldSet(props: Props) {
     consultant.functions.includes('Consultant')
   )
 
+  console.log(value)
+
   return (
     <FieldSet className="w-full">
       <FieldLegend>Customer</FieldLegend>
@@ -76,39 +78,49 @@ function CustomerFieldSet(props: Props) {
         )}
       </Field>
 
-      <Field data-invalid={!!errorObject.reference.isError}>
-        <FieldLabel htmlFor="reference">Reference</FieldLabel>
-
+      <Field data-invalid={!!errorObject.customerNumber.isError}>
+        <FieldLabel htmlFor="customerNumber">Customer Number</FieldLabel>
         <InputOTP
-          id="reference"
-          name="reference"
-          maxLength={10}
-          value={value.reference}
-          onChange={referenceOnChange}
+          id="customerNumber"
+          name="customerNumber"
+          maxLength={6}
+          value={value.customerNumber}
+          onChange={(newValue) => referenceOnChange('customerNumber', newValue)}
         >
-          <InputOTPGroup>
-            {[...Array(5)].map((_, index) => (
-              <InputOTPSlot
-                index={index}
-                aria-invalid={!!errorObject.reference.isError}
-                key={index}
-              />
-            ))}
-          </InputOTPGroup>
-          <InputOTPSeparator className="mx-2" />
-          <InputOTPGroup>
-            {[...Array(5)].map((_, index) => (
-              <InputOTPSlot
-                index={index + 5}
-                aria-invalid={!!errorObject.reference.isError}
-                key={index + 5}
-              />
-            ))}
-          </InputOTPGroup>
+          {[...Array(6)].map((_, index) => (
+            <InputOTPSlot
+              index={index}
+              aria-invalid={!!errorObject.customerNumber.isError}
+              key={index}
+            />
+          ))}
         </InputOTP>
 
-        {errorObject.reference.isError && (
-          <FieldDescription>{errorObject.reference.message}</FieldDescription>
+        {errorObject.customerNumber.isError && (
+          <FieldDescription>{errorObject.customerNumber.message}</FieldDescription>
+        )}
+      </Field>
+
+      <Field data-invalid={!!errorObject.invoiceNumber.isError}>
+        <FieldLabel htmlFor="invoiceNumber">Invoice Number</FieldLabel>
+        <InputOTP
+          id="invoiceNumber"
+          name="invoiceNumber"
+          maxLength={5}
+          value={value.invoiceNumber}
+          onChange={(newValue) => referenceOnChange('invoiceNumber', newValue)}
+        >
+          {[...Array(5)].map((_, index) => (
+            <InputOTPSlot
+              index={index}
+              aria-invalid={!!errorObject.invoiceNumber.isError}
+              key={index}
+            />
+          ))}
+        </InputOTP>
+
+        {errorObject.invoiceNumber.isError && (
+          <FieldDescription>{errorObject.invoiceNumber.message}</FieldDescription>
         )}
       </Field>
 
