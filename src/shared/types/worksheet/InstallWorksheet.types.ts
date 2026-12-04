@@ -4,7 +4,7 @@ import { Customer, CustomerPersonalInformation } from '@shared/types/worksheet/C
 
 export type InstallCustomer = Customer & CustomerPersonalInformation
 
-type InstallWindowTableEntry = {
+export type InstallWindowTableEntry = {
   blindType: Blind
   roomId: string
   windowId: string
