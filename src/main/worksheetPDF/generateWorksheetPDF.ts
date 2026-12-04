@@ -97,7 +97,7 @@ function getAuthor(worksheet: Worksheet) {
   return currentUser
 }
 
-function getPageNumberText(currentPage: number, pageCount: number): Content {
+export function getPageNumberText(currentPage: number, pageCount: number): Content {
   if (pageCount === 1) return { text: '', margin: [0, 0, 0, 0] }
   return {
     text: `${currentPage}/${pageCount}`,

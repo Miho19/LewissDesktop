@@ -1,4 +1,6 @@
+import { openWorksheetPDF } from '@/utility/process/pdf/openWorksheetPDF'
 import { getInstallWorksheetAsync } from '@/utility/process/worksheet/getInstallWorksheet'
+import { uploadInstallWorksheet } from '@/utility/process/worksheet/uploadWorksheet'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile } from '@shared/types/Project.types'
@@ -14,38 +16,18 @@ export async function SubmitInstallWorksheet(
     processSheetInputValue,
     file
   )
+
+  const createPDFResponse = await uploadInstallWorksheet(installWorksheet, file)
+  if (createPDFResponse.status === 'failure') {
+    throw new Error(createPDFResponse.error.message)
+  }
+
+  await window.api.openPDF('test', createPDFResponse.pdf)
+
+  //   ToastMessage({
+  //     id: 'SubmitProcessWorksheet',
+  //     title: 'Process Worksheet',
+  //     message: 'Successfully submitted worksheet',
+  //     type: 'success'
+  //   })
 }
-
-//  const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)
-//   if (!uploadWorksheetResponse.ok) {
-//     throw new Error(uploadWorksheetResponse.error)
-//   }
-
-//   const createPDFResponse = await createWorksheetPDF(worksheet)
-//   if (createPDFResponse.status === 'failure') {
-//     throw new Error(createPDFResponse.error.message)
-//   }
-
-//   const pdfToSharePointResponse = await uploadWorksheetPDFToSharePoint(worksheet, createPDFResponse)
-//   if (!pdfToSharePointResponse.ok) {
-//     throw new Error(pdfToSharePointResponse.error)
-//   }
-
-//   const writeToOrderResponse = await uploadWorksheetPDFToOrder(worksheet, createPDFResponse)
-//   if (!writeToOrderResponse.ok) {
-//     throw new Error(writeToOrderResponse.error)
-//   }
-
-//   const writeToPendingResponse = await uploadWorksheetPDFToPending(worksheet, createPDFResponse)
-//   if (!writeToPendingResponse.ok) {
-//     throw new Error(writeToPendingResponse.error)
-//   }
-
-//   await openWorksheetPDF(worksheet, createPDFResponse)
-
-//   ToastMessage({
-//     id: 'SubmitProcessWorksheet',
-//     title: 'Process Worksheet',
-//     message: 'Successfully submitted worksheet',
-//     type: 'success'
-//   })
