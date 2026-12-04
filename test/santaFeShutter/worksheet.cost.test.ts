@@ -49,7 +49,8 @@ describe('getWorksheetCostAsync', () => {
       customerName: '',
       factoryInstructions: '',
       installInstructions: '',
-      reference: '',
+      customerNumber: '',
+      invoiceNumber: '',
       salesConsultant: ''
     }
 

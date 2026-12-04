@@ -74,7 +74,8 @@ describe('Kinetics Generate Worksheet PDF', () => {
       customerName: '',
       factoryInstructions: '',
       installInstructions: '',
-      reference: '',
+      customerNumber: '',
+      invoiceNumber: '',
       salesConsultant: ''
     }
 

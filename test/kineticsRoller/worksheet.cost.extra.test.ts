@@ -50,7 +50,8 @@ describe('getKineticsExtraListAsync', () => {
       customerName: '',
       factoryInstructions: '',
       installInstructions: '',
-      reference: '',
+      customerNumber: '',
+      invoiceNumber: '',
       salesConsultant: ''
     }
 

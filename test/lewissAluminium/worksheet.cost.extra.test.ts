@@ -48,7 +48,8 @@ describe('getLewissAluminiumExtraListAsync', () => {
       customerName: '',
       factoryInstructions: '',
       installInstructions: '',
-      reference: '',
+      customerNumber: '',
+      invoiceNumber: '',
       salesConsultant: ''
     }
 

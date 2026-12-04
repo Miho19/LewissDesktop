@@ -30,9 +30,7 @@ import {
   ProcessSheetSubmit
 } from '@shared/types/process/SubmitSheet.types'
 import { isProjectFile, ProjectFile } from '@shared/types/Project.types'
-
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
-import { Customer } from '@shared/types/worksheet/Customer.types'
 
 import { ChangeEvent, useRef, useState } from 'react'
 

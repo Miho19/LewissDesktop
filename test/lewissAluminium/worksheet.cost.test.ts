@@ -50,7 +50,8 @@ describe.skip('getWorksheetCostAsync', () => {
       customerName: '',
       factoryInstructions: '',
       installInstructions: '',
-      reference: '',
+      customerNumber: '',
+      invoiceNumber: '',
       salesConsultant: ''
     }
     const result = await getWorksheetCostAsync(

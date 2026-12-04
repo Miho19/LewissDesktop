@@ -43,7 +43,8 @@ describe.skip('getSantaFeShutterExtraListAsync', () => {
       customerName: '',
       factoryInstructions: '',
       installInstructions: '',
-      reference: '',
+      customerNumber: '',
+      invoiceNumber: '',
       salesConsultant: ''
     }
 
