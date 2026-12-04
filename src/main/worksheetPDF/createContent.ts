@@ -1,11 +1,11 @@
-import { createWindowWareHeaderAsync, getKineticsTitle } from '@main/pdf/kinetics'
-import { createLewissHeaderAsync, getLewissTitle } from '@main/pdf/lewiss'
-import { createSantaFeOrderLogoAsync, getSantaFeTitle } from '@main/pdf/santaFe'
+import { createWindowWareHeaderAsync, getKineticsTitle } from '@main/worksheetPDF/kinetics'
+import { createLewissHeaderAsync, getLewissTitle } from '@main/worksheetPDF/lewiss'
+import { createSantaFeOrderLogoAsync, getSantaFeTitle } from '@main/worksheetPDF/santaFe'
 import {
   createCostTotalColumn,
   createCustomerInformationColumn,
   createTable
-} from '@main/pdf/shared'
+} from '@main/worksheetPDF/shared'
 import { Blind } from '@shared/types/blind/blind.types'
 import { GetLogoHeaderFn, GetPDFTitleFn } from '@shared/types/pdf.types'
 import { Worksheet } from '@shared/types/worksheet/Worksheet.types'

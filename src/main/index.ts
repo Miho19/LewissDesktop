@@ -11,7 +11,7 @@ import type { Blind } from '@shared/types/blind/blind.types'
 import { GETPricingSchedule } from './http/GETPricingSchedule'
 import { GETAccessorySchedule } from './http/GETAccessorySchedule'
 import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
-import { generateWorksheetPDF } from '@main/pdf/generateWorksheetPDF'
+
 import fs from 'node:fs/promises'
 import { ApplicationInformation } from '@shared/types/Application.types'
 import { ProjectFile } from '@shared/types/Project.types'
@@ -20,6 +20,10 @@ import { POSTFileResponse } from '@shared/types/Folder.types'
 import { POSTHistoryPDF, writePDFToDisk } from '@main/http/POSTHistoryPDF'
 import { GETProcessFile } from '@main/http/GETProcessFile'
 import { ProcessFile } from '@shared/types/process/Process.types'
+import { InstallWorksheet } from '@shared/types/worksheet/InstallWorksheet.types'
+import { PDFResponse } from '@shared/types/pdf.types'
+import { generateWorksheetPDFAsync } from '@main/worksheetPDF/generateWorksheetPDF'
+import { generateInstallWorksheetPDFAsync } from '@main/installPDF/generateInstallWorksheetPDF'
 
 function createWindow(): void {
   // Create the browser window.
@@ -147,7 +151,7 @@ ipcMain.handle('get-accessory-schedule', async (_event, blindType: Blind) => {
 
 ipcMain.handle('create-worksheet-pdf', async (_event, worksheet: Worksheet) => {
   try {
-    const response = await generateWorksheetPDF(worksheet)
+    const response = await generateWorksheetPDFAsync(worksheet)
     return { status: 'success', pdf: response }
   } catch (error) {
     if (error instanceof Error && log) console.error(error)
@@ -304,3 +308,35 @@ ipcMain.handle('get-process-file', async (_event, fileId: string) => {
     throw new Error('failed to fetch process file', { cause: error })
   }
 })
+
+ipcMain.handle(
+  'create-install-worksheet-pdf',
+  async (_event, worksheet: InstallWorksheet, file: ProjectFile | ProcessFile) => {
+    try {
+      const response = await generateInstallWorksheetPDFAsync(worksheet, file)
+
+      const pdfResponse: PDFResponse = {
+        status: 'success',
+        pdf: response
+      }
+
+      return pdfResponse
+    } catch (error) {
+      if (error instanceof Error && log) console.error(error)
+
+      const message = error instanceof Error ? error.message : `${error}`
+
+      const errorHandle: Error = {
+        name: 'create install worksheet pdf',
+        message
+      }
+
+      const pdfResponse: PDFResponse = {
+        status: 'failure',
+        error: errorHandle
+      }
+
+      return pdfResponse
+    }
+  }
+)

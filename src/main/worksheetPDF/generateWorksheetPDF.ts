@@ -1,11 +1,11 @@
-import { createContentAsync } from '@main/pdf/createContent'
-import { createPDFDocumentAsync } from '@main/pdf/pdfMake'
-import { getDeliverToText } from '@main/pdf/shared'
+import { createContentAsync } from '@main/worksheetPDF/createContent'
+import { createPDFDocumentAsync } from '@main/worksheetPDF/pdfMake'
+import { getDeliverToText } from '@main/worksheetPDF/shared'
 import { Blind } from '@shared/types/blind/blind.types'
 import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
 import { Content, TDocumentDefinitions, TDocumentInformation } from 'pdfmake/interfaces'
 
-export async function generateWorksheetPDF(worksheet: Worksheet) {
+export async function generateWorksheetPDFAsync(worksheet: Worksheet) {
   const content = await createContentAsync(worksheet)
   const metaData = getDocumentMetaData(worksheet)
 

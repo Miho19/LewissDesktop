@@ -11,6 +11,7 @@ import type {
 import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
 import type { ApplicationInformation } from '@shared/types/Application.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
+import { InstallWorksheet } from '@shared/types/worksheet/InstallWorksheet.types'
 
 export interface Api {
   getStaffList: () => Promise<GETStaffResponse>
@@ -32,6 +33,10 @@ export interface Api {
   writeWorksheetPDFToOrder: (worksheet: Worksheet, pdfBase64: string) => Promise<POSTFileResponse>
   writeWorksheetPDFToPending: (worksheet: Worksheet, pdfBase64: string) => Promise<POSTFileResponse>
   getProcessFile: (fileId: string) => Promise<ProcessFile>
+  createInstallWorksheetPDF: (
+    worksheet: InstallWorksheet,
+    file: ProjectFile | ProcessFile
+  ) => Promise<PDFResponse>
 }
 
 declare global {
