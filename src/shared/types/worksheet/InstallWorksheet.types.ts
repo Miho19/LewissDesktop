@@ -1,7 +1,8 @@
 import { Blind } from '@shared/types/blind/blind.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
+import { Customer, CustomerPersonalInformation } from '@shared/types/worksheet/Customer.types'
 
-type InstallCustomer = {}
+export type InstallCustomer = Customer & CustomerPersonalInformation
 
 type InstallWindowTableEntry = {
   blindType: Blind
