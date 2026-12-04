@@ -2,6 +2,11 @@ import { createColumn, createHorizontalLineWithText } from '@main/worksheetPDF/s
 import { InstallWorksheet } from '@shared/types/worksheet/InstallWorksheet.types'
 import { Column, Content } from 'pdfmake/interfaces'
 
+/**
+ * Move logo to bottom right
+ * we make column for customer info <----> worksheet info (ref, blind count, consultant name, consultant phone, consultant email, newBuild )
+ */
+
 export function getInstallWorksheetInformation(worksheet: InstallWorksheet) {
   const installWorksheetInformationStack = getWorksheetInformationStack(worksheet)
   const installInstructionStack = getInstallInstructions(worksheet)
@@ -9,7 +14,7 @@ export function getInstallWorksheetInformation(worksheet: InstallWorksheet) {
   const column: Column = {
     columns: [
       { width: 'auto', stack: installWorksheetInformationStack },
-      '*',
+      { text: '', width: '*' },
       { width: 'auto', stack: installInstructionStack }
     ]
   }
@@ -36,24 +41,21 @@ function getInstallInstructions(worksheet: InstallWorksheet) {
 function getWorksheetInformationStack(worksheet: InstallWorksheet) {
   const content: Content[] = []
 
-
   return content
 }
 
 function getColumn(leftName: string, rightValue: string) {
-   
+  const key: Column = {
+    text: leftName,
+    width: 'auto',
+    alignment: 'left',
+    noWrap: true
+  }
 
-    const key: Column = {
-        text: leftName,
-        width: 'auto',
-        alignment: 'left',
-        noWrap: true
-    }
+  const value: Column = {
+    text: rightValue,
+    width: ''
+  }
 
-    const value: Column = {
-        text: rightValue
-        width: ''
-    }
-
-    return createColumn(key, value)
+  return createColumn(key, value)
 }
