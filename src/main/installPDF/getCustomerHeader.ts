@@ -1,27 +1,43 @@
-import { InstallCustomer } from '@shared/types/worksheet/InstallWorksheet.types'
-import { Column, ContentImage, ContentStack, ContentText } from 'pdfmake/interfaces'
+import { createColumn } from '@main/worksheetPDF/shared'
+import { isProcessFile, ProcessFile } from '@shared/types/process/Process.types'
+import { isProjectFile, ProjectFile } from '@shared/types/Project.types'
+import { InstallCustomer, InstallWorksheet } from '@shared/types/worksheet/InstallWorksheet.types'
+import { Column, Content, ContentStack, ContentText } from 'pdfmake/interfaces'
 
-export async function getCustomerHeaderAsync(customer: InstallCustomer) {
-  const logo = await getLewissLogoAsync()
-
+export async function getCustomerHeaderAsync(
+  customer: InstallCustomer,
+  worksheet: InstallWorksheet,
+  file: ProjectFile | ProcessFile
+) {
   const customerInformation = getCustomerInformationStack(customer)
+  const worksheetInformation = getWorksheetInformationStack(worksheet, file)
 
-  const column: Column = {
-    marginBottom: 10,
-    columns: [customerInformation, { text: '', width: '*' }, logo]
+  const columns: Column[] = [{ text: '', width: '*' }]
+
+  columns.unshift({ stack: [customerInformation], width: 'auto' })
+  columns.push({ stack: [worksheetInformation], width: 'auto', noWrap: true })
+
+  const content: Content = {
+    columns: columns,
+    margin: [0, 0, 0, 15]
   }
 
-  return column
+  return content
 }
 
-async function getLewissLogoAsync() {
-  const lewissLogo = await import('../../../resources/lewissLogoBlack.png?inline')
-  const logo: ContentImage = {
-    image: lewissLogo.default,
-    width: 128
+function getNewBuildStatus(file: ProjectFile | ProcessFile) {
+  if (isProjectFile(file)) {
+    if (file.newBuild.toLocaleLowerCase().includes('yes')) return 'Yes'
+    if (file.newBuild.toLocaleLowerCase().includes('no')) return 'No'
+
+    return 'No'
   }
 
-  return logo
+  if (isProcessFile(file)) {
+    return file.order.isNewBuild ? 'Yes' : 'No'
+  }
+
+  return 'No'
 }
 
 function getCustomerInformationStack(customer: InstallCustomer) {
@@ -66,8 +82,51 @@ function getCustomerInformationStack(customer: InstallCustomer) {
   }
 
   const stack: ContentStack = {
-    stack: [customerNameText, phoneText, emailText, addressLine1, addressLine2, addressLine3]
+    stack: [customerNameText, phoneText, emailText, addressLine1, addressLine2, addressLine3],
+    unbreakable: true
   }
 
   return stack
+}
+
+// we make column for customer info <----> worksheet info (ref, blind count, consultant name, consultant phone, consultant email, newBuild )
+
+function getWorksheetInformationStack(
+  worksheet: InstallWorksheet,
+  file: ProjectFile | ProcessFile
+) {
+  const { customer } = worksheet
+
+  const reference = getColumn('Reference', customer.reference)
+  const blindCount = getColumn('Blind Count', `${worksheet.windowTableEntryList.length}`)
+  const newBuild = getColumn('New Build', getNewBuildStatus(file))
+  const consultantName = getColumn('Consultant', worksheet.customer.salesConsultant)
+
+  const content: ContentStack = {
+    stack: [reference, blindCount, newBuild, consultantName],
+    unbreakable: true
+  }
+
+  return content
+}
+
+function getColumn(leftName: string, rightValue: string) {
+  const key: Column = {
+    text: leftName,
+    width: 'auto',
+    alignment: 'left',
+    noWrap: true,
+    bold: true,
+    marginBottom: 5
+  }
+
+  const value: Column = {
+    text: rightValue,
+    width: '*',
+    alignment: 'right',
+    noWrap: true,
+    marginBottom: 5
+  }
+
+  return createColumn(key, value)
 }

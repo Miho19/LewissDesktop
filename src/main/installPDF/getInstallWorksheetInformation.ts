@@ -1,25 +1,16 @@
-import { createColumn, createHorizontalLineWithText } from '@main/worksheetPDF/shared'
+import { createHorizontalLineWithText } from '@main/worksheetPDF/shared'
 import { InstallWorksheet } from '@shared/types/worksheet/InstallWorksheet.types'
-import { Column, Content } from 'pdfmake/interfaces'
-
-/**
- * Move logo to bottom right
- * we make column for customer info <----> worksheet info (ref, blind count, consultant name, consultant phone, consultant email, newBuild )
- */
+import { Content } from 'pdfmake/interfaces'
 
 export function getInstallWorksheetInformation(worksheet: InstallWorksheet) {
-  const installWorksheetInformationStack = getWorksheetInformationStack(worksheet)
   const installInstructionStack = getInstallInstructions(worksheet)
 
-  const column: Column = {
-    columns: [
-      { width: 'auto', stack: installWorksheetInformationStack },
-      { text: '', width: '*' },
-      { width: 'auto', stack: installInstructionStack }
-    ]
+  const content: Content = {
+    stack: [installInstructionStack],
+    margin: [0, 15, 0, 15]
   }
 
-  return column
+  return content
 }
 
 function getInstallInstructions(worksheet: InstallWorksheet) {
@@ -36,26 +27,4 @@ function getInstallInstructions(worksheet: InstallWorksheet) {
   content.push(instructionContent)
 
   return content
-}
-
-function getWorksheetInformationStack(worksheet: InstallWorksheet) {
-  const content: Content[] = []
-
-  return content
-}
-
-function getColumn(leftName: string, rightValue: string) {
-  const key: Column = {
-    text: leftName,
-    width: 'auto',
-    alignment: 'left',
-    noWrap: true
-  }
-
-  const value: Column = {
-    text: rightValue,
-    width: ''
-  }
-
-  return createColumn(key, value)
 }

@@ -15,7 +15,7 @@ export async function createInstallWorksheetContentAsync(
 
   if (windowTableEntryList.length === 0) throw new Error(`Window table entry list is empty`)
 
-  const customerHeader = await getCustomerHeaderAsync(customer)
+  const customerHeader = await getCustomerHeaderAsync(customer, worksheet, file)
   content.push(customerHeader)
 
   const worksheetContent = getInstallWorksheetInformation(worksheet)

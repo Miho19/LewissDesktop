@@ -13,20 +13,33 @@ export async function generateInstallWorksheetPDFAsync(
   const content = await createInstallWorksheetContentAsync(worksheet, file)
   const metaData = getDocumentMetaData(worksheet)
 
+  const lewissLogo = await import('../../../resources/lewissLogoBlack.png?inline')
+  const logoString = lewissLogo.default
+
   const document: TDocumentDefinitions = {
     content: content,
     info: metaData,
     pageOrientation: 'landscape',
     defaultStyle: { font: 'Roboto' },
-    footer: (currentPage, pageCount) => {
-      return getPageNumberText(currentPage, pageCount)
-    }
+    pageMargins: [40, 40, 40, 80],
+    footer: (currentPage, pageCount) => ({
+      margin: [40, 10, 40, 10],
+      columns: [
+        { text: getCurrentPageText(currentPage, pageCount), margin: [0, 8, 0, 0], fontSize: 9 },
+        { image: logoString, fit: [70, 70], alignment: 'right' }
+      ]
+    })
   }
 
   const pdfDoc = await createPDFDocumentAsync(document)
   const base64 = await pdfDoc.getBase64()
 
   return base64
+}
+
+function getCurrentPageText(currentPage: number, pageCount: number) {
+  if (pageCount === 1) return ' '
+  return `${currentPage}/${pageCount}`
 }
 
 function getDocumentMetaData(worksheet: InstallWorksheet) {
