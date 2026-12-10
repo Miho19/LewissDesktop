@@ -177,7 +177,7 @@ function SubmitSheet(props: Props) {
         <SheetDescription className="w-full flex justify-between items-center"></SheetDescription>
       </SheetHeader>
 
-      <form className="flex w-full px-4" id="create-worksheet-form" onSubmit={onSubmitHandler}>
+      <form className="flex flex-col px-4" id="create-worksheet-form" onSubmit={onSubmitHandler}>
         {page === 0 && (
           <CustomerFieldSet
             onInputChange={onInputChange}

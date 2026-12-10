@@ -12,7 +12,7 @@ function InstructionsFieldSet(props: Props) {
   const { value, onInputChange } = props
 
   return (
-    <FieldSet className="w-full">
+    <FieldSet className="min-w-0">
       <FieldLegend>Special Instructions</FieldLegend>
 
       <Field>
