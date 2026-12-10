@@ -101,9 +101,10 @@ function getWorksheetInformationStack(
   const blindCount = getColumn('Blind Count', `${worksheet.windowTableEntryList.length}`)
   const newBuild = getColumn('New Build', getNewBuildStatus(file))
   const consultantName = getColumn('Consultant', worksheet.customer.salesConsultant)
+  const consultantPhoneNumber = getColumn(' ', worksheet.customer.salesConsultantPhoneNumber)
 
   const content: ContentStack = {
-    stack: [reference, blindCount, newBuild, consultantName],
+    stack: [reference, blindCount, newBuild, consultantName, consultantPhoneNumber],
     unbreakable: true
   }
 

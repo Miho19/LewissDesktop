@@ -11,7 +11,7 @@ export async function createInstallWorksheetContentAsync(
 ) {
   const content: Content[] = []
 
-  const { blindType, customer, windowTableEntryList, installInstructions } = worksheet
+  const { blindType, customer, windowTableEntryList } = worksheet
 
   if (windowTableEntryList.length === 0) throw new Error(`Window table entry list is empty`)
 

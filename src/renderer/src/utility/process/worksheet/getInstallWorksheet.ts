@@ -1,3 +1,4 @@
+import { getStaffList } from '@/hook/useStaffList'
 import { isProcessFile, ProcessFile } from '@shared/types/process/Process.types'
 import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { isProjectFile, ProjectFile } from '@shared/types/Project.types'
@@ -19,7 +20,7 @@ export async function getInstallWorksheetAsync(
   file: ProjectFile | ProcessFile
 ) {
   const blindType = windowTableEntryList[0].blindType
-  const installCustomer = getInstallCustomer(processSheetInputValue, file)
+  const installCustomer = await getInstallCustomer(processSheetInputValue, file)
   const installInstructions = processSheetInputValue.installInstructions
   const installWindowTableEntryList = getInstallWindowTableEntryList(windowTableEntryList)
 
@@ -48,7 +49,7 @@ function getInstallWindowTableEntryList(windowTableEntryList: WindowTableEntry[]
   })
 }
 
-function getInstallCustomer(
+async function getInstallCustomer(
   processInputSheetValue: ProcessSheetInputValue,
   file: ProjectFile | ProcessFile
 ) {
@@ -58,14 +59,30 @@ function getInstallCustomer(
 
   const personalInformation = getPersonalCustomerInformation(file)
 
+  const salesConsultantPhoneNumber = await getSalesConsultantPhone(salesConsultant)
+
   const installCustomer: InstallCustomer = {
     customerName,
     reference,
     salesConsultant,
+    salesConsultantPhoneNumber,
     ...personalInformation
   }
 
   return installCustomer
+}
+
+async function getSalesConsultantPhone(salesConsultant: string) {
+  const staffList = await getStaffList()
+
+  const consultant = staffList.consultants.find(
+    (c) => c.name.localeCompare(salesConsultant, undefined, { sensitivity: 'base' }) === 0
+  )
+
+  if (typeof consultant === 'undefined')
+    throw new Error(`${salesConsultant} does not exist in staff list`)
+
+  return consultant.phone
 }
 
 function getPersonalCustomerInformation(file: ProjectFile | ProcessFile) {
