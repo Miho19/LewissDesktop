@@ -1,3 +1,4 @@
+import { Blind } from '@shared/types/blind/blind.types'
 import {
   InstallWindowTableEntry,
   InstallWorksheet
@@ -5,33 +6,52 @@ import {
 import { Content } from 'pdfmake'
 import { ContentTable, TableCell } from 'pdfmake/interfaces'
 
-export function getInstallWorksheetBlindTitle(worksheet: InstallWorksheet) {
-  const { blindType } = worksheet
+export function getInstallWorksheetBlindContent(worksheet: InstallWorksheet) {
+  const map = getWindowTableEntryListMap(worksheet.windowTableEntryList)
 
-  const content: Content = {
-    text: `${blindType}`,
-    marginBottom: 15,
-    fontSize: 28,
-    bold: true,
-    noWrap: true
+  const content: Content[] = []
+
+  for (const [blindType, windowTableEntryList] of map) {
+    if (windowTableEntryList.length === 0) continue
+    const output = getTablePage(blindType, windowTableEntryList)
+    content.push(output)
   }
 
   return content
 }
 
-export function getInstallWorksheetBlindTable(worksheet: InstallWorksheet) {
-  const header = getTableHeader(worksheet.windowTableEntryList[0])
-  const widthArray = getTableWidthArray(worksheet.windowTableEntryList[0])
+function getWindowTableEntryListMap(windowTableEntryList: InstallWindowTableEntry[]) {
+  const map = new Map<Blind, InstallWindowTableEntry[]>()
+  for (const entry of windowTableEntryList) {
+    const { blindType } = entry
+    const current = map.get(blindType)
+    if (typeof current === 'undefined') {
+      map.set(blindType, [entry])
+    } else {
+      map.set(blindType, [...current, entry])
+    }
+  }
 
-  const content: ContentTable = {
+  return map
+}
+
+function getTablePage(blindType: Blind, windowTableEntryList: InstallWindowTableEntry[]) {
+  const header = getTableHeader(windowTableEntryList[0])
+  const widthArray = getTableWidthArray(windowTableEntryList[0])
+  const headerTitle = getTableHeaderTitle(blindType, header)
+
+  const table: ContentTable = {
+    pageBreak: 'before',
     table: {
-      headerRows: 1,
+      headerRows: 2,
       dontBreakRows: true,
       keepWithHeaderRows: 1,
       widths: widthArray,
-      body: [header]
+      body: [headerTitle, header]
     },
     layout: {
+      defaultBorder: false,
+
       paddingBottom: () => {
         return 5
       },
@@ -51,10 +71,29 @@ export function getInstallWorksheetBlindTable(worksheet: InstallWorksheet) {
     marginBottom: 14
   }
 
-  const tableData = getTableEntryData(worksheet.windowTableEntryList)
-  content.table.body.push(...tableData)
+  const tableData = getTableEntryData(windowTableEntryList)
+  table.table.body.push(...tableData)
 
-  return content
+  return table
+}
+
+function getTableHeaderTitle(blindType: Blind, header: TableCell[]) {
+  const tableCell: TableCell[] = []
+
+  const title: TableCell = {
+    text: `${blindType}`,
+    marginBottom: 15,
+    fontSize: 28,
+    bold: true,
+    noWrap: true,
+    colSpan: header.length
+  }
+
+  tableCell.push(title)
+
+  while (tableCell.length < header.length) tableCell.push({})
+
+  return tableCell
 }
 
 function getTableHeader(windowTableEntry: InstallWindowTableEntry) {
@@ -67,13 +106,14 @@ function getTableHeader(windowTableEntry: InstallWindowTableEntry) {
     })
     .filter((c) => typeof c !== 'undefined')
 
-  const columnContentArray: Content[] = columnStringArray.map((column) => {
+  const columnContentArray: TableCell[] = columnStringArray.map((column) => {
     return {
       text: column,
       alignment: 'center',
       verticalAlignment: 'middle',
       fontSize: 9,
-      bold: true
+      bold: true,
+      border: [true, true, true, true]
     }
   })
 
@@ -122,7 +162,8 @@ function getTableEntryData(tableEntryList: InstallWindowTableEntry[]) {
           text: adjustedValue,
           alignment: 'center',
           verticalAlignment: 'middle',
-          fontSize: 9
+          fontSize: 9,
+          border: [true, true, true, true]
         }
 
         return tableCell

@@ -1,7 +1,4 @@
-import {
-  getInstallWorksheetBlindTable,
-  getInstallWorksheetBlindTitle
-} from '@main/installPDF/getBlindInformation'
+import { getInstallWorksheetBlindContent } from '@main/installPDF/getBlindInformation'
 import { getCustomerHeaderAsync } from '@main/installPDF/getCustomerHeader'
 import {
   getInstallWorksheetExtraList,
@@ -29,14 +26,8 @@ export async function createInstallWorksheetContentAsync(
   const worksheetContent = getInstallWorksheetInformation(worksheet)
   content.push(worksheetContent)
 
-  // Page Break
-  content.push({ text: '', pageBreak: 'after' })
-
-  const blindTitle = getInstallWorksheetBlindTitle(worksheet)
-  content.push(blindTitle)
-
-  const blindTable = getInstallWorksheetBlindTable(worksheet)
-  content.push(blindTable)
+  const blindContent = getInstallWorksheetBlindContent(worksheet)
+  content.push(blindContent)
 
   if (shouldInstallWorksheetExtraListBeDisplayed(worksheet)) {
     // Page Break
