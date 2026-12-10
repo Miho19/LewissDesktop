@@ -10,10 +10,10 @@ export function getInstallWorksheetBlindTitle(worksheet: InstallWorksheet) {
 
   const content: Content = {
     text: `${blindType}`,
+    marginBottom: 15,
+    fontSize: 28,
     bold: true,
-    fontSize: 20,
-    noWrap: true,
-    marginBottom: 15
+    noWrap: true
   }
 
   return content

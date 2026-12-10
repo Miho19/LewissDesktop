@@ -19,7 +19,7 @@ export async function createInstallWorksheetContentAsync(
 ) {
   const content: Content[] = []
 
-  const { blindType, customer, windowTableEntryList } = worksheet
+  const { customer, windowTableEntryList } = worksheet
 
   if (windowTableEntryList.length === 0) throw new Error(`Window table entry list is empty`)
 
@@ -40,7 +40,14 @@ export async function createInstallWorksheetContentAsync(
 
   if (shouldInstallWorksheetExtraListBeDisplayed(worksheet)) {
     // Page Break
-    content.push({ text: '', pageBreak: 'after' })
+    content.push({
+      text: 'Accessories',
+      pageBreak: 'before',
+      marginBottom: 15,
+      fontSize: 28,
+      bold: true,
+      noWrap: true
+    })
     const extraList = getInstallWorksheetExtraList(worksheet)
     content.push(extraList)
   }

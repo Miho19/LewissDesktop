@@ -1,6 +1,6 @@
 import { createColumn } from '@main/worksheetPDF/shared'
 import { InstallWorksheet } from '@shared/types/worksheet/InstallWorksheet.types'
-import { Column, ContentStack } from 'pdfmake/interfaces'
+import { Column, Content, ContentStack } from 'pdfmake/interfaces'
 
 export function shouldInstallWorksheetExtraListBeDisplayed(worksheet: InstallWorksheet) {
   const { extraList } = worksheet
@@ -12,13 +12,23 @@ export function getInstallWorksheetExtraList(worksheet: InstallWorksheet) {
 
   const columnList = extraList
     .filter((extra) => extra.quantity > 0)
-    .map((extra) => getColumn(extra.name, extra.quantity.toString()))
+    .map((extra) => getContent(extra.name, extra.quantity))
 
   const content: ContentStack = {
     stack: [...columnList],
     unbreakable: true
   }
 
+  return content
+}
+
+function getContent(extraName: string, extraQuantity: number) {
+  const content: Content = {
+    text: `${extraQuantity} x ${extraName}`,
+    alignment: 'left',
+    noWrap: true,
+    marginBottom: 10
+  }
   return content
 }
 
