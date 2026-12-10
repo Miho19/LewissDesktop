@@ -1,3 +1,7 @@
+import {
+  getInstallWorksheetBlindTable,
+  getInstallWorksheetBlindTitle
+} from '@main/installPDF/getBlindInformation'
 import { getCustomerHeaderAsync } from '@main/installPDF/getCustomerHeader'
 import { getInstallWorksheetInformation } from '@main/installPDF/getInstallWorksheetInformation'
 import { ProcessFile } from '@shared/types/process/Process.types'
@@ -20,6 +24,15 @@ export async function createInstallWorksheetContentAsync(
 
   const worksheetContent = getInstallWorksheetInformation(worksheet)
   content.push(worksheetContent)
+
+  // Page Break
+  content.push({ text: '', pageBreak: 'after' })
+
+  const blindTitle = getInstallWorksheetBlindTitle(worksheet)
+  content.push(blindTitle)
+
+  const blindTable = getInstallWorksheetBlindTable(worksheet)
+  content.push(blindTable)
 
   return content
 }
