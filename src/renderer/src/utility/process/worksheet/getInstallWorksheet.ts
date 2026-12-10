@@ -1,4 +1,6 @@
 import { getStaffList } from '@/hook/useStaffList'
+import { getWorksheetExtraCostFunctionMap } from '@/utility/process/worksheet/cost'
+import { Blind } from '@shared/types/blind/blind.types'
 import { isProcessFile, ProcessFile } from '@shared/types/process/Process.types'
 import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { isProjectFile, ProjectFile } from '@shared/types/Project.types'
@@ -24,14 +26,44 @@ export async function getInstallWorksheetAsync(
   const installInstructions = processSheetInputValue.installInstructions
   const installWindowTableEntryList = getInstallWindowTableEntryList(windowTableEntryList)
 
+  // we can get some performance here by not requiring to calculate the price
+  // just doing the first implement of this
+  const extraList = await getExtraList(
+    blindType,
+    windowTableEntryList,
+    processSheetInputValue,
+    file
+  )
+
   const installWorksheet: InstallWorksheet = {
     blindType,
     customer: installCustomer,
     windowTableEntryList: installWindowTableEntryList,
-    installInstructions: installInstructions
+    installInstructions: installInstructions,
+    extraList: extraList
   }
 
   return installWorksheet
+}
+
+async function getExtraList(
+  blindType: Blind,
+  windowTableEntryList: WindowTableEntry[],
+  processSheetInputValue: ProcessSheetInputValue,
+  file: ProjectFile | ProcessFile
+) {
+  const getWorksheetExtraCostFn = getWorksheetExtraCostFunctionMap[blindType]
+  if (typeof getWorksheetExtraCostFn === 'undefined')
+    throw new Error(`${blindType} does not have a get worksheet extra cost function`)
+
+  const extraCostList = await getWorksheetExtraCostFn(
+    blindType,
+    windowTableEntryList,
+    processSheetInputValue,
+    file
+  )
+
+  return extraCostList
 }
 
 function getInstallWindowTableEntryList(windowTableEntryList: WindowTableEntry[]) {

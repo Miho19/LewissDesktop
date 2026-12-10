@@ -100,6 +100,8 @@ export function createTable(
   const table: ContentTable = {
     table: {
       headerRows: 1,
+      dontBreakRows: true,
+      keepWithHeaderRows: 1,
       widths: widthArray,
       body: [tableHeaderArray]
     },

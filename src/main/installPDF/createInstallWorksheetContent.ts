@@ -3,6 +3,10 @@ import {
   getInstallWorksheetBlindTitle
 } from '@main/installPDF/getBlindInformation'
 import { getCustomerHeaderAsync } from '@main/installPDF/getCustomerHeader'
+import {
+  getInstallWorksheetExtraList,
+  shouldInstallWorksheetExtraListBeDisplayed
+} from '@main/installPDF/getInstallWorksheetExtraList'
 import { getInstallWorksheetInformation } from '@main/installPDF/getInstallWorksheetInformation'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile } from '@shared/types/Project.types'
@@ -33,6 +37,13 @@ export async function createInstallWorksheetContentAsync(
 
   const blindTable = getInstallWorksheetBlindTable(worksheet)
   content.push(blindTable)
+
+  if (shouldInstallWorksheetExtraListBeDisplayed(worksheet)) {
+    // Page Break
+    content.push({ text: '', pageBreak: 'after' })
+    const extraList = getInstallWorksheetExtraList(worksheet)
+    content.push(extraList)
+  }
 
   return content
 }

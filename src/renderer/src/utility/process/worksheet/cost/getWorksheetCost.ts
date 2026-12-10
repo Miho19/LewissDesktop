@@ -131,17 +131,3 @@ function getGST(blindTotal: number, extraList: Extra[], GST: number = 0.15) {
 function sumExtraList(extraList: Extra[]) {
   return extraList.reduce((acc, curr) => curr.cost * curr.quantity + acc, 0)
 }
-
-// 'Santa Fe Woodlore Shutter': getSantaFeShutterExtraListAsync,
-//   'Santa Fe Woodlore Plus Shutter': getSantaFeShutterExtraListAsync,
-//   'Santa Fe Waterproof Woodlore Plus Shutter': getSantaFeShutterExtraListAsync,
-//   'Santa Fe Normandy Shutter': getSantaFeShutterExtraListAsync,
-
-//   "Lewis's 25mm Aluminium Venetian": getLewissAluminiumExtraListAsync,
-//   "Lewis's 50mm Aluminium Venetian": getLewissAluminiumExtraListAsync,
-
-//   "Lewis's 50mm Fauxwood Venetian": getLewissFauxwoodExtraListAsync,
-//   "Lewis's 63mm Fauxwood Venetian": getLewissFauxwoodExtraListAsync,
-
-//   "Lewis's 50mm Phoenixwood Venetian": getLewissPhoenixwoodExtraListAsync,
-//   "Lewis's 63mm Phoenixwood Venetian": getLewissPhoenixwoodExtraListAsync,

@@ -1,5 +1,4 @@
 import { createInstallWorksheetContentAsync } from '@main/installPDF/createInstallWorksheetContent'
-import { getPageNumberText } from '@main/worksheetPDF/generateWorksheetPDF'
 import { createPDFDocumentAsync } from '@main/worksheetPDF/pdfMake'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile } from '@shared/types/Project.types'
@@ -23,9 +22,9 @@ export async function generateInstallWorksheetPDFAsync(
     defaultStyle: { font: 'Roboto' },
     pageMargins: [40, 40, 40, 80],
     footer: (currentPage, pageCount) => ({
-      margin: [40, 10, 40, 10],
+      margin: [40, 10, 40, 0],
       columns: [
-        { text: getCurrentPageText(currentPage, pageCount), margin: [0, 8, 0, 0], fontSize: 9 },
+        { text: getCurrentPageText(currentPage, pageCount), margin: [0, 12, 0, 0], fontSize: 12 },
         { image: logoString, fit: [70, 70], alignment: 'right' }
       ]
     })
