@@ -1,4 +1,4 @@
-import { openWorksheetPDF } from '@/utility/process/pdf/openWorksheetPDF'
+import ToastMessage from '@/components/toastMessage/ToastMessage'
 import { getInstallWorksheetAsync } from '@/utility/process/worksheet/getInstallWorksheet'
 import { uploadInstallWorksheet } from '@/utility/process/worksheet/uploadWorksheet'
 import { ProcessFile } from '@shared/types/process/Process.types'
@@ -22,12 +22,15 @@ export async function SubmitInstallWorksheet(
     throw new Error(createPDFResponse.error.message)
   }
 
-  await window.api.openPDF('test', createPDFResponse.pdf)
+  const customer = installWorksheet.customer
+  const { reference } = customer
 
-  //   ToastMessage({
-  //     id: 'SubmitProcessWorksheet',
-  //     title: 'Process Worksheet',
-  //     message: 'Successfully submitted worksheet',
-  //     type: 'success'
-  //   })
+  await window.api.openPDF(`install-${reference}`, createPDFResponse.pdf)
+
+  ToastMessage({
+    id: 'SubmitInstallWorksheet',
+    title: 'Install Worksheet',
+    message: 'Successfully created install worksheet',
+    type: 'success'
+  })
 }

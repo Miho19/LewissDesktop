@@ -6,12 +6,13 @@ import {
   getWindowDisplayAndProjectFile,
   tableEntryListMapToWindowTableEntryList
 } from '../utility'
-import { generateWorksheetPDF } from '@main/pdf/generateWorksheetPDF'
+
 import { getWorksheetAsync } from '@/utility/process/worksheet/getWorksheet'
 import { getTableEntryListAsync } from '@/utility/process/tableEntry'
 import { KineticsProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { KineticsCellularBlind, KineticsRollerBlind } from '@shared/types/blind/kinetics.types'
 import { KineticsMikronwood } from '@shared/types/blind/venetian.types'
+import { generateWorksheetPDFAsync } from '@main/worksheetPDF/generateWorksheetPDF'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',
@@ -85,7 +86,7 @@ describe('Kinetics Generate Worksheet PDF', () => {
     expect(worksheet).toBeDefined()
     if (typeof worksheet === 'undefined') expect.fail('worksheet is undefined')
 
-    const result = await generateWorksheetPDF(worksheet)
+    const result = await generateWorksheetPDFAsync(worksheet)
     expect(result).toBeDefined()
   })
 })
