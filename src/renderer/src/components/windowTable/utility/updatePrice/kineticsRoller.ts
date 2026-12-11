@@ -22,7 +22,8 @@ export async function updateKineticsRollerCellPriceAsync(windowTableEntry: Windo
     bottomRail,
     pelmet,
     bracket,
-    butting
+    butting,
+    'none'
   )
 
   if (typeof priceUpdated === 'undefined') {
@@ -30,7 +31,7 @@ export async function updateKineticsRollerCellPriceAsync(windowTableEntry: Windo
     return windowTableEntry
   }
 
-  windowTableEntry.tableEntry.price = priceUpdated.toFixed(2)
+  windowTableEntry.tableEntry.price = priceUpdated.cost.toFixed(2)
 
   return windowTableEntry
 }
