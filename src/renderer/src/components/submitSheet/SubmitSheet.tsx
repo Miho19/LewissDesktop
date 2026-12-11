@@ -56,7 +56,7 @@ function SubmitSheet(props: Props) {
       ? 'Kinetics 10mm Cellular Blind'
       : windowTableEntryList[0].blindType
 
-  const [value, setValue] = useState<ProcessSheetInputValue>(() =>
+  const [processSheetInputValue, setProcessSheetInputValue] = useState<ProcessSheetInputValue>(() =>
     getInitialInputValue(blindType, file)
   )
 
@@ -87,16 +87,25 @@ function SubmitSheet(props: Props) {
       setIsSubmitPending(true)
       isSubmitPendingRef.current = true
 
-      if (processSheetIsError(blindType, value, setError)) return
+      if (processSheetIsError(blindType, processSheetInputValue, setError)) return
 
       const preProcessedWindowTableEntryList = preProcessAsync(windowTableEntryList)
 
       switch (submitType) {
         case 'process':
-          await SubmitProcessWorksheetAsync(preProcessedWindowTableEntryList, value, file)
+          await SubmitProcessWorksheetAsync(
+            preProcessedWindowTableEntryList,
+            processSheetInputValue,
+            factoryDiscount,
+            file
+          )
           break
         case 'install':
-          await SubmitInstallWorksheet(preProcessedWindowTableEntryList, value, file)
+          await SubmitInstallWorksheet(
+            preProcessedWindowTableEntryList,
+            processSheetInputValue,
+            file
+          )
           break
       }
 
@@ -121,7 +130,7 @@ function SubmitSheet(props: Props) {
   }
 
   function onInputChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
-    setValue((prev) => {
+    setProcessSheetInputValue((prev) => {
       return { ...prev, [event.target.name]: event.target.value }
     })
 
@@ -129,7 +138,7 @@ function SubmitSheet(props: Props) {
   }
 
   function referenceOnChange(inputName: keyof ProcessSheetErrorObject, newValue: string) {
-    setValue((prev) => {
+    setProcessSheetInputValue((prev) => {
       return { ...prev, [inputName]: newValue }
     })
     clearError(inputName)
@@ -164,7 +173,7 @@ function SubmitSheet(props: Props) {
   }
 
   function onSelectChange(inputName: keyof ProcessSheetErrorObject, value: string) {
-    setValue((prev) => {
+    setProcessSheetInputValue((prev) => {
       return { ...prev, [inputName]: value }
     })
   }
@@ -184,17 +193,19 @@ function SubmitSheet(props: Props) {
         {page === 0 && (
           <CustomerFieldSet
             onInputChange={onInputChange}
-            value={value}
+            value={processSheetInputValue}
             referenceOnChange={referenceOnChange}
             errorObject={errorObject}
             onSelectChange={onSelectChange}
           />
         )}
-        {page === 1 && <InstructionsFieldSet onInputChange={onInputChange} value={value} />}
+        {page === 1 && (
+          <InstructionsFieldSet onInputChange={onInputChange} value={processSheetInputValue} />
+        )}
         {page === 2 && (
           <MotorAccessory
             onInputChange={onInputChange}
-            value={value}
+            value={processSheetInputValue}
             blindType={blindType}
             errorObject={errorObject}
           />

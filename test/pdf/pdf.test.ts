@@ -82,7 +82,7 @@ describe('Kinetics Generate Worksheet PDF', () => {
 
     if (windowDisplayList.length === 0) return
 
-    const worksheet = await getWorksheetAsync(windowTableEntryList, extraInput, projectFile)
+    const worksheet = await getWorksheetAsync(windowTableEntryList, extraInput, 'none', projectFile)
     expect(worksheet).toBeDefined()
     if (typeof worksheet === 'undefined') expect.fail('worksheet is undefined')
 

@@ -9,16 +9,25 @@ import {
 import { getWorksheetAsync } from '@/utility/process/worksheet/getWorksheet'
 import { uploadWorksheet } from '@/utility/process/worksheet/uploadWorksheet'
 import { ProcessFile } from '@shared/types/process/Process.types'
-import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
+import {
+  ProcessSheetFactoryDiscount,
+  ProcessSheetInputValue
+} from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 export async function SubmitProcessWorksheetAsync(
   windowTableEntryList: WindowTableEntry[],
   processSheetInputValue: ProcessSheetInputValue,
+  factoryDiscount: ProcessSheetFactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
-  const worksheet = await getWorksheetAsync(windowTableEntryList, processSheetInputValue, file)
+  const worksheet = await getWorksheetAsync(
+    windowTableEntryList,
+    processSheetInputValue,
+    factoryDiscount,
+    file
+  )
 
   const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)
   if (!uploadWorksheetResponse.ok) {
