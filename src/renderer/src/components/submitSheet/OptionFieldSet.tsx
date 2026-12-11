@@ -10,10 +10,19 @@ import {
   FieldTitle
 } from '@/components/ui/field'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Select, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select'
+import { capitalise } from '@/utility/general/capitalise'
 import { Blind } from '@shared/types/blind/blind.types'
 import {
   ProcessSheetFactoryDiscount,
+  ProcessSheetFactoryDiscountOption,
+  ProcessSheetFactoryDiscountWindowareOption,
   ProcessSheetSubmit,
   ProcessSheetSubmitOption
 } from '@shared/types/process/SubmitSheet.types'
@@ -129,6 +138,13 @@ function getWindowareFactoryDiscountFieldSet(
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
+            <SelectContent>
+              {ProcessSheetFactoryDiscountWindowareOption.map((d) => (
+                <SelectItem key={`windoware-discount-${d}`} value={d}>
+                  {capitalise(d)}
+                </SelectItem>
+              ))}
+            </SelectContent>
           </Select>
         </Field>
       </FieldSet>
