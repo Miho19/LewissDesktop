@@ -30,13 +30,14 @@ describe('getKineticsRollerDimensionCost', () => {
         width,
         height,
         fabricMultiplier,
+        'none',
         pricingSchedule
       )
 
       if (typeof expected === 'undefined') {
         expect(result).toBeUndefined()
       } else {
-        expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }
   )

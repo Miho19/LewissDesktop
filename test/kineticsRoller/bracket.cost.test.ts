@@ -77,11 +77,13 @@ describe('getKineticsRollerBracketCost', () => {
       const bracket = `${size} - ${colour}`
 
       if (typeof expected === 'undefined') {
-        expect(() => getKineticsRollerBracketCost(bracket, butting, pricingSchedule)).toThrow()
+        expect(() =>
+          getKineticsRollerBracketCost(bracket, butting, 'none', pricingSchedule)
+        ).toThrow()
       } else {
-        expect(getKineticsRollerBracketCost(bracket, butting, pricingSchedule)).toBeCloseTo(
-          expected * WHOLESALE_RATE_MAIN
-        )
+        expect(
+          getKineticsRollerBracketCost(bracket, butting, 'none', pricingSchedule).cost
+        ).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }
   )
@@ -92,11 +94,13 @@ describe('getKineticsRollerBracketCost', () => {
       const bracket = `${option} - ${colour}`
 
       if (typeof expected === 'undefined') {
-        expect(() => getKineticsRollerBracketCost(bracket, butting, pricingSchedule)).toThrow()
+        expect(() =>
+          getKineticsRollerBracketCost(bracket, butting, 'none', pricingSchedule)
+        ).toThrow()
       } else {
-        expect(getKineticsRollerBracketCost(bracket, butting, pricingSchedule)).toBeCloseTo(
-          expected * WHOLESALE_RATE_MAIN
-        )
+        expect(
+          getKineticsRollerBracketCost(bracket, butting, 'none', pricingSchedule).cost
+        ).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }
   )

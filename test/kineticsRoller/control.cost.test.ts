@@ -103,7 +103,7 @@ describe('getKineticsRollerControlCost', () => {
     'given the control: $control with length: $length should return $expected',
     ({ control, length, expected }) => {
       const controlString = `${control} / ${length}`
-      const result = getKineticsRollerControlCost(controlString, pricingSchedule)
+      const result = getKineticsRollerControlCost(controlString, 'none', pricingSchedule)
 
       if (typeof expected === 'undefined') {
         expect(result).toBeUndefined()
@@ -111,11 +111,11 @@ describe('getKineticsRollerControlCost', () => {
       }
 
       if (control.toLocaleLowerCase().includes('chain')) {
-        expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
         return
       }
 
-      expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MOTOR)
+      expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MOTOR)
     }
   )
 })

@@ -85,11 +85,11 @@ describe('getKineticsRollerPelmetCost', () => {
     'given the width $width with pelmet $pelmet should return $expected',
     ({ width, pelmet, expected }) => {
       if (typeof expected === 'undefined') {
-        expect(() => getKineticsRollerPelmetCost(width, pelmet, pricingSchedule)).toThrow()
+        expect(() => getKineticsRollerPelmetCost(width, pelmet, 'none', pricingSchedule)).toThrow()
       } else {
-        expect(getKineticsRollerPelmetCost(width, pelmet, pricingSchedule)).toBeCloseTo(
-          expected * WHOLESALE_RATE_MAIN
-        )
+        expect(
+          getKineticsRollerPelmetCost(width, pelmet, 'none', pricingSchedule).cost
+        ).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }
   )
