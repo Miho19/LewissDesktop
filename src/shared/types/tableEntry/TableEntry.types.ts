@@ -33,3 +33,8 @@ export type CreateTableEntryFn = (
   entries: TableEntry[],
   file: ProjectFile
 ) => Promise<TableEntry[]>
+
+export type TableEntryCost = {
+  cost: number
+  netPrice: number
+}

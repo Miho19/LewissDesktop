@@ -34,5 +34,5 @@ export function getKineticsRollerDimensionCost(
   const cost = dimensionCost * fabricMultiplier * WHOLESALE_RATE_MAIN
   const netPrice = factoryDiscount.toLocaleLowerCase() === 'none' ? 0 : 1
 
-  return { cost: cost, netPrice: netPrice }
+  return { cost, netPrice }
 }

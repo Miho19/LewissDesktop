@@ -66,7 +66,8 @@ export async function getKineticsRollerWindowTableEntryListAsync(
     bottomRail,
     pelmet,
     bracket,
-    leftBlindButting
+    leftBlindButting,
+    'none'
   )
 
   if (typeof leftBlindCost === 'undefined') throw new Error(`failed to get cost of blind`)
@@ -87,7 +88,8 @@ export async function getKineticsRollerWindowTableEntryListAsync(
     butting: leftBlindButting,
     remote: 0,
     channel: 0,
-    price: leftBlindCost.toFixed(2)
+    price: leftBlindCost.cost.toFixed(2),
+    'net price': leftBlindCost.netPrice.toFixed(2)
   }
 
   const leftWindowTableEntry: WindowTableEntry = {

@@ -5,6 +5,7 @@ import {
   KineticsRollerPricingSchedule
 } from '@shared/types/pricing/kineticsRoller.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 import { Fit, isValidFit } from '@shared/types/WindowDisplay.types'
 
@@ -13,12 +14,13 @@ const VALID_PELMET_SIZE = [110, 160] as const
 export function getKineticsRollerPelmetCost(
   width: number,
   pelmet: string,
+  _factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule))
     throw new Error('Kinetics Pricing Schedule required for bracket cost')
   if (!isWidthValid(width)) throw new Error('Invalid width')
-  if (!isPelmetValid(pelmet)) return 0 // if pelmet is not specified we assume it is not needed
+  if (!isPelmetValid(pelmet)) return { cost: 0, netPrice: 0 } // if pelmet is not specified we assume it is not needed
 
   const { size, fit } = getPelmetInformation(pelmet)
 
@@ -28,9 +30,10 @@ export function getKineticsRollerPelmetCost(
   const widthIndex = getPelmetWidthArrayIndex(width, pricingSchedule)
   if (typeof widthIndex === 'undefined') throw new Error('Width is out of bounds')
 
-  const cost = costArray[widthIndex]
+  const cost = costArray[widthIndex] * WHOLESALE_RATE_MAIN
+  const netPrice = 0
 
-  return cost * WHOLESALE_RATE_MAIN
+  return { cost, netPrice }
 }
 
 function isWidthValid(width: number) {

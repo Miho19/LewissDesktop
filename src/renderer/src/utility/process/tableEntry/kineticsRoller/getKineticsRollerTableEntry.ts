@@ -59,7 +59,8 @@ export async function getKineticsRollerTableEntryAsync(
     bottomRail,
     pelmet,
     bracket,
-    leftBlindButting
+    leftBlindButting,
+    'none'
   )
 
   if (typeof leftBlindCost === 'undefined') throw new Error(`failed to get cost of blind`)
@@ -80,8 +81,8 @@ export async function getKineticsRollerTableEntryAsync(
     butting: leftBlindButting,
     remote: remote,
     channel: channel,
-    price: leftBlindCost.toFixed(2),
-    'net price': '0.00'
+    price: leftBlindCost.cost.toFixed(2),
+    'net price': leftBlindCost.netPrice.toFixed(2)
   }
 
   if (blindCount !== 'butting') return [leftEntry]
@@ -99,7 +100,8 @@ export async function getKineticsRollerTableEntryAsync(
     bottomRail,
     pelmet,
     bracket,
-    rightBlindButting
+    rightBlindButting,
+    'none'
   )
   if (typeof rightBlindCost === 'undefined') throw new Error(`failed to get cost of blind`)
 
@@ -109,7 +111,8 @@ export async function getKineticsRollerTableEntryAsync(
     width: width[1],
     butting: rightBlindButting,
     channel: rightChannel,
-    price: rightBlindCost?.toFixed(2)
+    price: rightBlindCost.cost.toFixed(2),
+    'net price': rightBlindCost.netPrice.toFixed(2)
   }
 
   return [leftEntry, rightEntry]

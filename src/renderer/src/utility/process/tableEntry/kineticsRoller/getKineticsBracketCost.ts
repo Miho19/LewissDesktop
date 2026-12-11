@@ -4,6 +4,7 @@ import {
   KineticsRollerPricingSchedule
 } from '@shared/types/pricing/kineticsRoller.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import {
   KineticsRollerConnectedBracketOption,
   KineticsRollerSpec
@@ -15,20 +16,21 @@ import {
 export function getKineticsRollerBracketCost(
   bracket: string,
   butting: string,
+  _factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule))
     throw new Error('Kinetics Pricing Schedule required for bracket cost')
 
   if (isBracketConnected(bracket)) {
-    if (butting.toLocaleLowerCase().includes('rhs')) return 0
+    if (butting.toLocaleLowerCase().includes('rhs')) return { cost: 0, netPrice: 0 }
 
-    if (!butting.toLocaleLowerCase().includes('lhs')) return 0
+    if (!butting.toLocaleLowerCase().includes('lhs')) return { cost: 0, netPrice: 0 }
   }
 
-  const cost = getBracketCost(bracket, pricingSchedule)
-
-  return cost * WHOLESALE_RATE_MAIN
+  const cost = getBracketCost(bracket, pricingSchedule) * WHOLESALE_RATE_MAIN
+  const netPrice = 0
+  return { cost, netPrice }
 }
 
 function isBracketConnected(bracket: string) {

@@ -4,6 +4,7 @@ import {
   KineticsRollerPricingSchedule
 } from '@shared/types/pricing/kineticsRoller.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { WindowMeasurement } from '@shared/types/Project.types'
 import { KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 
@@ -41,15 +42,24 @@ export const KineticsRollerChainLength = [
 
 // control input is type - colour - length
 
-export function getKineticsRollerControlCost(control: string, pricingSchedule: PricingSchedule) {
+export function getKineticsRollerControlCost(
+  control: string,
+  _factoryDiscount: ProcessSheetFactoryDiscount,
+  pricingSchedule: PricingSchedule
+) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined
   if (!control || control.trim().length === 0) return undefined
 
   if (kineticsRollerIsChain(control)) {
-    return getChainCost(control, pricingSchedule)
+    const controlCost = getChainCost(control, pricingSchedule)
+    if (typeof controlCost === 'undefined') return undefined
+    return { cost: controlCost, netPrice: 0 }
   }
 
-  return getMotorisationCost(control, pricingSchedule)
+  const motorCost = getMotorisationCost(control, pricingSchedule)
+  if (typeof motorCost === 'undefined') return undefined
+
+  return { cost: motorCost, netPrice: 0 }
 }
 
 // magic values currently

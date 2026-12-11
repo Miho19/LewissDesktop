@@ -6,10 +6,12 @@ import {
 import { roundMeasurementUp } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
 import { KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 
 export function getKineticsRollerBottomRailCost(
   width: number,
   bottomRail: string,
+  _factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined
@@ -24,7 +26,10 @@ export function getKineticsRollerBottomRailCost(
 
   const colourCost = getColourCost(colour, pricingSchedule)
 
-  return (baseCost + colourCost) * WHOLESALE_RATE_MAIN
+  const cost = (baseCost + colourCost) * WHOLESALE_RATE_MAIN
+  const netPrice = 0
+
+  return { cost, netPrice }
 }
 
 function destructureBottomRail(bottomRail: string): { type: string; colour: string } | undefined {
