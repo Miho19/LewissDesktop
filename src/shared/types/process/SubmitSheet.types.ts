@@ -63,8 +63,8 @@ export const ProcessSheetSubmitOption = ['process', 'install'] as const
 export type ProcessSheetSubmit = (typeof ProcessSheetSubmitOption)[number]
 
 export const ProcessSheetFactoryDiscountWindowareOption = [
-  '10% off',
-  '20% off',
+  '10%',
+  '20%',
   'free motorisation'
 ] as const
 

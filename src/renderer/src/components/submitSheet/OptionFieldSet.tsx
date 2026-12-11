@@ -126,6 +126,9 @@ function getWindowareFactoryDiscountFieldSet(
     setFactoryDiscount(newValue)
   }
 
+  const options = ProcessSheetFactoryDiscountWindowareOption.map((d) => capitalise(d))
+  options.unshift('None')
+
   return (
     <>
       <FieldSeparator />
@@ -138,8 +141,8 @@ function getWindowareFactoryDiscountFieldSet(
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
-              {ProcessSheetFactoryDiscountWindowareOption.map((d) => (
+            <SelectContent alignItemWithTrigger={false}>
+              {options.map((d) => (
                 <SelectItem key={`windoware-discount-${d}`} value={d}>
                   {capitalise(d)}
                 </SelectItem>
