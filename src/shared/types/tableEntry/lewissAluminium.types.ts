@@ -12,6 +12,7 @@ export type LewissAluminiumTableEntry = {
   'tilt side': string
   'Spacer Block': string
   price: string
+  'net price': string
 }
 
 export function isLewissAluminiumTableEntry(

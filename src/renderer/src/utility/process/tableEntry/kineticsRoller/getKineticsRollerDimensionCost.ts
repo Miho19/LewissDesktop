@@ -4,11 +4,13 @@ import { getWidthIndex } from '@renderer/utility/process/tableEntry/shared/getWi
 import { getToNearest } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
 import { isKineticsRollerPricingSchedule } from '@shared/types/pricing/kineticsRoller.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 
 export function getKineticsRollerDimensionCost(
   width: number,
   height: number,
   fabricMultiplier: number,
+  factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined
@@ -29,5 +31,8 @@ export function getKineticsRollerDimensionCost(
   const dimensionCost = data[heightIndex][widthIndex]
   if (dimensionCost === 0 || typeof dimensionCost === 'undefined') return undefined
 
-  return dimensionCost * fabricMultiplier * WHOLESALE_RATE_MAIN
+  const cost = dimensionCost * fabricMultiplier * WHOLESALE_RATE_MAIN
+  const netPrice = factoryDiscount.toLocaleLowerCase() === 'none' ? 0 : 1
+
+  return { cost: cost, netPrice: netPrice }
 }

@@ -78,7 +78,8 @@ export async function getKineticsMikronwoodTableEntryAsync(
     butting: leftBlindButting,
     remote,
     channel,
-    price: leftBlindCost.toFixed(2)
+    price: leftBlindCost.toFixed(2),
+    'net price': '0.00'
   }
 
   if (blindCount !== 'butting') return [leftEntry]

@@ -2,6 +2,7 @@ import { getKineticsRollerCostAsync } from '@/utility/process/tableEntry/kinetic
 import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
+// use the file to get the spec again ---
 export async function updateKineticsRollerCellPriceAsync(windowTableEntry: WindowTableEntry) {
   const { blindType, tableEntry } = windowTableEntry
 

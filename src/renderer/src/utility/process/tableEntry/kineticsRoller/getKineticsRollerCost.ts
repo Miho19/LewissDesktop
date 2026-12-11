@@ -6,6 +6,7 @@ import { getKineticsRollerControlCost } from '@renderer/utility/process/tableEnt
 import { getKineticsRollerBottomRailCost } from '@renderer/utility/process/tableEntry/kineticsRoller/getKineticsRollerBottomRailCost'
 import { getKineticsRollerPelmetCost } from '@renderer/utility/process/tableEntry/kineticsRoller/getKineticsRollerPelmetCost'
 import { getKineticsRollerBracketCost } from '@/utility/process/tableEntry/kineticsRoller/getKineticsBracketCost'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 
 export async function getKineticsRollerCostAsync(
   blindType: Blind,
@@ -16,7 +17,8 @@ export async function getKineticsRollerCostAsync(
   bottomRail: string,
   pelmet: string,
   bracket: string,
-  butting: string
+  butting: string,
+  factoryDiscount: ProcessSheetFactoryDiscount
 ) {
   try {
     const pricingSchedule = await retrievePricingScheduleAsync(blindType)
@@ -28,6 +30,7 @@ export async function getKineticsRollerCostAsync(
       width,
       height,
       fabricMultiplier,
+      factoryDiscount,
       pricingSchedule
     )
     if (typeof dimensionCost === 'undefined') throw new Error('dimension cost failure')
@@ -45,7 +48,10 @@ export async function getKineticsRollerCostAsync(
     const bracketCost = getKineticsRollerBracketCost(bracket, butting, pricingSchedule)
     if (typeof bracketCost === 'undefined') throw new Error('bracket cost failure')
 
-    return dimensionCost + controlCost + bottomRailCost + pelmetCost + bracketCost
+    const price = dimensionCost.cost + controlCost + bottomRailCost + pelmetCost + bracketCost
+    const netPrice = 0
+
+    return { price: price, netPrice: netPrice }
   } catch (error) {
     console.error(error)
     return undefined

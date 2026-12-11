@@ -5,4 +5,5 @@ export type RomanTableEntry = {
   height: number
   fit: string
   price: string
+  'net price': string
 }

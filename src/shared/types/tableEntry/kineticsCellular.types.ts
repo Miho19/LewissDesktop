@@ -17,6 +17,7 @@ export type KineticsCellularTableEntry = {
   remote: number
   channel: number
   price: string
+  'net price': string
 }
 
 export function isKineticsCellularTableEntryList(

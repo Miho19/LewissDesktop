@@ -78,7 +78,8 @@ export async function getKineticsCellularTableEntryAsync(
     butting: leftBlindButting,
     remote: remote,
     channel: channel,
-    price: leftBlindCost.toFixed(2)
+    price: leftBlindCost.toFixed(2),
+    'net price': '0.00'
   }
 
   // `RHS / ${index}`

@@ -13,6 +13,7 @@ export type SantaFeShutterTableEntry = {
   'shutter pole': string
   'flush bolt': string
   price: string
+  'net price': string
 }
 
 export function isSantaFeShutterTableEntryList(

@@ -7,4 +7,5 @@ export type CurtainTableEntry = {
   height: number
   fit: Fit
   price: string
+  'net price': string
 }

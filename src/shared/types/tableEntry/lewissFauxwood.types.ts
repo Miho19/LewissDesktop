@@ -17,6 +17,7 @@ export type LewissFauxwoodTableEntry = {
   'palladian shelf': string
   butting: string
   price: string
+  'net price': string
 }
 
 export function isLewissFauxwoodTableEntry(

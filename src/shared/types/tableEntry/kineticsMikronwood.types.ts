@@ -16,6 +16,7 @@ export type KineticsMikronwoodTableEntry = {
   remote: number
   channel: number
   price: string
+  'net price': string
 }
 
 export function isKineticsMikronwoodTableEntryList(
