@@ -18,12 +18,12 @@ describe('getKineticsCellularHeadrailCost', () => {
   it.each(headrailInput)(
     "Given the headrail colour '%s' should return '%s'",
     (headrailColour, expected) => {
-      const result = getKineticsCellularHeadrailCost(headrailColour, pricingSchedule)
+      const result = getKineticsCellularHeadrailCost(headrailColour, 'none', pricingSchedule)
 
       if (typeof expected === 'undefined') {
         expect(result).toBeUndefined()
       } else {
-        expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }
   )

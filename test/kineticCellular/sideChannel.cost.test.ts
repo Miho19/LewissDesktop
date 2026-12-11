@@ -21,12 +21,17 @@ describe('getKineticsCellularSideChannelCost', () => {
   it.each(sideChannelInput)(
     "Given the height %i and side channel colour '%s' should return %s",
     (height, sideChannelColour, expected) => {
-      const result = getKineticsCellularSideChannelCost(height, sideChannelColour, pricingSchedule)
+      const result = getKineticsCellularSideChannelCost(
+        height,
+        sideChannelColour,
+        'none',
+        pricingSchedule
+      )
 
       if (typeof expected === 'undefined') {
         expect(result).toBeUndefined()
       } else {
-        expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }
   )

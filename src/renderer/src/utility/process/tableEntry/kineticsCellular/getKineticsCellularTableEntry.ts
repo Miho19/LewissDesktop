@@ -57,7 +57,8 @@ export async function getKineticsCellularTableEntryAsync(
     fabricName,
     control,
     headrailColour,
-    sideChannelColour
+    sideChannelColour,
+    'none'
   )
 
   if (typeof leftBlindCost === 'undefined')
@@ -78,8 +79,8 @@ export async function getKineticsCellularTableEntryAsync(
     butting: leftBlindButting,
     remote: remote,
     channel: channel,
-    price: leftBlindCost.toFixed(2),
-    'net price': '0.00'
+    price: leftBlindCost.cost.toFixed(2),
+    'net price': leftBlindCost.netPrice.toFixed(2)
   }
 
   // `RHS / ${index}`
@@ -93,7 +94,8 @@ export async function getKineticsCellularTableEntryAsync(
     fabricName,
     control,
     headrailColour,
-    sideChannelColour
+    sideChannelColour,
+    'none'
   )
 
   if (typeof rightBlindCost === 'undefined')
@@ -108,7 +110,8 @@ export async function getKineticsCellularTableEntryAsync(
     width: width[1],
     butting: rightBlindButting,
     channel: rightBlindChannel,
-    price: rightBlindCost.toFixed(2)
+    price: rightBlindCost.cost.toFixed(2),
+    'net price': rightBlindCost.netPrice.toFixed(2)
   }
 
   return [leftEntry, rightEntry]

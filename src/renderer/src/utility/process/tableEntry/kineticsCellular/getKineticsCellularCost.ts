@@ -5,6 +5,9 @@ import { getKineticsCellularDimensionCost } from '@renderer/utility/process/tabl
 import { getKineticsCellularHeadrailCost } from '@renderer/utility/process/tableEntry/kineticsCellular/getKineticsCellularHeadrailCost'
 import { getKineticsCellularSideChannelCost } from '@renderer/utility/process/tableEntry/kineticsCellular/getKineticsCellularSideChannelCost'
 import { isKineticsCellularPricingSchedule } from '@shared/types/pricing/kineticsCellular.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { TableEntryCost } from '@shared/types/tableEntry/TableEntry.types'
+import { getTableEntryCost } from '@/utility/process/tableEntry/shared/cost'
 
 /**
  *
@@ -26,7 +29,8 @@ export async function getKineticsCellularCost(
   fabric: string,
   control: string,
   headrailColour: string,
-  sideChannel: string
+  sideChannel: string,
+  factoryDiscount: ProcessSheetFactoryDiscount
 ) {
   try {
     const pricingSchedule = await retrievePricingScheduleAsync(blindType)
@@ -34,19 +38,40 @@ export async function getKineticsCellularCost(
     if (!isKineticsCellularPricingSchedule(pricingSchedule))
       throw new Error('incorrect pricing schedule')
 
-    const dimensionCost = getKineticsCellularDimensionCost(width, height, fabric, pricingSchedule)
+    const costObjectArray: TableEntryCost[] = []
+
+    const dimensionCost = getKineticsCellularDimensionCost(
+      width,
+      height,
+      fabric,
+      factoryDiscount,
+      pricingSchedule
+    )
     if (typeof dimensionCost === 'undefined') throw new Error('dimension cost failure')
+    costObjectArray.push(dimensionCost)
 
-    const controlCost = getKineticsCellularControlCost(control, pricingSchedule)
+    const controlCost = getKineticsCellularControlCost(control, factoryDiscount, pricingSchedule)
     if (typeof controlCost === 'undefined') throw new Error('control cost failure')
+    costObjectArray.push(controlCost)
 
-    const headrailCost = getKineticsCellularHeadrailCost(headrailColour, pricingSchedule)
+    const headrailCost = getKineticsCellularHeadrailCost(
+      headrailColour,
+      factoryDiscount,
+      pricingSchedule
+    )
     if (typeof headrailCost === 'undefined') throw new Error('headrail cost failure')
+    costObjectArray.push(headrailCost)
 
-    const sideChannelCost = getKineticsCellularSideChannelCost(height, sideChannel, pricingSchedule)
+    const sideChannelCost = getKineticsCellularSideChannelCost(
+      height,
+      sideChannel,
+      factoryDiscount,
+      pricingSchedule
+    )
     if (typeof sideChannelCost === 'undefined') throw new Error('side channel cost failure')
+    costObjectArray.push(sideChannelCost)
 
-    return dimensionCost + controlCost + headrailCost + sideChannelCost
+    return getTableEntryCost(costObjectArray)
   } catch (error) {
     console.error(error)
     return undefined

@@ -6,22 +6,27 @@ import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { KineticsCellularSideChannelColourOption } from '@shared/types/spec/kineticsCellular.types'
 import { roundMeasurementUp } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 
 export function getKineticsCellularSideChannelCost(
   height: number,
   sideChannelColour: string,
+  factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsCellularPricingSchedule(pricingSchedule)) return undefined
   if (!isHeightValid(height)) return undefined
   if (!isSideChannelColourValid(sideChannelColour)) return undefined
   if (!isSideChannelColourOptionValid(sideChannelColour)) return undefined
-  if (isSideChannelColourNone(sideChannelColour)) return 0
+  if (isSideChannelColourNone(sideChannelColour)) return { cost: 0, netPrice: 0 }
 
   const colourSurchage = getColourSurcharge(sideChannelColour, pricingSchedule)
   const costPerMetreHeight = getCostPerMetreHeight(height, pricingSchedule)
 
-  return (costPerMetreHeight + colourSurchage) * WHOLESALE_RATE_MAIN
+  const cost = (costPerMetreHeight + colourSurchage) * WHOLESALE_RATE_MAIN
+  const netPrice = 0
+
+  return { cost, netPrice }
 }
 
 function isHeightValid(height: number) {

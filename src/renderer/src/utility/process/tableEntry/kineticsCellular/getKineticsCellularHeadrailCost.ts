@@ -1,9 +1,11 @@
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { isKineticsCellularPricingSchedule } from '@shared/types/pricing/kineticsCellular.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 
 export function getKineticsCellularHeadrailCost(
   headrailColour: string,
+  factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsCellularPricingSchedule(pricingSchedule)) return undefined
@@ -11,9 +13,11 @@ export function getKineticsCellularHeadrailCost(
 
   const { headRailCustomColourSurcharge } = pricingSchedule
 
-  if (isCustom(headrailColour)) return headRailCustomColourSurcharge * WHOLESALE_RATE_MAIN
+  if (!isCustom(headrailColour)) return { cost: 0, netPrice: 0 }
 
-  return 0
+  const customColourCost = headRailCustomColourSurcharge * WHOLESALE_RATE_MAIN
+  const netPrice = 0
+  return { cost: customColourCost, netPrice }
 }
 
 function isHeadrailColourValid(headrailColour: string) {

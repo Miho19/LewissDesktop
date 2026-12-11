@@ -8,11 +8,13 @@ import { getWidthIndex } from '@renderer/utility/process/tableEntry/shared/getWi
 import { getFabricOpacity } from '@renderer/utility/process/tableEntry/kineticsCellular/getKineticsCellularTableEntry'
 import { getToNearest } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 
 export function getKineticsCellularDimensionCost(
   width: number,
   height: number,
   fabricName: string,
+  factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsCellularPricingSchedule(pricingSchedule)) return undefined
@@ -35,7 +37,9 @@ export function getKineticsCellularDimensionCost(
   const multiplier = getMultiplier(fabricName, pricingSchedule)
   if (typeof multiplier === 'undefined') return undefined
 
-  return dimensionCost * multiplier * WHOLESALE_RATE_MAIN
+  const cost = dimensionCost * multiplier * WHOLESALE_RATE_MAIN
+  const netPrice = 0
+  return { cost, netPrice }
 }
 
 function getMultiplier(fabricName: string, pricingSchedule: KineticsCellularPricingSchedule) {

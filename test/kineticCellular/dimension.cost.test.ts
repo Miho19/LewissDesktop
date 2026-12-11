@@ -30,12 +30,18 @@ describe('getKineticsCellularDimensionCost', () => {
   it.each(dimensionInput)(
     "Given the dimensions (%i x %i) with fabric '%s' should return '%s'",
     (width, height, fabricName, expected) => {
-      const result = getKineticsCellularDimensionCost(width, height, fabricName, pricingSchedule)
+      const result = getKineticsCellularDimensionCost(
+        width,
+        height,
+        fabricName,
+        'none',
+        pricingSchedule
+      )
 
       if (typeof expected === 'undefined') {
         expect(result).toBeUndefined()
       } else {
-        expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }
   )

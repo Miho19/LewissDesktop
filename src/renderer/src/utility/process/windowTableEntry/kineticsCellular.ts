@@ -66,7 +66,8 @@ export async function getKineticsCellularWindowTableEntryListAsync(
     fabricName,
     control,
     headrailColour,
-    sideChannelColour
+    sideChannelColour,
+    'none'
   )
 
   if (typeof leftBlindCost === 'undefined')
@@ -87,7 +88,8 @@ export async function getKineticsCellularWindowTableEntryListAsync(
     butting: leftBlindButting,
     remote: 0,
     channel: 0,
-    price: leftBlindCost.toFixed(2)
+    price: leftBlindCost.cost.toFixed(2),
+    'net price': leftBlindCost.netPrice.toFixed(2)
   }
 
   const leftWindowTableEntry: WindowTableEntry = {

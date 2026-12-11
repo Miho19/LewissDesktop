@@ -8,6 +8,7 @@ import { getKineticsRollerPelmetCost } from '@renderer/utility/process/tableEntr
 import { getKineticsRollerBracketCost } from '@/utility/process/tableEntry/kineticsRoller/getKineticsBracketCost'
 import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { TableEntryCost } from '@shared/types/tableEntry/TableEntry.types'
+import { getTableEntryCost } from '@/utility/process/tableEntry/shared/cost'
 
 export async function getKineticsRollerCostAsync(
   blindType: Blind,
@@ -67,15 +68,7 @@ export async function getKineticsRollerCostAsync(
     if (typeof bracketCost === 'undefined') throw new Error('bracket cost failure')
     costObjectArray.push(bracketCost)
 
-    const cost = costObjectArray.reduce((acc, curr) => acc + curr.cost, 0)
-    const netPrice = costObjectArray.reduce((acc, curr) => acc + curr.netPrice, 0)
-
-    const result: TableEntryCost = {
-      cost,
-      netPrice
-    }
-
-    return result
+    return getTableEntryCost(costObjectArray)
   } catch (error) {
     console.error(error)
     return undefined
