@@ -25,6 +25,7 @@ import { isProcessFile, ProcessFile } from '@shared/types/process/Process.types'
 import {
   ProcessSheetCustomerInformation,
   ProcessSheetErrorObject,
+  ProcessSheetFactoryDiscount,
   ProcessSheetInputBase,
   ProcessSheetInputValue,
   ProcessSheetSubmit
@@ -64,6 +65,8 @@ function SubmitSheet(props: Props) {
   )
 
   const [submitType, setSubmitType] = useState<ProcessSheetSubmit>('process')
+
+  const [factoryDiscount, setFactoryDiscount] = useState<ProcessSheetFactoryDiscount>('none')
 
   if (windowTableEntryList.length === 0) {
     return <SheetContentEmpty />
@@ -196,7 +199,15 @@ function SubmitSheet(props: Props) {
             errorObject={errorObject}
           />
         )}
-        {page === 3 && <OptionFieldSet submitType={submitType} setSubmitType={setSubmitType} />}
+        {page === 3 && (
+          <OptionFieldSet
+            submitType={submitType}
+            setSubmitType={setSubmitType}
+            factoryDiscount={factoryDiscount}
+            setFactoryDiscount={setFactoryDiscount}
+            blindType={blindType}
+          />
+        )}
       </form>
       <SheetFooter>
         <Button
