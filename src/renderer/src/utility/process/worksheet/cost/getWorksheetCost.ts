@@ -5,19 +5,32 @@ import { Cost, Extra } from '@shared/types/worksheet/Cost.types'
 import { getKineticsExtraListAsync } from '@/utility/process/worksheet/cost/kinetics/getKineticsExtraList'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
-import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
+import {
+  ProcessSheetFactoryDiscount,
+  ProcessSheetInputValue
+} from '@shared/types/process/SubmitSheet.types'
 import { getSantaFeShutterExtraListAsync } from '@/utility/process/worksheet/cost/santaFe/getSantaFeShutterExtraList'
 import { getLewissAluminiumExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissAluminiumExtraList'
 import { getLewissFauxwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissFauxwoodExtraList'
 import { getLewissPhoenixwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissPhoenixwoodExtraList'
+import { getWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/getWindowTableEntryNetPrice'
 
 export async function getWorksheetCostAsync(
   blindType: Blind,
   windowTableEntryList: WindowTableEntry[],
   processSheetInputValue: ProcessSheetInputValue,
+  factoryDiscount: ProcessSheetFactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
-  const blindTotal = getTableEntryCost(windowTableEntryList)
+  const windowTableEntryListWithNetPrice = await getWindowTableEntryNetPrice(
+    windowTableEntryList,
+    factoryDiscount,
+    file
+  )
+
+  const blindNetPriceTotal = getTableEntryCost(windowTableEntryListWithNetPrice, 'netPrice')
+
+  const blindTotal = getTableEntryCost(windowTableEntryList, 'price')
 
   const getWorksheetExtraCostFn = getWorksheetExtraCostFunctionMap[blindType]
   if (typeof getWorksheetExtraCostFn === 'undefined')
@@ -115,9 +128,16 @@ export const getWorksheetExtraCostFunctionMap: Record<Blind, GetWorksheetExtraCo
   'Santa Fe Normandy Shutter': getSantaFeShutterExtraListAsync
 }
 
-function getTableEntryCost(windowTableEntryList: WindowTableEntry[]) {
+function getTableEntryCost(
+  windowTableEntryList: WindowTableEntry[],
+  priceFieldName: 'price' | 'netPrice'
+) {
+  if (!(priceFieldName in windowTableEntryList[0])) {
+    throw new Error(`Window Table Entry is missing ${priceFieldName} field`)
+  }
+
   const blindTotal = windowTableEntryList.reduce(
-    (acc, curr) => acc + parseFloat(curr.tableEntry.price),
+    (acc, curr) => acc + parseFloat(curr.tableEntry[priceFieldName]),
     0
   )
   return blindTotal

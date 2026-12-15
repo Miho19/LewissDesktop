@@ -22,6 +22,7 @@ export async function getWorksheetAsync(
     blindType,
     windowTableEntryList,
     processSheetInputValue,
+    factoryDiscount,
     file
   )
 
