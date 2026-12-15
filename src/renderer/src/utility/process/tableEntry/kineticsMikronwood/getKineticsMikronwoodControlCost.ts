@@ -4,24 +4,29 @@ import {
   KineticsMikronwoodPricingSchedule
 } from '@shared/types/pricing/kineticsMikronwood.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { VenetianSpec } from '@shared/types/spec/venetian.types'
 
 export function getKineticsMikronwoodControlCost(
   control: string,
+  factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsMikronwoodPricingSchedule(pricingSchedule)) return undefined
   if (!isInputValid(control)) return undefined
-  if (control.trim().length === 0) return 0
+  if (control.trim().length === 0) return { cost: 0, netPrice: 0 }
 
-  if (isCord(control)) return 0
+  if (isCord(control)) return { cost: 0, netPrice: 0 }
 
   if (!isMotorised(control)) return undefined
 
   const motorisationCost = getMotorisationCost(pricingSchedule)
   if (typeof motorisationCost === 'undefined') return undefined
 
-  return motorisationCost * WHOLESALE_RATE_MOTOR
+  const cost = motorisationCost * WHOLESALE_RATE_MOTOR
+  const netPrice = 0
+
+  return { cost, netPrice }
 }
 
 function isInputValid(control: string) {

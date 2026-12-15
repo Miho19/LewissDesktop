@@ -1,6 +1,7 @@
 import { Blind } from '@shared/types/blind/blind.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
-import { WindowMeasurement } from '@shared/types/Project.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { ProjectFile, WindowMeasurement } from '@shared/types/Project.types'
 import { Spec } from '@shared/types/spec/Spec.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 
@@ -40,4 +41,10 @@ export type CreateWindowTableEntryListFn = (
   roomId: string,
   windowId: string,
   file: ProcessFile
+) => Promise<WindowTableEntry[]>
+
+export type GetWindowTableEntryListNetPriceFn = (
+  windowTableEntryList: WindowTableEntry[],
+  factoryDiscount: ProcessSheetFactoryDiscount,
+  file: ProjectFile | ProcessFile
 ) => Promise<WindowTableEntry[]>

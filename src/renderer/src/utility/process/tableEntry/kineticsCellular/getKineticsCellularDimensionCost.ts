@@ -14,7 +14,7 @@ export function getKineticsCellularDimensionCost(
   width: number,
   height: number,
   fabricName: string,
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  _factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsCellularPricingSchedule(pricingSchedule)) return undefined

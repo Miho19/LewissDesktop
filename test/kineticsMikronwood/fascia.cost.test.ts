@@ -19,12 +19,12 @@ describe('getKineticsMikronwoodFasciaCost', () => {
   it.each(fasciaInput)(
     'Given the fascia $fascia should return $expected',
     ({ fascia, expected }) => {
-      const result = getKineticsMikronwoodFasciaCost(fascia, pricingSchedule)
+      const result = getKineticsMikronwoodFasciaCost(fascia, 'none', pricingSchedule)
 
       if (typeof expected === 'undefined') {
         expect(result).toBeUndefined()
       } else {
-        expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }
   )

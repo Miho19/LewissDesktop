@@ -18,7 +18,7 @@ describe('getKineticsMikronwoodDimensionCost', () => {
   it.each(controlInput)(
     'Given the control $control should return $expected',
     ({ control, expected }) => {
-      const result = getKineticsMikronwoodControlCost(control, pricingSchedule)
+      const result = getKineticsMikronwoodControlCost(control, 'none', pricingSchedule)
 
       if (typeof expected === 'undefined') {
         expect(result).toBeUndefined()
@@ -26,12 +26,12 @@ describe('getKineticsMikronwoodDimensionCost', () => {
       }
 
       if (control.toLocaleLowerCase().includes('cord')) {
-        expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
 
         return
       }
 
-      expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MOTOR)
+      expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MOTOR)
     }
   )
 })

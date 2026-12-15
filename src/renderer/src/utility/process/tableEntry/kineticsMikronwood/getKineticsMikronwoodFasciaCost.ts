@@ -4,17 +4,25 @@ import {
   KineticsMikronwoodPricingSchedule
 } from '@shared/types/pricing/kineticsMikronwood.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { VenetianSpec } from '@shared/types/spec/venetian.types'
 
-export function getKineticsMikronwoodFasciaCost(fascia: string, pricingSchedule: PricingSchedule) {
+export function getKineticsMikronwoodFasciaCost(
+  fascia: string,
+  factoryDiscount: ProcessSheetFactoryDiscount,
+  pricingSchedule: PricingSchedule
+) {
   if (!isKineticsMikronwoodPricingSchedule(pricingSchedule)) return undefined
   if (!isInputValid(fascia)) return undefined
-  if (fascia.trim().length === 0) return 0
+  if (fascia.trim().length === 0) return { cost: 0, netPrice: 0 }
 
   const fasciaCost = getCost(fascia, pricingSchedule)
   if (typeof fasciaCost === 'undefined') return undefined
 
-  return fasciaCost * WHOLESALE_RATE_MAIN
+  const cost = fasciaCost * WHOLESALE_RATE_MAIN
+  const netPrice = 0
+
+  return { cost, netPrice }
 }
 
 function isInputValid(fascia: string) {

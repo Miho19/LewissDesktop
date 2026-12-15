@@ -4,10 +4,12 @@ import { getWidthIndex } from '@/utility/process/tableEntry/shared/getWidthIndex
 import { getToNearest } from '@/utility/process/tableEntry/shared/roundMeasurementUp'
 import { isKineticsMikronwoodPricingSchedule } from '@shared/types/pricing/kineticsMikronwood.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 
 export function getKineticsMikronwoodDimensionCost(
   width: number,
   height: number,
+  factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsMikronwoodPricingSchedule(pricingSchedule)) return undefined
@@ -20,9 +22,10 @@ export function getKineticsMikronwoodDimensionCost(
   const heightIndex = getHeightIndex(height, toNearest, pricingSchedule)
   if (typeof heightIndex === 'undefined') return undefined
 
-  const cost = pricingSchedule.dimension.data[heightIndex][widthIndex]
+  const cost = pricingSchedule.dimension.data[heightIndex][widthIndex] * WHOLESALE_RATE_MAIN
+  const netPrice = 0
 
-  return cost * WHOLESALE_RATE_MAIN
+  return { cost, netPrice }
 }
 
 // magic number 5000

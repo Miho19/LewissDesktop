@@ -57,7 +57,8 @@ export async function getKineticsMikronwoodTableEntryAsync(
     height,
     control,
     fascia,
-    holdDownBracket
+    holdDownBracket,
+    'none'
   )
 
   if (typeof leftBlindCost === 'undefined')
@@ -78,8 +79,8 @@ export async function getKineticsMikronwoodTableEntryAsync(
     butting: leftBlindButting,
     remote,
     channel,
-    price: leftBlindCost.toFixed(2),
-    'net price': '0.00'
+    price: leftBlindCost.cost.toFixed(2),
+    'net price': leftBlindCost.netPrice.toFixed(2)
   }
 
   if (blindCount !== 'butting') return [leftEntry]
@@ -92,7 +93,8 @@ export async function getKineticsMikronwoodTableEntryAsync(
     height,
     control,
     fascia,
-    holdDownBracket
+    holdDownBracket,
+    'none'
   )
 
   if (typeof rightBlindCost === 'undefined')
@@ -106,7 +108,8 @@ export async function getKineticsMikronwoodTableEntryAsync(
     width: rightBlindWidth,
     butting: rightBlindButting,
     channel: rightBlindChannel,
-    price: rightBlindCost.toFixed(2)
+    price: rightBlindCost.cost.toFixed(2),
+    'net price': rightBlindCost.netPrice.toFixed(2)
   }
 
   return [leftEntry, rightEntry]
