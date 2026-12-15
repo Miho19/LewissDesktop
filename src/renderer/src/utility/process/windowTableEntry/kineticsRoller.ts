@@ -11,7 +11,8 @@ import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCo
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
-import { WindowMeasurement } from '@shared/types/Project.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { ProjectFile, WindowMeasurement } from '@shared/types/Project.types'
 import { isKineticsRollerSpec, KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 import { Spec } from '@shared/types/spec/Spec.types'
 import { KineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
@@ -113,4 +114,12 @@ function getRollDirection(window: WindowMeasurement, spec: KineticsRollerSpec) {
 
 function adjustRollString(roll: string) {
   return roll.replace(/roll/gi, '').trim()
+}
+
+export async function getKineticsRollerWindowTableEntryNetPrice(
+  windowTableEntryList: WindowTableEntry[],
+  factoryDiscount: ProcessSheetFactoryDiscount,
+  file: ProjectFile | ProcessFile
+) {
+  return []
 }

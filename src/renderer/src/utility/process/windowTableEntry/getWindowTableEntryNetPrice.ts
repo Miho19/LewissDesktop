@@ -1,3 +1,9 @@
+import { getKineticsCellularWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/kineticsCellular'
+import {
+  getKineticsMikronwoodWindowTableEntryListAsync,
+  getKineticsMikronwoodWindowTableEntryNetPrice
+} from '@/utility/process/windowTableEntry/kineticsMikronwood'
+import { getKineticsRollerWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/kineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
@@ -26,41 +32,11 @@ export async function getWindowTableEntryNetPrice(
 }
 
 const functionMap: Record<Blind, GetWindowTableEntryListNetPriceFn> = {
-  'Kinetics 10mm Cellular Blind': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Kinetics 20mm Cellular Blind': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Kinetics Sunscreen Roller Blind': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Kinetics Blockout Roller Blind': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
-  'Kinetics Light Filtering Roller Blind': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
+  'Kinetics 10mm Cellular Blind': getKineticsCellularWindowTableEntryNetPrice,
+  'Kinetics 20mm Cellular Blind': getKineticsCellularWindowTableEntryNetPrice,
+  'Kinetics Sunscreen Roller Blind': getKineticsRollerWindowTableEntryNetPrice,
+  'Kinetics Blockout Roller Blind': getKineticsRollerWindowTableEntryNetPrice,
+  'Kinetics Light Filtering Roller Blind': getKineticsRollerWindowTableEntryNetPrice,
   "Lewis's 25mm Aluminium Venetian": function (
     windowTableEntryList: WindowTableEntry[],
     factoryDiscount: ProcessSheetFactoryDiscount,
@@ -103,13 +79,7 @@ const functionMap: Record<Blind, GetWindowTableEntryListNetPriceFn> = {
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
-  'Kinetics Mikronwood 50mm Venetian': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
+  'Kinetics Mikronwood 50mm Venetian': getKineticsMikronwoodWindowTableEntryNetPrice,
   'Santa Fe Woodlore Shutter': function (
     windowTableEntryList: WindowTableEntry[],
     factoryDiscount: ProcessSheetFactoryDiscount,

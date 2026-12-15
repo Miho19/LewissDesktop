@@ -12,7 +12,8 @@ import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCo
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
-import { WindowMeasurement } from '@shared/types/Project.types'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { ProjectFile, WindowMeasurement } from '@shared/types/Project.types'
 import { isKineticsCellularSpec } from '@shared/types/spec/kineticsCellular.types'
 import { Spec } from '@shared/types/spec/Spec.types'
 import { KineticsCellularTableEntry } from '@shared/types/tableEntry/kineticsCellular.types'
@@ -100,4 +101,12 @@ export async function getKineticsCellularWindowTableEntryListAsync(
   }
 
   return [leftWindowTableEntry]
+}
+
+export async function getKineticsCellularWindowTableEntryNetPrice(
+  windowTableEntryList: WindowTableEntry[],
+  factoryDiscount: ProcessSheetFactoryDiscount,
+  file: ProjectFile | ProcessFile
+) {
+  return []
 }

@@ -1,5 +1,6 @@
 import { getBlindTypeFromSpec } from '@/utility/process/windowDisplay/getBlindTypeFromSpec'
 import { getKineticsCellularWindowTableEntryListAsync } from '@/utility/process/windowTableEntry/kineticsCellular'
+import { getKineticsMikronwoodWindowTableEntryListAsync } from '@/utility/process/windowTableEntry/kineticsMikronwood'
 import { getKineticsRollerWindowTableEntryListAsync } from '@/utility/process/windowTableEntry/kineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
 import { Cover, Line, ProcessFile } from '@shared/types/process/Process.types'
@@ -178,19 +179,7 @@ const createFnMap: Record<Blind, CreateWindowTableEntryListFn> = {
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
-  'Kinetics Mikronwood 50mm Venetian': function (
-    _blindType: Blind,
-    _index: number,
-    _roomName: string,
-    _spec: Spec,
-    _cover: Cover,
-    _window: WindowMeasurement,
-    _roomId: string,
-    _windowId: string,
-    _file: ProcessFile
-  ): Promise<WindowTableEntry[]> {
-    throw new Error('Function not implemented.')
-  },
+  'Kinetics Mikronwood 50mm Venetian': getKineticsMikronwoodWindowTableEntryListAsync,
   'Santa Fe Woodlore Shutter': function (
     _blindType: Blind,
     _index: number,
