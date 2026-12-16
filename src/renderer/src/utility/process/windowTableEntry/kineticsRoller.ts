@@ -121,5 +121,7 @@ export async function getKineticsRollerWindowTableEntryNetPrice(
   factoryDiscount: ProcessSheetFactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
-  return []
+  return windowTableEntryList.map((w) => {
+    const cost = getKineticsRollerCostAsync()
+  })
 }

@@ -13,14 +13,17 @@ import {
   WindowTableEntry
 } from '@shared/types/WindowTableEntry.types'
 
-// against better judgement, keep the same object reference and just add to the netPrice oppose to returning a new object
-// will change this later
-
 export async function getWindowTableEntryNetPrice(
   windowTableEntryList: WindowTableEntry[],
   factoryDiscount: ProcessSheetFactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
+  if (factoryDiscount === 'none') {
+    return windowTableEntryList.map((w) => {
+      return { ...w, tableEntry: { ...w.tableEntry, 'net price': '0.00' } }
+    })
+  }
+
   const blindType = windowTableEntryList[0].blindType
 
   const netPriceFunction = functionMap[blindType]
