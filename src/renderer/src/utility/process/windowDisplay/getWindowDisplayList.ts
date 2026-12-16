@@ -16,7 +16,7 @@ export function getWindowDisplayList(file: ProjectFile) {
 
   const outputList: WindowDisplay[] = []
 
-  for (var room of rooms) {
+  for (let room of rooms) {
     const { id: roomId, treatment, windows, name } = room
 
     if (typeof treatment === 'undefined')
