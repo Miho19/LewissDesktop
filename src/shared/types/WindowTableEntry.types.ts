@@ -18,7 +18,8 @@ export type PreProcessFn = (
 ) => WindowTableEntry[]
 
 export type UpdateWindowTablePriceFn = (
-  windowTableEntry: WindowTableEntry
+  windowTableEntry: WindowTableEntry,
+  file: ProjectFile | ProcessFile
 ) => Promise<WindowTableEntry>
 
 export type WindowTableMeta = {

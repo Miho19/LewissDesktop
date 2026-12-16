@@ -1,8 +1,13 @@
 import { getKineticsCellularCost } from '@/utility/process/tableEntry/kineticsCellular'
+import { ProcessFile } from '@shared/types/process/Process.types'
+import { ProjectFile } from '@shared/types/Project.types'
 import { isKineticsCellularTableEntry } from '@shared/types/tableEntry/kineticsCellular.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
-export async function updateKineticsCellularCellPriceAsync(windowTableEntry: WindowTableEntry) {
+export async function updateKineticsCellularCellPriceAsync(
+  windowTableEntry: WindowTableEntry,
+  file: ProjectFile | ProcessFile
+) {
   const { blindType, tableEntry } = windowTableEntry
 
   if (!isKineticsCellularTableEntry(tableEntry)) return windowTableEntry

@@ -1,18 +1,31 @@
 import { getKineticsRollerCostAsync } from '@/utility/process/tableEntry/kineticsRoller'
 import { getSpecFromFile } from '@/utility/process/windowDisplay/getSpecFromFile'
+import { ProcessFile } from '@shared/types/process/Process.types'
+import { ProjectFile } from '@shared/types/Project.types'
+import { isKineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
+import { Fit } from '@shared/types/WindowDisplay.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
-// const spec = getSpecFromFile(roomId, fit as Fit, file)
-//     if (!isKineticsRollerSpec(spec)) throw new Error(`Spec is not Kinetics Roller`)
-//     const fabric = spec.fabric
-//     if (fabric == null) throw new Error(`${roomId}:${windowId} fabric is missing`)
+//
+//
+//
+//
 
 // use the file to get the spec again ---
-export async function updateKineticsRollerCellPriceAsync(windowTableEntry: WindowTableEntry) {
-  const { blindType, tableEntry } = windowTableEntry
+export async function updateKineticsRollerCellPriceAsync(
+  windowTableEntry: WindowTableEntry,
+  file: ProjectFile | ProcessFile
+) {
+  const { blindType, tableEntry, roomId } = windowTableEntry
+  const fit = tableEntry.fit
 
-  const fabricMultiplier = 1
+  const spec = getSpecFromFile(roomId, fit as Fit, file)
+  if (!isKineticsRollerSpec(spec)) throw new Error(`Spec is not Kinetics Roller`)
+  const fabric = spec.fabric
+  if (fabric == null) throw new Error(`Fabric is missing`)
+
+  const fabricMultiplier = fabric.multiplier
 
   if (!isKineticsRollerTableEntry(tableEntry)) return windowTableEntry
 

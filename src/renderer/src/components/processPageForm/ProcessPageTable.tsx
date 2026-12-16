@@ -56,7 +56,7 @@ function ProcessPageTable(props: Props) {
 
     const updatedData = updateWindowTableEntryData(prevData, columnId, value)
 
-    const priceUpdatedWindowTableEntry = await updateWindowTableEntryCost(updatedData)
+    const priceUpdatedWindowTableEntry = await updateWindowTableEntryCost(updatedData, file)
 
     setData((prev) => {
       return prev.map((row, index) => {
