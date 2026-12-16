@@ -28,7 +28,7 @@ export async function getWorksheetCostAsync(
     file
   )
 
-  const blindNetPriceTotal = getTableEntryCost(windowTableEntryListWithNetPrice, 'netPrice')
+  const blindNetPriceTotal = getTableEntryCost(windowTableEntryListWithNetPrice, 'net price')
 
   const blindTotal = getTableEntryCost(windowTableEntryList, 'price')
 
@@ -130,9 +130,9 @@ export const getWorksheetExtraCostFunctionMap: Record<Blind, GetWorksheetExtraCo
 
 function getTableEntryCost(
   windowTableEntryList: WindowTableEntry[],
-  priceFieldName: 'price' | 'netPrice'
+  priceFieldName: 'price' | 'net price'
 ) {
-  if (!(priceFieldName in windowTableEntryList[0])) {
+  if (!(priceFieldName in windowTableEntryList[0].tableEntry)) {
     throw new Error(`Window Table Entry is missing ${priceFieldName} field`)
   }
 

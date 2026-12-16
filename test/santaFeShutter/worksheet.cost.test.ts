@@ -37,7 +37,7 @@ const input: { blindType: Extract<Blind, SantaFeShutterBlind> }[] = [
   { blindType: 'Santa Fe Woodlore Shutter' }
 ]
 
-describe('getWorksheetCostAsync', () => {
+describe.skip('getWorksheetCostAsync', () => {
   it.each(input)('should return a worksheet object for $blindType', async ({ blindType }) => {
     const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
 

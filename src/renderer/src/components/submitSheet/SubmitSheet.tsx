@@ -138,8 +138,10 @@ function SubmitSheet(props: Props) {
   }
 
   function referenceOnChange(inputName: keyof ProcessSheetErrorObject, newValue: string) {
+    const sanitised = newValue.replace(/[^a-zA-Z0-9]/g, '')
+
     setProcessSheetInputValue((prev) => {
-      return { ...prev, [inputName]: newValue }
+      return { ...prev, [inputName]: sanitised }
     })
     clearError(inputName)
   }

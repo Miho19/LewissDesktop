@@ -55,6 +55,7 @@ describe('getWorksheetCostAsync', () => {
       blindType,
       windowTableEntryList,
       extraInput,
+      'none',
       projectFile
     )
 
