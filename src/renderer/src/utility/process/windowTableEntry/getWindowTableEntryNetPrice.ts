@@ -1,8 +1,5 @@
 import { getKineticsCellularWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/kineticsCellular'
-import {
-  getKineticsMikronwoodWindowTableEntryListAsync,
-  getKineticsMikronwoodWindowTableEntryNetPrice
-} from '@/utility/process/windowTableEntry/kineticsMikronwood'
+import { getKineticsMikronwoodWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/kineticsMikronwood'
 import { getKineticsRollerWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/kineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
