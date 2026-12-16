@@ -8,6 +8,7 @@ import {
 } from '@/utility/process/tableEntry/kineticsRoller'
 import { getKineticsRollerBracket } from '@/utility/process/tableEntry/kineticsRoller/getKineticsBracketCost'
 import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
+import { getSpecFromFile } from '@/utility/process/windowDisplay/getSpecFromFile'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
@@ -15,7 +16,10 @@ import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.t
 import { ProjectFile, WindowMeasurement } from '@shared/types/Project.types'
 import { isKineticsRollerSpec, KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 import { Spec } from '@shared/types/spec/Spec.types'
-import { KineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
+import {
+  isKineticsRollerTableEntry,
+  KineticsRollerTableEntry
+} from '@shared/types/tableEntry/kineticsRoller.types'
 import { Fit } from '@shared/types/WindowDisplay.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
@@ -121,7 +125,45 @@ export async function getKineticsRollerWindowTableEntryNetPrice(
   factoryDiscount: ProcessSheetFactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
-  return windowTableEntryList.map((w) => {
-    const cost = getKineticsRollerCostAsync()
+  const promiseList = windowTableEntryList.map(async (w) => {
+    const { windowId, roomId, tableEntry, blindType } = w
+    if (!isKineticsRollerTableEntry(tableEntry))
+      throw new Error(`${roomId}:${windowId} incorrect spec type`)
+
+    const { fit, width, height, control, pelmet, bracket, butting } = tableEntry
+    const bottomRail = tableEntry['bottom rail']
+
+    const spec = getSpecFromFile(roomId, fit as Fit, file)
+    if (!isKineticsRollerSpec(spec)) throw new Error(`Spec is not Kinetics Roller`)
+    const fabric = spec.fabric
+    if (fabric == null) throw new Error(`${roomId}:${windowId} fabric is missing`)
+
+    const cost = await getKineticsRollerCostAsync(
+      blindType,
+      width,
+      height,
+      fabric.multiplier,
+      control,
+      bottomRail,
+      pelmet,
+      bracket,
+      butting,
+      factoryDiscount
+    )
+
+    if (typeof cost === 'undefined') throw new Error(`${roomId}:${windowId} failed to get cost`)
+
+    const entry: WindowTableEntry = {
+      ...w,
+      tableEntry: {
+        ...w.tableEntry,
+        'net price': cost.netPrice.toFixed(2)
+      }
+    }
+
+    return entry
   })
+
+  const result = await Promise.all(promiseList)
+  return result
 }

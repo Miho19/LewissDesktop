@@ -18,7 +18,15 @@ export function getSpecFromFile(roomId: string, fit: Fit, file: ProjectFile | Pr
   throw new Error(`File format is not valid`)
 }
 
-function getSpecFromProcessFile(roomId: string, file: ProcessFile) {}
+function getSpecFromProcessFile(roomId: string, file: ProcessFile) {
+  const line = file.lines.find(
+    (l) => l.roomId.trim().toLocaleLowerCase() === roomId.trim().toLocaleLowerCase()
+  )
+
+  if (typeof line === 'undefined') throw new Error(`${roomId} could not be found in Process File`)
+
+  return line.spec
+}
 
 function getSpecFromProjectFile(roomId: string, fit: Fit, file: ProjectFile) {
   const room = getRoom(roomId, file)

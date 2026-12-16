@@ -1,6 +1,12 @@
 import { getKineticsRollerCostAsync } from '@/utility/process/tableEntry/kineticsRoller'
+import { getSpecFromFile } from '@/utility/process/windowDisplay/getSpecFromFile'
 import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
+
+// const spec = getSpecFromFile(roomId, fit as Fit, file)
+//     if (!isKineticsRollerSpec(spec)) throw new Error(`Spec is not Kinetics Roller`)
+//     const fabric = spec.fabric
+//     if (fabric == null) throw new Error(`${roomId}:${windowId} fabric is missing`)
 
 // use the file to get the spec again ---
 export async function updateKineticsRollerCellPriceAsync(windowTableEntry: WindowTableEntry) {
