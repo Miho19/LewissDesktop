@@ -16,7 +16,10 @@ import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.t
 import { ProjectFile, WindowMeasurement } from '@shared/types/Project.types'
 import { isKineticsCellularSpec } from '@shared/types/spec/kineticsCellular.types'
 import { Spec } from '@shared/types/spec/Spec.types'
-import { KineticsCellularTableEntry } from '@shared/types/tableEntry/kineticsCellular.types'
+import {
+  isKineticsCellularTableEntry,
+  KineticsCellularTableEntry
+} from '@shared/types/tableEntry/kineticsCellular.types'
 import { Fit } from '@shared/types/WindowDisplay.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
@@ -106,7 +109,41 @@ export async function getKineticsCellularWindowTableEntryListAsync(
 export async function getKineticsCellularWindowTableEntryNetPrice(
   windowTableEntryList: WindowTableEntry[],
   factoryDiscount: ProcessSheetFactoryDiscount,
-  file: ProjectFile | ProcessFile
+  _file: ProjectFile | ProcessFile
 ) {
-  return []
+  const promiseList = windowTableEntryList.map(async (w) => {
+    const { windowId, roomId, tableEntry, blindType } = w
+    if (!isKineticsCellularTableEntry(tableEntry))
+      throw new Error(`${roomId}:${windowId} incorrect spec type`)
+
+    const { width, height, fabric, control } = tableEntry
+    const headrailColour = tableEntry['headrail colour']
+    const sideChannel = tableEntry['side channel']
+
+    const cost = await getKineticsCellularCost(
+      blindType,
+      width,
+      height,
+      fabric,
+      control,
+      headrailColour,
+      sideChannel,
+      factoryDiscount
+    )
+
+    if (typeof cost === 'undefined') throw new Error(`${roomId}:${windowId} failed to get cost`)
+
+    const entry: WindowTableEntry = {
+      ...w,
+      tableEntry: {
+        ...w.tableEntry,
+        'net price': cost.netPrice.toFixed(2)
+      }
+    }
+    return entry
+  })
+
+  const result = await Promise.all(promiseList)
+
+  return result
 }
