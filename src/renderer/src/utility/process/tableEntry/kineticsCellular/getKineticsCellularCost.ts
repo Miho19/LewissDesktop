@@ -47,11 +47,10 @@ export async function getKineticsCellularCost(
       factoryDiscount,
       pricingSchedule
     )
-    if (typeof dimensionCost === 'undefined') throw new Error('dimension cost failure')
+
     costObjectArray.push(dimensionCost)
 
     const controlCost = getKineticsCellularControlCost(control, factoryDiscount, pricingSchedule)
-    if (typeof controlCost === 'undefined') throw new Error('control cost failure')
     costObjectArray.push(controlCost)
 
     const headrailCost = getKineticsCellularHeadrailCost(

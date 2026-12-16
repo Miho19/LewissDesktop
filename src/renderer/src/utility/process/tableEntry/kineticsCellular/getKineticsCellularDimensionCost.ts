@@ -17,25 +17,29 @@ export function getKineticsCellularDimensionCost(
   _factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsCellularPricingSchedule(pricingSchedule)) return undefined
+  if (!isKineticsCellularPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Cellular Pricing Schedule required for dimension cost')
 
-  if (width <= 0 || height <= 0) return undefined
+  if (!isDimensionInputValid(width)) throw new Error('width is not valid')
+  if (!isDimensionInputValid(height)) throw new Error('height is not valid')
 
   const toNearest = getToNearest('Kinetics 10mm Cellular Blind')
 
   const widthIndex = getWidthIndex(width, toNearest, pricingSchedule)
-  if (typeof widthIndex === 'undefined') return undefined
+  if (typeof widthIndex === 'undefined') throw new Error(`width: ${width} is out of range`)
 
   const heightIndex = getHeightIndex(height, toNearest, pricingSchedule)
-  if (typeof heightIndex === 'undefined') return undefined
+  if (typeof heightIndex === 'undefined') throw new Error(`height: ${height} is out of range`)
 
   const { data } = pricingSchedule.dimension
 
   const dimensionCost = data[heightIndex][widthIndex]
-  if (dimensionCost === 0 || typeof dimensionCost === 'undefined') return undefined
+  if (dimensionCost === 0 || typeof dimensionCost === 'undefined')
+    throw new Error(`unable to retrieve dimension cost for ${width}x${height}`)
 
   const multiplier = getMultiplier(fabricName, pricingSchedule)
-  if (typeof multiplier === 'undefined') return undefined
+  if (typeof multiplier === 'undefined')
+    throw new Error(`${fabricName} is not a valid fabric opacity type`)
 
   const cost = dimensionCost * multiplier * WHOLESALE_RATE_MAIN
   const netPrice = 0
@@ -49,4 +53,11 @@ function getMultiplier(fabricName: string, pricingSchedule: KineticsCellularPric
   if (opacity.localeCompare('translucent', undefined, { sensitivity: 'base' }) === 0) return 1
 
   return pricingSchedule.blockoutMultiplier
+}
+
+function isDimensionInputValid(input: number) {
+  if (typeof input !== 'number') return false
+  if (input <= 0) return false
+
+  return true
 }

@@ -2,45 +2,53 @@ import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsCellularDimensionCost } from '@renderer/utility/process/tableEntry/kineticsCellular'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 
-const dimensionInput: [number, number, string, number | undefined][] = [
-  [1200, 900, 'Translucent', 387.11],
-  [1986, 988, 'Translucent', 613.03],
-  [-1000, 988, 'Translucent', undefined],
-  [1200, 988, 'Translunt', undefined],
-  [1000, -988, 'Translucent', undefined],
-  [240, 900, 'Translucent', 196.86],
-  [300, 3600, 'Translucent', 422.78],
-  [3499, 1999, 'Translucent', 1769.08],
-  [0, 0, 'Blockout', undefined],
-  [-1, 0, 'Blockout', undefined],
-  [0, -1, 'Blockout', undefined],
-  [-1, -1, 'Blockout', undefined],
-  [1200, 900, 'Blockout', 445.18],
-  [0, 0, 'Translucent', undefined],
-  [0, 0, '432', undefined],
-  [1200, 900, '', undefined],
-  [1200, 900, '    ', undefined],
-  [240, 240, 'Translucent', 161.19]
+const dimensionInput: {
+  width: number
+  height: number
+  fabricName: string
+  discount: ProcessSheetFactoryDiscount
+  expected: number | undefined
+}[] = [
+  { width: 1200, height: 900, fabricName: 'Translucent', discount: 'none', expected: 387.11 },
+  { width: 1986, height: 988, fabricName: 'Translucent', discount: 'none', expected: 613.03 },
+  { width: -1000, height: 988, fabricName: 'Translucent', discount: 'none', expected: undefined },
+  { width: 1200, height: 988, fabricName: 'Translunt', discount: 'none', expected: undefined },
+  { width: 1000, height: -988, fabricName: 'Translucent', discount: 'none', expected: undefined },
+  { width: 240, height: 900, fabricName: 'Translucent', discount: 'none', expected: 196.86 },
+  { width: 300, height: 3600, fabricName: 'Translucent', discount: 'none', expected: 422.78 },
+  { width: 3499, height: 1999, fabricName: 'Translucent', discount: 'none', expected: 1769.08 },
+  { width: 0, height: 0, fabricName: 'Blockout', discount: 'none', expected: undefined },
+  { width: -1, height: 0, fabricName: 'Blockout', discount: 'none', expected: undefined },
+  { width: 0, height: -1, fabricName: 'Blockout', discount: 'none', expected: undefined },
+  { width: -1, height: -1, fabricName: 'Blockout', discount: 'none', expected: undefined },
+  { width: 1200, height: 900, fabricName: 'Blockout', discount: 'none', expected: 445.18 },
+  { width: 0, height: 0, fabricName: 'Translucent', discount: 'none', expected: undefined },
+  { width: 0, height: 0, fabricName: '432', discount: 'none', expected: undefined },
+  { width: 1200, height: 900, fabricName: '', discount: 'none', expected: undefined },
+  { width: 1200, height: 900, fabricName: '    ', discount: 'none', expected: undefined },
+  { width: 240, height: 240, fabricName: 'Translucent', discount: 'none', expected: 161.19 }
 ]
 
 describe('getKineticsCellularDimensionCost', () => {
   const pricingSchedule = getExamplePricingSchedule('Kinetics 10mm Cellular Blind')
 
   it.each(dimensionInput)(
-    "Given the dimensions (%i x %i) with fabric '%s' should return '%s'",
-    (width, height, fabricName, expected) => {
-      const result = getKineticsCellularDimensionCost(
-        width,
-        height,
-        fabricName,
-        'none',
-        pricingSchedule
-      )
-
+    'given the dimension $widthx$height with opacity $fabricName discounted at $discount expect $expected',
+    ({ width, height, fabricName, discount, expected }) => {
       if (typeof expected === 'undefined') {
-        expect(result).toBeUndefined()
+        expect(() =>
+          getKineticsCellularDimensionCost(width, height, fabricName, discount, pricingSchedule)
+        ).toThrow()
       } else {
+        const result = getKineticsCellularDimensionCost(
+          width,
+          height,
+          fabricName,
+          discount,
+          pricingSchedule
+        )
         expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }
