@@ -10,11 +10,13 @@ export function getKineticsCellularControlCost(
   factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsCellularPricingSchedule(pricingSchedule)) return undefined
+  if (!isKineticsCellularPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Cellular Pricing Schedule required for control cost')
 
-  if (!isControlValid(control)) return undefined
+  if (!isControlValid(control)) throw new Error('Control input is invalid')
   if (isControlCord(control)) return { cost: 0, netPrice: 0 }
-  if (!isControlMotorised(control)) return undefined
+
+  if (!isControlMotorised(control)) throw new Error('Control is neither cord or motorised')
 
   const motorCost = pricingSchedule.control['Lithium-ion'].cost * WHOLESALE_RATE_MOTOR
   const netPrice = 0
