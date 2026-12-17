@@ -3,6 +3,11 @@ import { windowTableColumnBase } from '@/components/windowTable/utility/columnDe
 import EditableCell from '@/components/windowTable/utility/columnDefinitions/EditableCell'
 import SelectValueCell from '@/components/windowTable/utility/columnDefinitions/SelectValueCell'
 import { WindowFormTableFeatures } from '@/components/windowTable/utility/features'
+import {
+  kineticsMikronwoodControlOption,
+  kineticsMikronwoodFasciaOption,
+  kineticsMikronwoodHoldDownBracketOption
+} from '@/utility/process/tableEntry/kineticsMikronwood'
 import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import { isKineticsMikronwoodTableEntry } from '@shared/types/tableEntry/kineticsMikronwood.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
@@ -31,7 +36,19 @@ export const kineticsMikronwoodWindowTableColumnDefinition = columnHelper.column
     },
     {
       id: 'control',
-      header: 'Control'
+      header: 'Control',
+      size: 200,
+      minSize: 150,
+      maxSize: 250,
+      cell: (props) => (
+        <SelectValueCell
+          {...props}
+          selectOptions={getSelectItemList(
+            props.cell.row.original.blindType,
+            kineticsMikronwoodControlOption as readonly string[]
+          )}
+        />
+      )
     }
   ),
 
@@ -62,7 +79,19 @@ export const kineticsMikronwoodWindowTableColumnDefinition = columnHelper.column
     },
     {
       id: 'tilt side',
-      header: 'Tilt Side'
+      header: 'Tilt Side',
+      size: 200,
+      minSize: 150,
+      maxSize: 250,
+      cell: (props) => (
+        <SelectValueCell
+          {...props}
+          selectOptions={getSelectItemList(
+            props.cell.row.original.blindType,
+            ControlSideOption as readonly string[]
+          )}
+        />
+      )
     }
   ),
 
@@ -73,7 +102,19 @@ export const kineticsMikronwoodWindowTableColumnDefinition = columnHelper.column
     },
     {
       id: 'fascia',
-      header: 'Fascia'
+      header: 'Fascia',
+      size: 200,
+      minSize: 150,
+      maxSize: 250,
+      cell: (props) => (
+        <SelectValueCell
+          {...props}
+          selectOptions={getSelectItemList(
+            props.cell.row.original.blindType,
+            kineticsMikronwoodFasciaOption as readonly string[]
+          )}
+        />
+      )
     }
   ),
 
@@ -84,7 +125,19 @@ export const kineticsMikronwoodWindowTableColumnDefinition = columnHelper.column
     },
     {
       id: 'hold down bracket',
-      header: 'Hold Down Bracket'
+      header: 'Hold Down Bracket',
+      size: 200,
+      minSize: 150,
+      maxSize: 250,
+      cell: (props) => (
+        <SelectValueCell
+          {...props}
+          selectOptions={getSelectItemList(
+            props.cell.row.original.blindType,
+            kineticsMikronwoodHoldDownBracketOption as readonly string[]
+          )}
+        />
+      )
     }
   ),
 
