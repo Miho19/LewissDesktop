@@ -5,9 +5,10 @@ import { getKineticsCellularDimensionCost } from '@renderer/utility/process/tabl
 import { getKineticsCellularHeadrailCost } from '@renderer/utility/process/tableEntry/kineticsCellular/getKineticsCellularHeadrailCost'
 import { getKineticsCellularSideChannelCost } from '@renderer/utility/process/tableEntry/kineticsCellular/getKineticsCellularSideChannelCost'
 import { isKineticsCellularPricingSchedule } from '@shared/types/pricing/kineticsCellular.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+
 import { TableEntryCost } from '@shared/types/tableEntry/TableEntry.types'
 import { getTableEntryCost } from '@/utility/process/tableEntry/shared/cost'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 
 /**
  *
@@ -30,7 +31,7 @@ export async function getKineticsCellularCost(
   control: string,
   headrailColour: string,
   sideChannel: string,
-  factoryDiscount: ProcessSheetFactoryDiscount
+  factoryDiscount: FactoryDiscount
 ) {
   try {
     const pricingSchedule = await retrievePricingScheduleAsync(blindType)

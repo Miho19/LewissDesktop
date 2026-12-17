@@ -2,11 +2,11 @@ import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsMikronwoodFasciaCost } from '@/utility/process/tableEntry/kineticsMikronwood'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 
 const fasciaInput: {
   fascia: string
-  discount: ProcessSheetFactoryDiscount
+  discount: FactoryDiscount
   expected: number | undefined
 }[] = [
   { fascia: '', discount: 'none', expected: undefined },

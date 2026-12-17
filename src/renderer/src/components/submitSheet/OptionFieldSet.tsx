@@ -19,10 +19,8 @@ import {
 } from '@/components/ui/select'
 import { capitalise } from '@/utility/general/capitalise'
 import { Blind } from '@shared/types/blind/blind.types'
+import { FactoryDiscount, FactoryDiscountOption } from '@shared/types/process/factoryDiscount.types'
 import {
-  ProcessSheetFactoryDiscount,
-  ProcessSheetFactoryDiscountOption,
-  ProcessSheetFactoryDiscountWindowareOption,
   ProcessSheetSubmit,
   ProcessSheetSubmitOption
 } from '@shared/types/process/SubmitSheet.types'
@@ -30,8 +28,8 @@ import {
 type Props = {
   submitType: ProcessSheetSubmit
   setSubmitType: React.Dispatch<React.SetStateAction<ProcessSheetSubmit>>
-  factoryDiscount: ProcessSheetFactoryDiscount
-  setFactoryDiscount: React.Dispatch<React.SetStateAction<ProcessSheetFactoryDiscount>>
+  factoryDiscount: FactoryDiscount
+  setFactoryDiscount: React.Dispatch<React.SetStateAction<FactoryDiscount>>
   blindType: Blind
 }
 
@@ -101,8 +99,8 @@ function OptionFieldSet(props: Props) {
 
 function getFactoryDiscountFieldSet(
   blindType: Blind,
-  factoryDiscount: ProcessSheetFactoryDiscount,
-  setFactoryDiscount: React.Dispatch<React.SetStateAction<ProcessSheetFactoryDiscount>>
+  factoryDiscount: FactoryDiscount,
+  setFactoryDiscount: React.Dispatch<React.SetStateAction<FactoryDiscount>>
 ) {
   switch (blindType) {
     case 'Kinetics 10mm Cellular Blind':
@@ -118,15 +116,15 @@ function getFactoryDiscountFieldSet(
 }
 
 function getWindowareFactoryDiscountFieldSet(
-  factoryDiscount: ProcessSheetFactoryDiscount,
-  setFactoryDiscount: React.Dispatch<React.SetStateAction<ProcessSheetFactoryDiscount>>
+  factoryDiscount: FactoryDiscount,
+  setFactoryDiscount: React.Dispatch<React.SetStateAction<FactoryDiscount>>
 ) {
-  function onValueChangeHandler(newValue: ProcessSheetFactoryDiscount | null) {
+  function onValueChangeHandler(newValue: FactoryDiscount | null) {
     if (newValue == null) newValue = 'none'
     setFactoryDiscount(newValue)
   }
 
-  const options = ProcessSheetFactoryDiscountWindowareOption.map((d) => capitalise(d))
+  const options = FactoryDiscountOption.map((d) => capitalise(d))
   options.unshift('None')
 
   return (

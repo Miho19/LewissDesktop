@@ -5,30 +5,27 @@ import { Cost, Extra } from '@shared/types/worksheet/Cost.types'
 import { getKineticsExtraListAsync } from '@/utility/process/worksheet/cost/kinetics/getKineticsExtraList'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
-import {
-  ProcessSheetFactoryDiscount,
-  ProcessSheetInputValue
-} from '@shared/types/process/SubmitSheet.types'
+import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { getSantaFeShutterExtraListAsync } from '@/utility/process/worksheet/cost/santaFe/getSantaFeShutterExtraList'
 import { getLewissAluminiumExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissAluminiumExtraList'
 import { getLewissFauxwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissFauxwoodExtraList'
 import { getLewissPhoenixwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissPhoenixwoodExtraList'
-import { getWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/getWindowTableEntryNetPrice'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 
 export async function getWorksheetCostAsync(
   blindType: Blind,
   windowTableEntryList: WindowTableEntry[],
   processSheetInputValue: ProcessSheetInputValue,
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  _factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
-  const windowTableEntryListWithNetPrice = await getWindowTableEntryNetPrice(
-    windowTableEntryList,
-    factoryDiscount,
-    file
-  )
+  // const windowTableEntryListWithNetPrice = await getWindowTableEntryNetPrice(
+  //   windowTableEntryList,
+  //   factoryDiscount,
+  //   file
+  // )
 
-  const blindNetPriceTotal = getTableEntryCost(windowTableEntryListWithNetPrice, 'net price')
+  // const blindNetPriceTotal = getTableEntryCost(windowTableEntryListWithNetPrice, 'net price')
 
   const blindTotal = getTableEntryCost(windowTableEntryList, 'price')
 

@@ -58,6 +58,7 @@ describe.skip('getWorksheetCostAsync', () => {
       blindType,
       windowTableEntryList,
       extraInput,
+      'none',
       projectFile
     )
 

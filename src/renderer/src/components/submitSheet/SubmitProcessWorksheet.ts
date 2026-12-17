@@ -8,18 +8,16 @@ import {
 } from '@/utility/process/pdf/uploadWorksheetPDF'
 import { getWorksheetAsync } from '@/utility/process/worksheet/getWorksheet'
 import { uploadWorksheet } from '@/utility/process/worksheet/uploadWorksheet'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
-import {
-  ProcessSheetFactoryDiscount,
-  ProcessSheetInputValue
-} from '@shared/types/process/SubmitSheet.types'
+import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 export async function SubmitProcessWorksheetAsync(
   windowTableEntryList: WindowTableEntry[],
   processSheetInputValue: ProcessSheetInputValue,
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
   const worksheet = await getWorksheetAsync(

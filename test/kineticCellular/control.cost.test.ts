@@ -2,11 +2,11 @@ import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsCellularControlCost } from '@renderer/utility/process/tableEntry/kineticsCellular'
 import { WHOLESALE_RATE_MAIN, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 
 const controlInput: {
   control: string
-  discount: ProcessSheetFactoryDiscount
+  discount: FactoryDiscount
   expected: number | undefined
 }[] = [
   { control: 'a', discount: 'none', expected: undefined },

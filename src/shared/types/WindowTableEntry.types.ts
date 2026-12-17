@@ -1,6 +1,6 @@
 import { Blind } from '@shared/types/blind/blind.types'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile, WindowMeasurement } from '@shared/types/Project.types'
 import { Spec } from '@shared/types/spec/Spec.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
@@ -46,6 +46,6 @@ export type CreateWindowTableEntryListFn = (
 
 export type GetWindowTableEntryListNetPriceFn = (
   windowTableEntryList: WindowTableEntry[],
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile
 ) => Promise<WindowTableEntry[]>

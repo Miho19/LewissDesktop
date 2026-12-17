@@ -61,12 +61,3 @@ export function isProcessSheetInputValueKinetics(
 export const ProcessSheetSubmitOption = ['process', 'install'] as const
 
 export type ProcessSheetSubmit = (typeof ProcessSheetSubmitOption)[number]
-
-export const ProcessSheetFactoryDiscountWindowareOption = ['15%', 'free motorisation'] as const
-
-export const ProcessSheetFactoryDiscountOption = [
-  ...ProcessSheetFactoryDiscountWindowareOption,
-  'none'
-] as const
-
-export type ProcessSheetFactoryDiscount = (typeof ProcessSheetFactoryDiscountOption)[number]

@@ -4,12 +4,12 @@ import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsMikronwoodDimensionCost } from '@/utility/process/tableEntry/kineticsMikronwood'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 
 const dimensionInput: {
   width: number
   height: number
-  discount: ProcessSheetFactoryDiscount
+  discount: FactoryDiscount
   expected: number | undefined
 }[] = [
   { width: 1200, height: 900, discount: 'none', expected: 528 },

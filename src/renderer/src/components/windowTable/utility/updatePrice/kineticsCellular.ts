@@ -6,7 +6,7 @@ import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
 export async function updateKineticsCellularCellPriceAsync(
   windowTableEntry: WindowTableEntry,
-  file: ProjectFile | ProcessFile
+  _file: ProjectFile | ProcessFile
 ) {
   const { blindType, tableEntry } = windowTableEntry
 

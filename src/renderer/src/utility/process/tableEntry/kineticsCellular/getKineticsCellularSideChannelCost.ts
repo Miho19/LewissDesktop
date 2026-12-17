@@ -6,12 +6,12 @@ import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { KineticsCellularSideChannelColourOption } from '@shared/types/spec/kineticsCellular.types'
 import { roundMeasurementUp } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 
 export function getKineticsCellularSideChannelCost(
   height: number,
   sideChannelColour: string,
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  _factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsCellularPricingSchedule(pricingSchedule))

@@ -1,13 +1,13 @@
 import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
 import { isKineticsCellularPricingSchedule } from '@shared/types/pricing/kineticsCellular.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 
 export const KineticsCellularControlOption = ['cord', 'lithium-ion'] as const
 
 export function getKineticsCellularControlCost(
   control: string,
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  _factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsCellularPricingSchedule(pricingSchedule))
@@ -21,7 +21,7 @@ export function getKineticsCellularControlCost(
   const motorCost = pricingSchedule.control['Lithium-ion'].cost * WHOLESALE_RATE_MOTOR
   const netPrice = 0
 
-  return { cost: motorCost, netPrice: 0 }
+  return { cost: motorCost, netPrice }
 }
 
 function isControlValid(control: string) {

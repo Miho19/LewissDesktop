@@ -2,8 +2,8 @@ import { getKineticsCellularWindowTableEntryNetPrice } from '@/utility/process/w
 import { getKineticsMikronwoodWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/kineticsMikronwood'
 import { getKineticsRollerWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/kineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
+import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import {
   GetWindowTableEntryListNetPriceFn,
@@ -12,7 +12,7 @@ import {
 
 export async function getWindowTableEntryNetPrice(
   windowTableEntryList: WindowTableEntry[],
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
   if (factoryDiscount === 'none') {
@@ -38,115 +38,115 @@ const functionMap: Record<Blind, GetWindowTableEntryListNetPriceFn> = {
   'Kinetics Blockout Roller Blind': getKineticsRollerWindowTableEntryNetPrice,
   'Kinetics Light Filtering Roller Blind': getKineticsRollerWindowTableEntryNetPrice,
   "Lewis's 25mm Aluminium Venetian": function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   "Lewis's 50mm Aluminium Venetian": function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   "Lewis's 50mm Fauxwood Venetian": function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   "Lewis's 63mm Fauxwood Venetian": function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   "Lewis's 50mm Phoenixwood Venetian": function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   "Lewis's 63mm Phoenixwood Venetian": function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Kinetics Mikronwood 50mm Venetian': getKineticsMikronwoodWindowTableEntryNetPrice,
   'Santa Fe Woodlore Shutter': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Santa Fe Woodlore Plus Shutter': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Santa Fe Waterproof Woodlore Plus Shutter': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Santa Fe Normandy Shutter': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Roman Blind': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Separate Lining': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Unlined Curtain': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Lined Curtain': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Sheer Curtain': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   },
   'Interlined Curtain': function (
-    windowTableEntryList: WindowTableEntry[],
-    factoryDiscount: ProcessSheetFactoryDiscount,
-    file: ProjectFile | ProcessFile
+    _windowTableEntryList: WindowTableEntry[],
+    _factoryDiscount: FactoryDiscount,
+    _file: ProjectFile | ProcessFile
   ): Promise<WindowTableEntry[]> {
     throw new Error('Function not implemented.')
   }
