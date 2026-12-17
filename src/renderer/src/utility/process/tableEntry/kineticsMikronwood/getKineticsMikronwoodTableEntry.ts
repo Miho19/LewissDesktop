@@ -36,16 +36,16 @@ export async function getKineticsMikronwoodTableEntryAsync(
 
   const colour = fabric.name
 
-  const control = getKineticsMikronwoodControl(spec) ?? ' '
+  const control = getKineticsMikronwoodControl(spec)
 
   const controlSide =
     fit === 'inside' ? windowMeasurement.controlSide : windowMeasurement.outsideControlSide
 
   const tiltSide = controlSide
 
-  const fascia = getKineticsMikronwoodFascia(spec) ?? ' '
+  const fascia = getKineticsMikronwoodFascia(spec)
 
-  const holdDownBracket = getKineticsMikronwoodHoldDownBracket(spec) ?? ' '
+  const holdDownBracket = getKineticsMikronwoodHoldDownBracket(spec)
 
   const leftBlindButting = getKineticsMikronwoodButtingString(blindCount, index, 'LHS')
 

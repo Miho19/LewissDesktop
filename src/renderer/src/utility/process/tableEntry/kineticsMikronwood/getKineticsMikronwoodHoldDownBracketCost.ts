@@ -7,6 +7,8 @@ import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { VenetianSpec } from '@shared/types/spec/venetian.types'
 
+export const kineticsMikronwoodHoldDownBracketOption = ['none', 'antique brass'] as const
+
 export function getKineticsMikronwoodHoldDownBracketCost(
   holdDownBracket: string,
   factoryDiscount: ProcessSheetFactoryDiscount,
@@ -16,7 +18,7 @@ export function getKineticsMikronwoodHoldDownBracketCost(
     throw new Error('Kinetics Mikronwood Pricing Schedule required for hold down bracket cost')
   if (!isInputValid(holdDownBracket))
     throw new Error(`hold down bracket:${holdDownBracket} is not valid input`)
-  if (holdDownBracket.trim().length === 0) return { cost: 0, netPrice: 0 }
+  if (isNone(holdDownBracket)) return { cost: 0, netPrice: 0 }
 
   const holdDownBracketCost = getCost(holdDownBracket, pricingSchedule)
   if (typeof holdDownBracketCost === 'undefined')
@@ -28,9 +30,16 @@ export function getKineticsMikronwoodHoldDownBracketCost(
   return { cost, netPrice }
 }
 
-function isInputValid(fascia: string) {
-  if (typeof fascia !== 'string') return false
+function isInputValid(holdDownBracket: string) {
+  if (typeof holdDownBracket !== 'string') return false
+  if (holdDownBracket.trim().length === 0) return false
   return true
+}
+
+function isNone(holdDownBracket: string) {
+  if (holdDownBracket.trim().localeCompare('none', undefined, { sensitivity: 'base' }) === 0)
+    return true
+  return false
 }
 
 function getCost(query: string, pricingSchedule: KineticsMikronwoodPricingSchedule) {
@@ -46,5 +55,5 @@ export function getKineticsMikronwoodHoldDownBracket(spec: VenetianSpec) {
   const { holdDownBrackets } = spec
   if (typeof holdDownBrackets === 'boolean' && holdDownBrackets) return 'Antique Brass'
 
-  return undefined
+  return 'None'
 }

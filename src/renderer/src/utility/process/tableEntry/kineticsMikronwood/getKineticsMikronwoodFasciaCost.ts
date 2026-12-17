@@ -7,6 +7,8 @@ import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { VenetianSpec } from '@shared/types/spec/venetian.types'
 
+export const kineticsMikronwoodFasciaOption = ['None', 'flat', 'colonial'] as const
+
 export function getKineticsMikronwoodFasciaCost(
   fascia: string,
   factoryDiscount: ProcessSheetFactoryDiscount,
@@ -16,7 +18,7 @@ export function getKineticsMikronwoodFasciaCost(
     throw new Error('Kinetics Mikronwood Pricing Schedule required for fascia cost')
 
   if (!isInputValid(fascia)) throw new Error(`fascia:${fascia} is not valid input`)
-  if (fascia.trim().length === 0) return { cost: 0, netPrice: 0 }
+  if (isNone(fascia)) return { cost: 0, netPrice: 0 }
 
   const fasciaCost = getCost(fascia, pricingSchedule)
   if (typeof fasciaCost === 'undefined') throw new Error(`failed to retrieve cost of ${fascia}`)
@@ -29,7 +31,13 @@ export function getKineticsMikronwoodFasciaCost(
 
 function isInputValid(fascia: string) {
   if (typeof fascia !== 'string') return false
+  if (fascia.trim().length === 0) return false
   return true
+}
+
+function isNone(fascia: string) {
+  if (fascia.trim().localeCompare('none', undefined, { sensitivity: 'base' }) === 0) return true
+  return false
 }
 
 function getCost(query: string, pricingSchedule: KineticsMikronwoodPricingSchedule) {
@@ -49,5 +57,5 @@ export function getKineticsMikronwoodFascia(spec: VenetianSpec) {
 
   if (typeof fasciaFlatReturns === 'boolean' && fasciaFlatReturns) return 'Flat'
 
-  return undefined
+  return 'None'
 }

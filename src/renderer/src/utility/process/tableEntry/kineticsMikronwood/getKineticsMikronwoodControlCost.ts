@@ -7,6 +7,8 @@ import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { VenetianSpec } from '@shared/types/spec/venetian.types'
 
+export const kineticsMikronwoodControlOption = ['Cord', 'Lithium-ion'] as const
+
 export function getKineticsMikronwoodControlCost(
   control: string,
   factoryDiscount: ProcessSheetFactoryDiscount,

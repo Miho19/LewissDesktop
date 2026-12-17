@@ -9,8 +9,13 @@ const fasciaInput: {
   discount: ProcessSheetFactoryDiscount
   expected: number | undefined
 }[] = [
-  { holdDownBracket: '', discount: 'none', expected: 0 },
-  { holdDownBracket: ' ', discount: 'none', expected: 0 },
+  { holdDownBracket: '', discount: 'none', expected: undefined },
+  { holdDownBracket: ' ', discount: 'none', expected: undefined },
+  { holdDownBracket: 'none', discount: 'none', expected: 0 },
+  { holdDownBracket: 'none ', discount: 'none', expected: 0 },
+  { holdDownBracket: ' none ', discount: 'none', expected: 0 },
+  { holdDownBracket: ' none', discount: 'none', expected: 0 },
+  { holdDownBracket: 'None', discount: 'none', expected: 0 },
   { holdDownBracket: 'sadad', discount: 'none', expected: undefined },
   { holdDownBracket: 'Antique Brass', discount: 'none', expected: 12 },
   { holdDownBracket: 'antique brass', discount: 'none', expected: 12 }

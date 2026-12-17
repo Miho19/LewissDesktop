@@ -1,5 +1,6 @@
 import { processPageTableBaseColumnDef } from '@/components/processPageForm/columnDef/defaultDef'
 import { kineticsCellularProcessPageTableColumnDef } from '@/components/processPageForm/columnDef/kineticsCellular'
+import { kineticsMikronwoodProcessPageTableColumnDef } from '@/components/processPageForm/columnDef/kineticsMikronwood'
 import { kineticsRollerProcessPageTableColumnDef } from '@/components/processPageForm/columnDef/kineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
 
@@ -14,7 +15,7 @@ export function getProcessPageTableColumnDef(blindType: Blind) {
       return kineticsRollerProcessPageTableColumnDef
 
     case 'Kinetics Mikronwood 50mm Venetian':
-      return processPageTableBaseColumnDef
+      return kineticsMikronwoodProcessPageTableColumnDef
 
     case "Lewis's 25mm Aluminium Venetian":
     case "Lewis's 50mm Aluminium Venetian":

@@ -41,8 +41,6 @@ export async function getKineticsMikronwoodCostAsync(
     costObjectArray.push(controlCost)
 
     const fasciaCost = getKineticsMikronwoodFasciaCost(fascia, factoryDiscount, pricingSchedule)
-    if (typeof fasciaCost === 'undefined') throw new Error('fascia cost failure')
-
     costObjectArray.push(fasciaCost)
 
     const holdDownBracketCost = getKineticsMikronwoodHoldDownBracketCost(
@@ -50,8 +48,6 @@ export async function getKineticsMikronwoodCostAsync(
       factoryDiscount,
       pricingSchedule
     )
-    if (typeof holdDownBracketCost === 'undefined')
-      throw new Error('hold down bracket cost failure')
 
     costObjectArray.push(holdDownBracketCost)
 
