@@ -2,28 +2,32 @@ import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsMikronwoodFasciaCost } from '@/utility/process/tableEntry/kineticsMikronwood'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 
-const fasciaInput: { fascia: string; expected: number | undefined }[] = [
-  { fascia: '', expected: undefined },
-  { fascia: ' ', expected: 0 },
-  { fascia: 'sadad', expected: undefined },
-  { fascia: 'Flat', expected: 19 },
-  { fascia: 'flat', expected: 19 },
-  { fascia: 'Colonial', expected: 19 },
-  { fascia: 'colonial', expected: 19 }
+const fasciaInput: {
+  fascia: string
+  discount: ProcessSheetFactoryDiscount
+  expected: number | undefined
+}[] = [
+  { fascia: '', discount: 'none', expected: 0 },
+  { fascia: ' ', discount: 'none', expected: 0 },
+  { fascia: 'sadad', discount: 'none', expected: undefined },
+  { fascia: 'Flat', discount: 'none', expected: 19 },
+  { fascia: 'flat', discount: 'none', expected: 19 },
+  { fascia: 'Colonial', discount: 'none', expected: 19 },
+  { fascia: 'colonial', discount: 'none', expected: 19 }
 ]
 
 describe('getKineticsMikronwoodFasciaCost', () => {
   const pricingSchedule = getExamplePricingSchedule('Kinetics Mikronwood 50mm Venetian')
 
   it.each(fasciaInput)(
-    'Given the fascia $fascia should return $expected',
-    ({ fascia, expected }) => {
-      const result = getKineticsMikronwoodFasciaCost(fascia, 'none', pricingSchedule)
-
+    'Given the fascia $fascia at discount $discount should return $expected',
+    ({ fascia, discount, expected }) => {
       if (typeof expected === 'undefined') {
-        expect(result).toBeUndefined()
+        expect(() => getKineticsMikronwoodFasciaCost(fascia, discount, pricingSchedule)).toThrow()
       } else {
+        const result = getKineticsMikronwoodFasciaCost(fascia, discount, pricingSchedule)
         expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
       }
     }

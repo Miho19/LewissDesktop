@@ -5,7 +5,6 @@ import {
 } from '@shared/types/pricing/kineticsMikronwood.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
-import { WindowMeasurement } from '@shared/types/Project.types'
 import { VenetianSpec } from '@shared/types/spec/venetian.types'
 
 export function getKineticsMikronwoodControlCost(
@@ -13,16 +12,19 @@ export function getKineticsMikronwoodControlCost(
   factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsMikronwoodPricingSchedule(pricingSchedule)) return undefined
-  if (!isInputValid(control)) return undefined
+  if (!isKineticsMikronwoodPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Mikronwood Pricing Schedule required for control cost')
+  if (!isInputValid(control)) throw new Error(`control: ${control} is not valid input`)
+
   if (control.trim().length === 0) return { cost: 0, netPrice: 0 }
 
   if (isCord(control)) return { cost: 0, netPrice: 0 }
 
-  if (!isMotorised(control)) return undefined
+  if (!isMotorised(control)) throw new Error(`${control} is neither cord or motorised`)
 
   const motorisationCost = getMotorisationCost(pricingSchedule)
-  if (typeof motorisationCost === 'undefined') return undefined
+  if (typeof motorisationCost === 'undefined')
+    throw new Error(`failed to retrieve motorisatio cost`)
 
   const cost = motorisationCost * WHOLESALE_RATE_MOTOR
   const netPrice = 0

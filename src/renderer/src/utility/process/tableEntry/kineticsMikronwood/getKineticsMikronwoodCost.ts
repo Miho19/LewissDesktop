@@ -35,12 +35,9 @@ export async function getKineticsMikronwoodCostAsync(
       factoryDiscount,
       pricingSchedule
     )
-    if (typeof dimensionCost === 'undefined') throw new Error('dimension cost failure')
     costObjectArray.push(dimensionCost)
 
     const controlCost = getKineticsMikronwoodControlCost(control, factoryDiscount, pricingSchedule)
-    if (typeof controlCost === 'undefined') throw new Error('control cost failure')
-
     costObjectArray.push(controlCost)
 
     const fasciaCost = getKineticsMikronwoodFasciaCost(fascia, factoryDiscount, pricingSchedule)

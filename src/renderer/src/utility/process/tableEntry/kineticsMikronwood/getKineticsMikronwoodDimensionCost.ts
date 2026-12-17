@@ -12,15 +12,17 @@ export function getKineticsMikronwoodDimensionCost(
   factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsMikronwoodPricingSchedule(pricingSchedule)) return undefined
-  if (!isInputValid(width, height)) return undefined
+  if (!isKineticsMikronwoodPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Mikronwood Pricing Schedule required for dimension cost')
+  if (!isInputValid(width)) throw new Error('width is not valid')
+  if (!isInputValid(height)) throw new Error('height is not valid')
 
   const toNearest = getToNearest('Kinetics Mikronwood 50mm Venetian')
   const widthIndex = getWidthIndex(width, toNearest, pricingSchedule)
-  if (typeof widthIndex === 'undefined') return undefined
+  if (typeof widthIndex === 'undefined') throw new Error(`width: ${width} is out of range`)
 
   const heightIndex = getHeightIndex(height, toNearest, pricingSchedule)
-  if (typeof heightIndex === 'undefined') return undefined
+  if (typeof heightIndex === 'undefined') throw new Error(`height: ${height} is out of range`)
 
   const cost = pricingSchedule.dimension.data[heightIndex][widthIndex] * WHOLESALE_RATE_MAIN
   const netPrice = 0
@@ -28,16 +30,9 @@ export function getKineticsMikronwoodDimensionCost(
   return { cost, netPrice }
 }
 
-// magic number 5000
-
-function isInputValid(width: number, height: number) {
-  if (!width) return false
-  if (typeof width !== 'number') return false
-  if (width <= 0 || width >= 5000) return false
-
-  if (!height) return false
-  if (typeof height !== 'number') return false
-  if (height <= 0 || height >= 5000) return false
+function isInputValid(input: number) {
+  if (typeof input !== 'number') return false
+  if (input <= 0) return false
 
   return true
 }

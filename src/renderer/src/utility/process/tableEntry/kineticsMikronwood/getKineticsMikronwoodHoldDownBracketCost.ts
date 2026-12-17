@@ -12,12 +12,15 @@ export function getKineticsMikronwoodHoldDownBracketCost(
   factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsMikronwoodPricingSchedule(pricingSchedule)) return undefined
-  if (!isInputValid(holdDownBracket)) return undefined
+  if (!isKineticsMikronwoodPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Mikronwood Pricing Schedule required for hold down bracket cost')
+  if (!isInputValid(holdDownBracket))
+    throw new Error(`hold down bracket:${holdDownBracket} is not valid input`)
   if (holdDownBracket.trim().length === 0) return { cost: 0, netPrice: 0 }
 
   const holdDownBracketCost = getCost(holdDownBracket, pricingSchedule)
-  if (typeof holdDownBracketCost === 'undefined') return undefined
+  if (typeof holdDownBracketCost === 'undefined')
+    throw new Error(`failed to retrieve cost of ${holdDownBracket}`)
 
   const cost = holdDownBracketCost * WHOLESALE_RATE_MAIN
   const netPrice = 0
@@ -26,7 +29,6 @@ export function getKineticsMikronwoodHoldDownBracketCost(
 }
 
 function isInputValid(fascia: string) {
-  if (!fascia) return false
   if (typeof fascia !== 'string') return false
   return true
 }

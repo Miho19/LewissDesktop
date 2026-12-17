@@ -12,12 +12,14 @@ export function getKineticsMikronwoodFasciaCost(
   factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsMikronwoodPricingSchedule(pricingSchedule)) return undefined
-  if (!isInputValid(fascia)) return undefined
+  if (!isKineticsMikronwoodPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Mikronwood Pricing Schedule required for fascia cost')
+
+  if (!isInputValid(fascia)) throw new Error(`fascia:${fascia} is not valid input`)
   if (fascia.trim().length === 0) return { cost: 0, netPrice: 0 }
 
   const fasciaCost = getCost(fascia, pricingSchedule)
-  if (typeof fasciaCost === 'undefined') return undefined
+  if (typeof fasciaCost === 'undefined') throw new Error(`failed to retrieve cost of ${fascia}`)
 
   const cost = fasciaCost * WHOLESALE_RATE_MAIN
   const netPrice = 0
@@ -26,7 +28,6 @@ export function getKineticsMikronwoodFasciaCost(
 }
 
 function isInputValid(fascia: string) {
-  if (!fascia) return false
   if (typeof fascia !== 'string') return false
   return true
 }
