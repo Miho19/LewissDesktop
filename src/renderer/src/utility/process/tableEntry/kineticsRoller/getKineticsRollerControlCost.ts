@@ -1,4 +1,8 @@
-import { WHOLESALE_RATE_MAIN, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
+import {
+  getFactoryDiscountPercentage,
+  WHOLESALE_RATE_MAIN,
+  WHOLESALE_RATE_MOTOR
+} from '@/utility/process/tableEntry'
 import {
   isKineticsRollerPricingSchedule,
   KineticsRollerPricingSchedule
@@ -44,7 +48,7 @@ export const KineticsRollerChainLength = [
 
 export function getKineticsRollerControlCost(
   control: string,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined
@@ -53,7 +57,10 @@ export function getKineticsRollerControlCost(
   if (kineticsRollerIsChain(control)) {
     const controlCost = getChainCost(control, pricingSchedule)
     if (typeof controlCost === 'undefined') return undefined
-    return { cost: controlCost, netPrice: 0 }
+    return {
+      cost: controlCost,
+      netPrice: controlCost * getFactoryDiscountPercentage(factoryDiscount)
+    }
   }
 
   const motorCost = getMotorisationCost(control, pricingSchedule)

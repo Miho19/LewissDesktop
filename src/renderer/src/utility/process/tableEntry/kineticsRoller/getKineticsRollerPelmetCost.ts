@@ -1,5 +1,5 @@
 import { capitalise } from '@/utility/general/capitalise'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import {
   isKineticsRollerPricingSchedule,
   KineticsRollerPricingSchedule
@@ -14,7 +14,7 @@ const VALID_PELMET_SIZE = [110, 160] as const
 export function getKineticsRollerPelmetCost(
   width: number,
   pelmet: string,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule))
@@ -31,7 +31,7 @@ export function getKineticsRollerPelmetCost(
   if (typeof widthIndex === 'undefined') throw new Error('Width is out of bounds')
 
   const cost = costArray[widthIndex] * WHOLESALE_RATE_MAIN
-  const netPrice = 0
+  const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
 
   return { cost, netPrice }
 }

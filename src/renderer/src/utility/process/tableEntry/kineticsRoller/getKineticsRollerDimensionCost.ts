@@ -1,4 +1,4 @@
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { getHeightIndex } from '@renderer/utility/process/tableEntry/shared/getHeightIndex'
 import { getWidthIndex } from '@renderer/utility/process/tableEntry/shared/getWidthIndex'
 import { getToNearest } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
@@ -32,7 +32,7 @@ export function getKineticsRollerDimensionCost(
   if (dimensionCost === 0 || typeof dimensionCost === 'undefined') return undefined
 
   const cost = dimensionCost * fabricMultiplier * WHOLESALE_RATE_MAIN
-  const netPrice = factoryDiscount.toLocaleLowerCase() === 'none' ? 0 : 1
+  const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
 
   return { cost, netPrice }
 }

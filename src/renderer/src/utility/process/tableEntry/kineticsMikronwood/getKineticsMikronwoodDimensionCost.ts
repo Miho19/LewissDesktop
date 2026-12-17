@@ -1,4 +1,4 @@
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { getHeightIndex } from '@/utility/process/tableEntry/shared/getHeightIndex'
 import { getWidthIndex } from '@/utility/process/tableEntry/shared/getWidthIndex'
 import { getToNearest } from '@/utility/process/tableEntry/shared/roundMeasurementUp'
@@ -9,7 +9,7 @@ import { FactoryDiscount } from '@shared/types/process/Discount.types'
 export function getKineticsMikronwoodDimensionCost(
   width: number,
   height: number,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsMikronwoodPricingSchedule(pricingSchedule))
@@ -25,7 +25,7 @@ export function getKineticsMikronwoodDimensionCost(
   if (typeof heightIndex === 'undefined') throw new Error(`height: ${height} is out of range`)
 
   const cost = pricingSchedule.dimension.data[heightIndex][widthIndex] * WHOLESALE_RATE_MAIN
-  const netPrice = 0
+  const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
 
   return { cost, netPrice }
 }

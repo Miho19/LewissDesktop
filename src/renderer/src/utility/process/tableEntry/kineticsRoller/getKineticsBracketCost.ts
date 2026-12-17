@@ -1,4 +1,4 @@
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import {
   isKineticsRollerPricingSchedule,
   KineticsRollerPricingSchedule
@@ -16,7 +16,7 @@ import {
 export function getKineticsRollerBracketCost(
   bracket: string,
   butting: string,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule))
@@ -29,7 +29,7 @@ export function getKineticsRollerBracketCost(
   }
 
   const cost = getBracketCost(bracket, pricingSchedule) * WHOLESALE_RATE_MAIN
-  const netPrice = 0
+  const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
   return { cost, netPrice }
 }
 

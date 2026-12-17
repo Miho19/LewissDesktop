@@ -5,13 +5,13 @@ import {
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { KineticsCellularSideChannelColourOption } from '@shared/types/spec/kineticsCellular.types'
 import { roundMeasurementUp } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export function getKineticsCellularSideChannelCost(
   height: number,
   sideChannelColour: string,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsCellularPricingSchedule(pricingSchedule))
@@ -28,7 +28,7 @@ export function getKineticsCellularSideChannelCost(
   const costPerMetreHeight = getCostPerMetreHeight(height, pricingSchedule)
 
   const cost = (costPerMetreHeight + colourSurchage) * WHOLESALE_RATE_MAIN
-  const netPrice = 0
+  const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
 
   return { cost, netPrice }
 }

@@ -1,4 +1,4 @@
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import {
   isKineticsMikronwoodPricingSchedule,
   KineticsMikronwoodPricingSchedule
@@ -11,7 +11,7 @@ export const kineticsMikronwoodFasciaOption = ['None', 'flat', 'colonial'] as co
 
 export function getKineticsMikronwoodFasciaCost(
   fascia: string,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsMikronwoodPricingSchedule(pricingSchedule))
@@ -24,7 +24,7 @@ export function getKineticsMikronwoodFasciaCost(
   if (typeof fasciaCost === 'undefined') throw new Error(`failed to retrieve cost of ${fascia}`)
 
   const cost = fasciaCost * WHOLESALE_RATE_MAIN
-  const netPrice = 0
+  const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
 
   return { cost, netPrice }
 }

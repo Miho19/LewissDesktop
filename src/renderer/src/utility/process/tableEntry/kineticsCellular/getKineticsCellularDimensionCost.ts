@@ -7,14 +7,14 @@ import { getHeightIndex } from '@renderer/utility/process/tableEntry/shared/getH
 import { getWidthIndex } from '@renderer/utility/process/tableEntry/shared/getWidthIndex'
 import { getFabricOpacity } from '@renderer/utility/process/tableEntry/kineticsCellular/getKineticsCellularTableEntry'
 import { getToNearest } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export function getKineticsCellularDimensionCost(
   width: number,
   height: number,
   fabricName: string,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsCellularPricingSchedule(pricingSchedule))
@@ -42,7 +42,7 @@ export function getKineticsCellularDimensionCost(
     throw new Error(`${fabricName} is not a valid fabric opacity type`)
 
   const cost = dimensionCost * multiplier * WHOLESALE_RATE_MAIN
-  const netPrice = 0
+  const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
   return { cost, netPrice }
 }
 

@@ -13,9 +13,10 @@ import { getLewisPhoenixwoodTableEntryAsync } from '@/utility/process/tableEntry
 import { getLewissFauxwoodTableEntryAsync } from '@/utility/process/tableEntry/lewissFauxwood'
 import { getRomanTableEntryAsync } from '@/utility/process/tableEntry/roman'
 import { getCurtainTableEntryAsync } from '@/utility/process/tableEntry/curtain'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
-export const WHOLESALE_RATE_MAIN = 0.43
-export const WHOLESALE_RATE_MOTOR = 0.5
+export const WHOLESALE_RATE_MAIN = 1.0 - 0.57
+export const WHOLESALE_RATE_MOTOR = 1.0 - 0.5
 
 export async function getTableEntryListAsync(
   blindType: Blind,
@@ -90,4 +91,17 @@ const getTableEntryFunctionMap: Record<Blind, CreateTableEntryFn> = {
   'Lined Curtain': getCurtainTableEntryAsync,
   'Sheer Curtain': getCurtainTableEntryAsync,
   'Interlined Curtain': getCurtainTableEntryAsync
+}
+
+export function getFactoryDiscountPercentage(factoryDiscount: FactoryDiscount) {
+  switch (factoryDiscount) {
+    case 'none':
+      return 1
+    case 'free motorisation':
+      return 1
+    case "20% Discount to Lewis's customers":
+      return 1.0 - 0.15
+    default:
+      throw new Error(`discount: ${factoryDiscount} is not specified`)
+  }
 }

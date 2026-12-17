@@ -1,4 +1,4 @@
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import {
   isKineticsMikronwoodPricingSchedule,
   KineticsMikronwoodPricingSchedule
@@ -11,7 +11,7 @@ export const kineticsMikronwoodHoldDownBracketOption = ['none', 'antique brass']
 
 export function getKineticsMikronwoodHoldDownBracketCost(
   holdDownBracket: string,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsMikronwoodPricingSchedule(pricingSchedule))
@@ -25,7 +25,7 @@ export function getKineticsMikronwoodHoldDownBracketCost(
     throw new Error(`failed to retrieve cost of ${holdDownBracket}`)
 
   const cost = holdDownBracketCost * WHOLESALE_RATE_MAIN
-  const netPrice = 0
+  const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
 
   return { cost, netPrice }
 }
