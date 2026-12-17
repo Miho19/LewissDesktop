@@ -131,7 +131,7 @@ export function getKineticsCellularCombSize(blindType: Blind) {
 // move these functions into files associated with their cost
 export function getKineticsCellularControl(spec: KineticsCellularSpec) {
   const { motorisation } = spec
-  if (typeof motorisation === 'undefined') return 'Cord'
+  if (motorisation == null) return 'Cord'
 
   return 'Lithium-ion'
 }

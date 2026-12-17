@@ -47,7 +47,7 @@ export async function getKineticsMikronwoodTableEntryAsync(
 
   const holdDownBracket = getKineticsMikronwoodHoldDownBracket(spec) ?? ' '
 
-  const leftBlindButting = getButtingString(blindCount, index, 'LHS')
+  const leftBlindButting = getKineticsMikronwoodButtingString(blindCount, index, 'LHS')
 
   const { remote, channel } = getRemoteAndChannel(location, control, entries)
 
@@ -100,7 +100,7 @@ export async function getKineticsMikronwoodTableEntryAsync(
   if (typeof rightBlindCost === 'undefined')
     throw new Error(`${blindType} right blind cost is undefined`)
 
-  const rightBlindButting = getButtingString(blindCount, index, 'RHS')
+  const rightBlindButting = getKineticsMikronwoodButtingString(blindCount, index, 'RHS')
   const rightBlindChannel = leftEntry.channel > 0 ? leftEntry.channel + 1 : 0
 
   const rightEntry: KineticsMikronwoodTableEntry = {
@@ -115,7 +115,11 @@ export async function getKineticsMikronwoodTableEntryAsync(
   return [leftEntry, rightEntry]
 }
 
-function getButtingString(blindCountString: BlindCount, index: number, side: 'LHS' | 'RHS') {
+export function getKineticsMikronwoodButtingString(
+  blindCountString: BlindCount,
+  index: number,
+  side: 'LHS' | 'RHS'
+) {
   if (blindCountString !== 'butting') return ''
   return `${side} / ${index}`
 }

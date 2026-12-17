@@ -5,6 +5,7 @@ import {
 } from '@shared/types/pricing/kineticsMikronwood.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { WindowMeasurement } from '@shared/types/Project.types'
 import { VenetianSpec } from '@shared/types/spec/venetian.types'
 
 export function getKineticsMikronwoodControlCost(
@@ -51,13 +52,9 @@ function getMotorisationCost(pricingSchedule: KineticsMikronwoodPricingSchedule)
   return found.cost
 }
 
-// this function is dealing with values from measure pro
 export function getKineticsMikronwoodControl(spec: VenetianSpec) {
   const { motorisation } = spec
   if (motorisation == null) return 'Cord'
 
-  if (motorisation.localeCompare('lithium', undefined, { sensitivity: 'base' }) === 0)
-    return 'Lithium-ion'
-
-  return undefined
+  return 'Lithium-ion'
 }

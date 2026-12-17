@@ -42,7 +42,6 @@ function getCost(query: string, pricingSchedule: KineticsMikronwoodPricingSchedu
   return found.cost
 }
 
-// value comes from measure pro
 export function getKineticsMikronwoodFascia(spec: VenetianSpec) {
   const { fasciaColonialReturns, fasciaFlatReturns } = spec
   if (typeof fasciaColonialReturns === 'boolean' && fasciaColonialReturns) return 'Colonial'

@@ -18,6 +18,8 @@ import { AccessorySchedule, PricingSchedule } from '@shared/types/pricing/pricin
 
 import kineticsCellularProcessFile from './fixtures/processFileCellular.json'
 import kineticsRollerProcessFile from './fixtures/processFileRoller.json'
+import kineticsMikronwoodProcessFile from './fixtures/processFileMikronwood.json'
+
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
@@ -45,6 +47,9 @@ export function getExampleProcessFile(blindType: Blind): ProcessFile {
     case 'Kinetics Light Filtering Roller Blind':
     case 'Kinetics Sunscreen Roller Blind':
       fileType = kineticsRollerProcessFile
+      break
+    case 'Kinetics Mikronwood 50mm Venetian':
+      fileType = kineticsMikronwoodProcessFile
       break
     default:
       throw new Error(`${blindType} does not have an example process file`)

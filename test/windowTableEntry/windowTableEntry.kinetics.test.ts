@@ -11,6 +11,7 @@ import {
 } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { isKineticsCellularTableEntryList } from '@shared/types/tableEntry/kineticsCellular.types'
 import { isKineticsRollerTableEntryList } from '@shared/types/tableEntry/kineticsRoller.types'
+import { isKineticsMikronwoodTableEntryList } from '@shared/types/tableEntry/kineticsMikronwood.types'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',
@@ -67,6 +68,23 @@ describe('Window Table Entry List Kinetics', () => {
     const tableEntryList = result.filter((w) => w.blindType === blindType).map((w) => w.tableEntry)
     expect(tableEntryList.length).toBeGreaterThan(0)
     expect(isKineticsRollerTableEntryList(tableEntryList)).toBeTruthy()
+    expect(tableEntryList.every((t) => parseInt(t.price) > 0)).toBeTruthy()
+  })
+
+  it('should return a list of window table entry for Kinetics Mikronwood', async () => {
+    const blindType: Blind = 'Kinetics Mikronwood 50mm Venetian'
+    const processFile = getExampleProcessFile(blindType)
+    const map = mapProcessFileLineListToBlindType(processFile)
+    const lineList = map.get(blindType)
+    if (typeof lineList === 'undefined') {
+      expect.fail('line list is undefined')
+      return
+    }
+    const result = await getProcessFileWindowTableEntryListAsync(blindType, lineList, processFile)
+
+    const tableEntryList = result.filter((w) => w.blindType === blindType).map((w) => w.tableEntry)
+    expect(tableEntryList.length).toBeGreaterThan(0)
+    expect(isKineticsMikronwoodTableEntryList(tableEntryList)).toBeTruthy()
     expect(tableEntryList.every((t) => parseInt(t.price) > 0)).toBeTruthy()
   })
 })
