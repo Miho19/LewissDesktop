@@ -34,7 +34,6 @@ export async function getKineticsCellularCost(
 ) {
   try {
     const pricingSchedule = await retrievePricingScheduleAsync(blindType)
-    if (typeof pricingSchedule === 'undefined') throw new Error('pricing schedule is undefined')
     if (!isKineticsCellularPricingSchedule(pricingSchedule))
       throw new Error('incorrect pricing schedule')
 
@@ -58,7 +57,7 @@ export async function getKineticsCellularCost(
       factoryDiscount,
       pricingSchedule
     )
-    if (typeof headrailCost === 'undefined') throw new Error('headrail cost failure')
+
     costObjectArray.push(headrailCost)
 
     const sideChannelCost = getKineticsCellularSideChannelCost(
@@ -67,7 +66,7 @@ export async function getKineticsCellularCost(
       factoryDiscount,
       pricingSchedule
     )
-    if (typeof sideChannelCost === 'undefined') throw new Error('side channel cost failure')
+
     costObjectArray.push(sideChannelCost)
 
     return getTableEntryCost(costObjectArray)

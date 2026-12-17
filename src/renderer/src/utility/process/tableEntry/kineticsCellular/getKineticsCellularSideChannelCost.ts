@@ -14,10 +14,14 @@ export function getKineticsCellularSideChannelCost(
   factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsCellularPricingSchedule(pricingSchedule)) return undefined
-  if (!isHeightValid(height)) return undefined
-  if (!isSideChannelColourValid(sideChannelColour)) return undefined
-  if (!isSideChannelColourOptionValid(sideChannelColour)) return undefined
+  if (!isKineticsCellularPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Cellular Pricing Schedule required for side channel cost')
+
+  if (!isHeightValid(height)) throw new Error(`height: ${height} is not valid`)
+  if (!isSideChannelColourValid(sideChannelColour))
+    throw new Error(`side channel colour ${sideChannelColour} is not valid`)
+  if (!isSideChannelColourOptionValid(sideChannelColour))
+    throw new Error(`${sideChannelColour} is not a valid option`)
   if (isSideChannelColourNone(sideChannelColour)) return { cost: 0, netPrice: 0 }
 
   const colourSurchage = getColourSurcharge(sideChannelColour, pricingSchedule)

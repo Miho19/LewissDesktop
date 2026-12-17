@@ -40,20 +40,24 @@ function WindowFormTable(props: Props) {
   const [data, setData] = useState(initialTableData)
 
   async function updateData(rowIndex: number, columnId: string, value: unknown) {
-    const prevData = data.find((_, index) => index === rowIndex)
+    try {
+      const prevData = data.find((_, index) => index === rowIndex)
 
-    if (typeof prevData === 'undefined') return
+      if (typeof prevData === 'undefined') return
 
-    const updatedData = updateWindowTableEntryData(prevData, columnId, value)
+      const updatedData = updateWindowTableEntryData(prevData, columnId, value)
 
-    const priceUpdatedWindowTableEntry = await updateWindowTableEntryCost(updatedData, file)
+      const priceUpdatedWindowTableEntry = await updateWindowTableEntryCost(updatedData, file)
 
-    setData((prev) => {
-      return prev.map((row, index) => {
-        if (index !== rowIndex) return row
-        return priceUpdatedWindowTableEntry
+      setData((prev) => {
+        return prev.map((row, index) => {
+          if (index !== rowIndex) return row
+          return priceUpdatedWindowTableEntry
+        })
       })
-    })
+    } catch (error) {
+      if (error instanceof Error) console.error(error.message)
+    }
   }
 
   const table = useTable({

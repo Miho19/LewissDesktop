@@ -8,8 +8,10 @@ export function getKineticsCellularHeadrailCost(
   factoryDiscount: ProcessSheetFactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsCellularPricingSchedule(pricingSchedule)) return undefined
-  if (!isHeadrailColourValid(headrailColour)) return undefined
+  if (!isKineticsCellularPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Cellular Pricing Schedule required for headrail cost')
+  if (!isHeadrailColourValid(headrailColour))
+    throw new Error(`headrail colour ${headrailColour} is not valid input`)
 
   const { headRailCustomColourSurcharge } = pricingSchedule
 
