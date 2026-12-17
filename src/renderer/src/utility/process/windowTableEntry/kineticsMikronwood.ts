@@ -100,14 +100,14 @@ export async function getKineticsMikronwoodWindowTableEntryListAsync(
 export async function getKineticsMikronwoodWindowTableEntryNetPrice(
   windowTableEntryList: WindowTableEntry[],
   factoryDiscount: ProcessSheetFactoryDiscount,
-  file: ProjectFile | ProcessFile
+  _file: ProjectFile | ProcessFile
 ) {
   const promiseList = windowTableEntryList.map(async (w) => {
     const { windowId, roomId, tableEntry, blindType } = w
     if (!isKineticsMikronwoodTableEntry(tableEntry))
       throw new Error(`${roomId}:${windowId} incorrect spec type`)
 
-    const { width, height, colour, control, fascia } = tableEntry
+    const { width, height, control, fascia } = tableEntry
     const holdDownBracket = tableEntry['hold down bracket']
 
     const cost = await getKineticsMikronwoodCostAsync(

@@ -1,12 +1,10 @@
 import { updateKineticsCellularCellPriceAsync } from '@/components/windowTable/utility/updatePrice/kineticsCellular'
+import { updateKineticsMikronwoodCellPriceAsync } from '@/components/windowTable/utility/updatePrice/kineticsMikronwood'
 import { updateKineticsRollerCellPriceAsync } from '@/components/windowTable/utility/updatePrice/kineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { UpdateWindowTablePriceFn, WindowTableEntry } from '@shared/types/WindowTableEntry.types'
-
-export * from './kineticsRoller'
-export * from './kineticsCellular'
 
 const updateFnMap: Record<Blind, UpdateWindowTablePriceFn> = {
   'Kinetics Sunscreen Roller Blind': updateKineticsRollerCellPriceAsync,
@@ -50,12 +48,7 @@ const updateFnMap: Record<Blind, UpdateWindowTablePriceFn> = {
   ): Promise<WindowTableEntry> {
     throw new Error('Function not implemented.')
   },
-  'Kinetics Mikronwood 50mm Venetian': function (
-    _windowTableEntry: WindowTableEntry,
-    _file: ProjectFile | ProcessFile
-  ): Promise<WindowTableEntry> {
-    throw new Error('Function not implemented.')
-  },
+  'Kinetics Mikronwood 50mm Venetian': updateKineticsMikronwoodCellPriceAsync,
   'Santa Fe Woodlore Shutter': function (
     _windowTableEntry: WindowTableEntry,
     _file: ProjectFile | ProcessFile
@@ -125,7 +118,7 @@ export async function updateWindowTableEntryCost(
   const { blindType } = windowTableEntry
   const updateFn = updateFnMap[blindType]
   if (typeof updateFn === 'undefined') {
-    console.error(`update function not implemented ${blindType}`)
+    console.error(`update cost function not implemented ${blindType}`)
     return windowTableEntry
   }
 

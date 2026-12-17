@@ -7,12 +7,6 @@ import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRol
 import { Fit } from '@shared/types/WindowDisplay.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
-//
-//
-//
-//
-
-// use the file to get the spec again ---
 export async function updateKineticsRollerCellPriceAsync(
   windowTableEntry: WindowTableEntry,
   file: ProjectFile | ProcessFile
