@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsMikronwoodHoldDownBracketCost } from '@/utility/process/tableEntry/kineticsMikronwood'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 const fasciaInput: {
@@ -27,6 +27,8 @@ describe('getKineticsMikronwoodHoldDownBracketCost', () => {
   it.each(fasciaInput)(
     'Given the hold down bracket $holdDownBracket at discount $discount should return $expected',
     ({ holdDownBracket, discount, expected }) => {
+      const factoryDiscount = getFactoryDiscountPercentage(discount)
+
       if (typeof expected === 'undefined') {
         expect(() =>
           getKineticsMikronwoodHoldDownBracketCost(holdDownBracket, discount, pricingSchedule)
@@ -38,6 +40,7 @@ describe('getKineticsMikronwoodHoldDownBracketCost', () => {
           pricingSchedule
         )
         expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
       }
     }
   )

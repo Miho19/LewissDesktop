@@ -11,21 +11,22 @@ import { getLewissAluminiumExtraListAsync } from '@/utility/process/worksheet/co
 import { getLewissFauxwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissFauxwoodExtraList'
 import { getLewissPhoenixwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissPhoenixwoodExtraList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import { getWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/getWindowTableEntryNetPrice'
 
 export async function getWorksheetCostAsync(
   blindType: Blind,
   windowTableEntryList: WindowTableEntry[],
   processSheetInputValue: ProcessSheetInputValue,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
-  // const windowTableEntryListWithNetPrice = await getWindowTableEntryNetPrice(
-  //   windowTableEntryList,
-  //   factoryDiscount,
-  //   file
-  // )
+  const windowTableEntryListWithNetPrice = await getWindowTableEntryNetPrice(
+    windowTableEntryList,
+    factoryDiscount,
+    file
+  )
 
-  // const blindNetPriceTotal = getTableEntryCost(windowTableEntryListWithNetPrice, 'net price')
+  const blindNetPriceTotal = getTableEntryCost(windowTableEntryListWithNetPrice, 'net price')
 
   const blindTotal = getTableEntryCost(windowTableEntryList, 'price')
 

@@ -27,30 +27,30 @@ export async function SubmitProcessWorksheetAsync(
     file
   )
 
-  const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)
-  if (!uploadWorksheetResponse.ok) {
-    throw new Error(uploadWorksheetResponse.error)
-  }
-
   const createPDFResponse = await createWorksheetPDF(worksheet)
   if (createPDFResponse.status === 'failure') {
     throw new Error(createPDFResponse.error.message)
   }
 
-  const pdfToSharePointResponse = await uploadWorksheetPDFToSharePoint(worksheet, createPDFResponse)
-  if (!pdfToSharePointResponse.ok) {
-    throw new Error(pdfToSharePointResponse.error)
-  }
+  // const uploadWorksheetResponse = await uploadWorksheet(worksheet, file)
+  // if (!uploadWorksheetResponse.ok) {
+  //   throw new Error(uploadWorksheetResponse.error)
+  // }
 
-  const writeToOrderResponse = await uploadWorksheetPDFToOrder(worksheet, createPDFResponse)
-  if (!writeToOrderResponse.ok) {
-    throw new Error(writeToOrderResponse.error)
-  }
+  // const pdfToSharePointResponse = await uploadWorksheetPDFToSharePoint(worksheet, createPDFResponse)
+  // if (!pdfToSharePointResponse.ok) {
+  //   throw new Error(pdfToSharePointResponse.error)
+  // }
 
-  const writeToPendingResponse = await uploadWorksheetPDFToPending(worksheet, createPDFResponse)
-  if (!writeToPendingResponse.ok) {
-    throw new Error(writeToPendingResponse.error)
-  }
+  // const writeToOrderResponse = await uploadWorksheetPDFToOrder(worksheet, createPDFResponse)
+  // if (!writeToOrderResponse.ok) {
+  //   throw new Error(writeToOrderResponse.error)
+  // }
+
+  // const writeToPendingResponse = await uploadWorksheetPDFToPending(worksheet, createPDFResponse)
+  // if (!writeToPendingResponse.ok) {
+  //   throw new Error(writeToPendingResponse.error)
+  // }
 
   await openWorksheetPDF(worksheet, createPDFResponse)
 

@@ -1,3 +1,4 @@
+import { getWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/getWindowTableEntryNetPrice'
 import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost'
 import { getWorksheetReference } from '@/utility/process/worksheet/getInstallWorksheet'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
@@ -39,11 +40,18 @@ export async function getWorksheetAsync(
     salesConsultant
   }
 
+  // we are going to change this later but for now we are doing this twice
+  const windowTableEntryListWithNetPrice = await getWindowTableEntryNetPrice(
+    windowTableEntryList,
+    factoryDiscount,
+    file
+  )
+
   const worksheet: Worksheet = {
     blindType,
     customer,
     worksheetCost,
-    windowTableEntryList: windowTableEntryList,
+    windowTableEntryList: windowTableEntryListWithNetPrice,
     factoryInstructions,
     installInstructions
   }

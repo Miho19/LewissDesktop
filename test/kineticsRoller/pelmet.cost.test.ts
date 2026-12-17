@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsRollerPelmetCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 
 /**
  *  add these in later
@@ -84,12 +84,16 @@ describe('getKineticsRollerPelmetCost', () => {
   it.each(petlmetInput)(
     'given the width $width with pelmet $pelmet should return $expected',
     ({ width, pelmet, expected }) => {
+      const discount = 'none'
+      const factoryDiscount = getFactoryDiscountPercentage(discount)
+
       if (typeof expected === 'undefined') {
         expect(() => getKineticsRollerPelmetCost(width, pelmet, 'none', pricingSchedule)).toThrow()
       } else {
-        expect(
-          getKineticsRollerPelmetCost(width, pelmet, 'none', pricingSchedule).cost
-        ).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        const result = getKineticsRollerPelmetCost(width, pelmet, 'none', pricingSchedule)
+        expect(result.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+
+        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
       }
     }
   )

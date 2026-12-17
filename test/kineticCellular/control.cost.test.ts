@@ -1,7 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsCellularControlCost } from '@renderer/utility/process/tableEntry/kineticsCellular'
-import { WHOLESALE_RATE_MAIN, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
+import {
+  getFactoryDiscountPercentage,
+  WHOLESALE_RATE_MAIN,
+  WHOLESALE_RATE_MOTOR
+} from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 const controlInput: {
@@ -22,6 +26,8 @@ describe('Control Pricing', () => {
   it.each(controlInput)(
     'given the control $control at discount $discount expect $expected',
     ({ control, discount, expected }) => {
+      const factoryDiscount = getFactoryDiscountPercentage(discount)
+
       if (typeof expected === 'undefined') {
         expect(() => getKineticsCellularControlCost(control, discount, pricingSchedule)).toThrow()
         return
@@ -31,6 +37,7 @@ describe('Control Pricing', () => {
 
       if (control.toLocaleLowerCase().includes('cord')) {
         expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
         return
       }
 

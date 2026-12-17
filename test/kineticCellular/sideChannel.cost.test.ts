@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsCellularSideChannelCost } from '@renderer/utility/process/tableEntry/kineticsCellular'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 const sideChannelInput: {
@@ -27,6 +27,8 @@ describe('getKineticsCellularSideChannelCost', () => {
   it.each(sideChannelInput)(
     'given the height $height with colour $sideChannelColour discounted at $discount expect $expected',
     ({ height, sideChannelColour, discount, expected }) => {
+      const factoryDiscount = getFactoryDiscountPercentage(discount)
+
       if (typeof expected === 'undefined') {
         expect(() =>
           getKineticsCellularSideChannelCost(height, sideChannelColour, discount, pricingSchedule)
@@ -39,6 +41,7 @@ describe('getKineticsCellularSideChannelCost', () => {
           pricingSchedule
         )
         expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
       }
     }
   )

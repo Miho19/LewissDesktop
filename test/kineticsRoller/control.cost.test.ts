@@ -1,7 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsRollerControlCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
-import { WHOLESALE_RATE_MAIN, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
+import {
+  getFactoryDiscountPercentage,
+  WHOLESALE_RATE_MAIN,
+  WHOLESALE_RATE_MOTOR
+} from '@/utility/process/tableEntry'
 
 // add in test cases for surcharge colours
 const controlInput: {
@@ -102,6 +106,8 @@ describe('getKineticsRollerControlCost', () => {
   it.each(controlInput)(
     'given the control: $control with length: $length should return $expected',
     ({ control, length, expected }) => {
+      const discount = 'none'
+      const factoryDiscount = getFactoryDiscountPercentage(discount)
       const controlString = `${control} / ${length}`
       const result = getKineticsRollerControlCost(controlString, 'none', pricingSchedule)
 
@@ -112,6 +118,8 @@ describe('getKineticsRollerControlCost', () => {
 
       if (control.toLocaleLowerCase().includes('chain')) {
         expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result?.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
+
         return
       }
 

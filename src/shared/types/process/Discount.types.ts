@@ -1,7 +1,4 @@
-export const FactoryDiscountWindoware = [
-  "20% Discount to Lewis's customers",
-  'free motorisation'
-] as const
+export const FactoryDiscountWindoware = ['20%', 'free motorisation'] as const
 
 export const FactoryDiscountOption = [...FactoryDiscountWindoware, 'none'] as const
 

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsRollerDimensionCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 
 const dimensionInput: {
   width: number
@@ -26,6 +26,9 @@ describe('getKineticsRollerDimensionCost', () => {
   it.each(dimensionInput)(
     "Given the dimensions ($width x $height) with multiplier '$fabricMultiplier' should return '$expected' ",
     ({ width, height, fabricMultiplier, expected }) => {
+      const discount = 'none'
+      const factoryDiscount = getFactoryDiscountPercentage(discount)
+
       const result = getKineticsRollerDimensionCost(
         width,
         height,
@@ -38,6 +41,7 @@ describe('getKineticsRollerDimensionCost', () => {
         expect(result).toBeUndefined()
       } else {
         expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result?.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
       }
     }
   )

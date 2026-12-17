@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsCellularDimensionCost } from '@renderer/utility/process/tableEntry/kineticsCellular'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 const dimensionInput: {
@@ -28,7 +28,57 @@ const dimensionInput: {
   { width: 0, height: 0, fabricName: '432', discount: 'none', expected: undefined },
   { width: 1200, height: 900, fabricName: '', discount: 'none', expected: undefined },
   { width: 1200, height: 900, fabricName: '    ', discount: 'none', expected: undefined },
-  { width: 240, height: 240, fabricName: 'Translucent', discount: 'none', expected: 161.19 }
+  { width: 240, height: 240, fabricName: 'Translucent', discount: 'none', expected: 161.19 },
+
+  {
+    width: 1200,
+    height: 900,
+    fabricName: 'Translucent',
+    discount: '20%',
+    expected: 387.11
+  },
+  {
+    width: 1986,
+    height: 988,
+    fabricName: 'Translucent',
+    discount: '20%',
+    expected: 613.03
+  },
+  {
+    width: 240,
+    height: 900,
+    fabricName: 'Translucent',
+    discount: '20%',
+    expected: 196.86
+  },
+  {
+    width: 300,
+    height: 3600,
+    fabricName: 'Translucent',
+    discount: '20%',
+    expected: 422.78
+  },
+  {
+    width: 3499,
+    height: 1999,
+    fabricName: 'Translucent',
+    discount: '20%',
+    expected: 1769.08
+  },
+  {
+    width: 1200,
+    height: 900,
+    fabricName: 'Blockout',
+    discount: '20%',
+    expected: 445.18
+  },
+  {
+    width: 240,
+    height: 240,
+    fabricName: 'Translucent',
+    discount: '20%',
+    expected: 161.19
+  }
 ]
 
 describe('getKineticsCellularDimensionCost', () => {
@@ -37,6 +87,8 @@ describe('getKineticsCellularDimensionCost', () => {
   it.each(dimensionInput)(
     'given the dimension $widthx$height with opacity $fabricName discounted at $discount expect $expected',
     ({ width, height, fabricName, discount, expected }) => {
+      const factoryDiscount = getFactoryDiscountPercentage(discount)
+
       if (typeof expected === 'undefined') {
         expect(() =>
           getKineticsCellularDimensionCost(width, height, fabricName, discount, pricingSchedule)
@@ -49,7 +101,8 @@ describe('getKineticsCellularDimensionCost', () => {
           discount,
           pricingSchedule
         )
-        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
       }
     }
   )

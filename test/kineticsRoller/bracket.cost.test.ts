@@ -8,7 +8,7 @@ import {
   KineticsRollerConnectedBracketColourOption,
   KineticsRollerConnectedBracketOption
 } from '@shared/types/spec/kineticsRoller.types'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 
 const bracketInput: {
   colour: (typeof KineticsRollerBracketColourOption)[number]
@@ -74,6 +74,9 @@ describe('getKineticsRollerBracketCost', () => {
   it.each(bracketInput)(
     'given the bracket $size - $colour with butting $butting expect $expected',
     ({ colour, size, butting, expected }) => {
+      const discount = 'none'
+      const factoryDiscount = getFactoryDiscountPercentage(discount)
+
       const bracket = `${size} - ${colour}`
 
       if (typeof expected === 'undefined') {
@@ -81,9 +84,9 @@ describe('getKineticsRollerBracketCost', () => {
           getKineticsRollerBracketCost(bracket, butting, 'none', pricingSchedule)
         ).toThrow()
       } else {
-        expect(
-          getKineticsRollerBracketCost(bracket, butting, 'none', pricingSchedule).cost
-        ).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        const result = getKineticsRollerBracketCost(bracket, butting, 'none', pricingSchedule)
+        expect(result.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
       }
     }
   )

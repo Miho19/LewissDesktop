@@ -99,7 +99,7 @@ export function getFactoryDiscountPercentage(factoryDiscount: FactoryDiscount) {
       return 1
     case 'free motorisation':
       return 1
-    case "20% Discount to Lewis's customers":
+    case '20%':
       return 1.0 - 0.15
     default:
       throw new Error(`discount: ${factoryDiscount} is not specified`)
