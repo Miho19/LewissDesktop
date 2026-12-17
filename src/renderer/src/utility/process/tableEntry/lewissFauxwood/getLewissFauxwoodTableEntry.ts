@@ -89,7 +89,8 @@ export async function getLewissFauxwoodTableEntryAsync(
     'cut out': cutOut,
     'palladian shelf': palladianShelf,
     butting,
-    price: leftBlindCost.toFixed(2)
+    price: leftBlindCost.toFixed(2),
+    'net price': leftBlindCost.toFixed(2)
   }
 
   return [leftBlindEntry]

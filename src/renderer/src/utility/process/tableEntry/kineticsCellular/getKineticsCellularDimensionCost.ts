@@ -8,7 +8,7 @@ import { getWidthIndex } from '@renderer/utility/process/tableEntry/shared/getWi
 import { getFabricOpacity } from '@renderer/utility/process/tableEntry/kineticsCellular/getKineticsCellularTableEntry'
 import { getToNearest } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
-import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export function getKineticsCellularDimensionCost(
   width: number,

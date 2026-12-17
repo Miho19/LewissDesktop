@@ -21,7 +21,7 @@ import { Spinner } from '@/components/ui/spinner'
 import { preProcessAsync } from '@/utility/process/tableEntry/shared/preProcess'
 
 import { Blind } from '@shared/types/blind/blind.types'
-import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { isProcessFile, ProcessFile } from '@shared/types/process/Process.types'
 import {
   ProcessSheetCustomerInformation,

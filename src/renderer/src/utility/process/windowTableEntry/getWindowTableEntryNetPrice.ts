@@ -2,7 +2,7 @@ import { getKineticsCellularWindowTableEntryNetPrice } from '@/utility/process/w
 import { getKineticsMikronwoodWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/kineticsMikronwood'
 import { getKineticsRollerWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/kineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
-import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import {

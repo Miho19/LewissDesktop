@@ -4,7 +4,7 @@ import {
   KineticsRollerPricingSchedule
 } from '@shared/types/pricing/kineticsRoller.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import {
   KineticsRollerConnectedBracketOption,
   KineticsRollerSpec
@@ -16,7 +16,7 @@ import {
 export function getKineticsRollerBracketCost(
   bracket: string,
   butting: string,
-  _factoryDiscount: ProcessSheetFactoryDiscount,
+  _factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule))

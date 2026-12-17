@@ -9,8 +9,8 @@ import {
 import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { WindowMeasurement, ProjectFile } from '@shared/types/Project.types'
 import { Spec } from '@shared/types/spec/Spec.types'
 import { isVenetianSpec } from '@shared/types/spec/venetian.types'
@@ -99,7 +99,7 @@ export async function getKineticsMikronwoodWindowTableEntryListAsync(
 
 export async function getKineticsMikronwoodWindowTableEntryNetPrice(
   windowTableEntryList: WindowTableEntry[],
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   _file: ProjectFile | ProcessFile
 ) {
   const promiseList = windowTableEntryList.map(async (w) => {

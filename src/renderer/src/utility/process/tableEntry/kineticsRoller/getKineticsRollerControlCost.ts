@@ -4,7 +4,7 @@ import {
   KineticsRollerPricingSchedule
 } from '@shared/types/pricing/kineticsRoller.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { WindowMeasurement } from '@shared/types/Project.types'
 import { KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 
@@ -44,7 +44,7 @@ export const KineticsRollerChainLength = [
 
 export function getKineticsRollerControlCost(
   control: string,
-  _factoryDiscount: ProcessSheetFactoryDiscount,
+  _factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined

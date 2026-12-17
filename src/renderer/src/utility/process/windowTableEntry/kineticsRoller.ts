@@ -11,8 +11,8 @@ import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCo
 import { getSpecFromFile } from '@/utility/process/windowDisplay/getSpecFromFile'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile, WindowMeasurement } from '@shared/types/Project.types'
 import { isKineticsRollerSpec, KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 import { Spec } from '@shared/types/spec/Spec.types'
@@ -122,7 +122,7 @@ function adjustRollString(roll: string) {
 
 export async function getKineticsRollerWindowTableEntryNetPrice(
   windowTableEntryList: WindowTableEntry[],
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
   const promiseList = windowTableEntryList.map(async (w) => {

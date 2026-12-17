@@ -69,7 +69,8 @@ export async function getLewissAluminiumTableEntryAsync(
     'control side': controlSide,
     'tilt side': tiltSide,
     'Spacer Block': spacerBlock,
-    price: leftBlindCost.toFixed(2)
+    price: leftBlindCost.toFixed(2),
+    'net price': leftBlindCost.toFixed(2)
   }
 
   return [leftBlindEntry]

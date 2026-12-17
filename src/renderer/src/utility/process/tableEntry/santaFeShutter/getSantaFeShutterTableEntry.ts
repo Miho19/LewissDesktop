@@ -62,7 +62,8 @@ export async function getSantaFeShutterTableEntryAsync(
     track,
     'shutter pole': shutterPole,
     'flush bolt': flushBolt,
-    price: leftBlindCost.toFixed(2)
+    price: leftBlindCost.toFixed(2),
+    'net price': leftBlindCost.toFixed(2)
   }
 
   return [leftEntry]

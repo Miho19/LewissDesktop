@@ -1,7 +1,7 @@
 import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
 import { isKineticsCellularPricingSchedule } from '@shared/types/pricing/kineticsCellular.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
-import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export const KineticsCellularControlOption = ['cord', 'lithium-ion'] as const
 

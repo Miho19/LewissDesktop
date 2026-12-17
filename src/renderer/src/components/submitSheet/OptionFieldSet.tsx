@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/select'
 import { capitalise } from '@/utility/general/capitalise'
 import { Blind } from '@shared/types/blind/blind.types'
-import { FactoryDiscount, FactoryDiscountOption } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount, FactoryDiscountOption } from '@shared/types/process/Discount.types'
 import {
   ProcessSheetSubmit,
   ProcessSheetSubmitOption

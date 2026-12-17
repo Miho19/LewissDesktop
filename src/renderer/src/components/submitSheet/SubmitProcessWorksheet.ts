@@ -8,7 +8,7 @@ import {
 } from '@/utility/process/pdf/uploadWorksheetPDF'
 import { getWorksheetAsync } from '@/utility/process/worksheet/getWorksheet'
 import { uploadWorksheet } from '@/utility/process/worksheet/uploadWorksheet'
-import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile } from '@shared/types/Project.types'

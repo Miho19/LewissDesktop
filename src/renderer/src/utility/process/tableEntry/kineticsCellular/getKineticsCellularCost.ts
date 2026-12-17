@@ -8,7 +8,7 @@ import { isKineticsCellularPricingSchedule } from '@shared/types/pricing/kinetic
 
 import { TableEntryCost } from '@shared/types/tableEntry/TableEntry.types'
 import { getTableEntryCost } from '@/utility/process/tableEntry/shared/cost'
-import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 /**
  *

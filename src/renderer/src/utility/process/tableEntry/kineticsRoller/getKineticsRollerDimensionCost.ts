@@ -4,13 +4,13 @@ import { getWidthIndex } from '@renderer/utility/process/tableEntry/shared/getWi
 import { getToNearest } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
 import { isKineticsRollerPricingSchedule } from '@shared/types/pricing/kineticsRoller.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export function getKineticsRollerDimensionCost(
   width: number,
   height: number,
   fabricMultiplier: number,
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined

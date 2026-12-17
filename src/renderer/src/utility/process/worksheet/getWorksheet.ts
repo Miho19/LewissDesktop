@@ -1,6 +1,6 @@
 import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost'
 import { getWorksheetReference } from '@/utility/process/worksheet/getInstallWorksheet'
-import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile } from '@shared/types/Project.types'

@@ -11,8 +11,8 @@ import {
 import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { ProjectFile, WindowMeasurement } from '@shared/types/Project.types'
 import { isKineticsCellularSpec } from '@shared/types/spec/kineticsCellular.types'
 import { Spec } from '@shared/types/spec/Spec.types'
@@ -108,7 +108,7 @@ export async function getKineticsCellularWindowTableEntryListAsync(
 
 export async function getKineticsCellularWindowTableEntryNetPrice(
   windowTableEntryList: WindowTableEntry[],
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   _file: ProjectFile | ProcessFile
 ) {
   const promiseList = windowTableEntryList.map(async (w) => {

@@ -5,7 +5,7 @@ import {
   KineticsRollerPricingSchedule
 } from '@shared/types/pricing/kineticsRoller.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 import { Fit, isValidFit } from '@shared/types/WindowDisplay.types'
 
@@ -14,7 +14,7 @@ const VALID_PELMET_SIZE = [110, 160] as const
 export function getKineticsRollerPelmetCost(
   width: number,
   pelmet: string,
-  _factoryDiscount: ProcessSheetFactoryDiscount,
+  _factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule))

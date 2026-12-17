@@ -1,5 +1,5 @@
 import { Blind } from '@shared/types/blind/blind.types'
-import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile, WindowMeasurement } from '@shared/types/Project.types'
 import { Spec } from '@shared/types/spec/Spec.types'

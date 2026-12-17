@@ -6,12 +6,12 @@ import {
 import { roundMeasurementUp } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
 import { KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export function getKineticsRollerBottomRailCost(
   width: number,
   bottomRail: string,
-  _factoryDiscount: ProcessSheetFactoryDiscount,
+  _factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined

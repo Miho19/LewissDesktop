@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsCellularHeadrailCost } from '@renderer/utility/process/tableEntry/kineticsCellular'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
-import { FactoryDiscount } from '@shared/types/process/factoryDiscount.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 const headrailInput: {
   headrailColour: string

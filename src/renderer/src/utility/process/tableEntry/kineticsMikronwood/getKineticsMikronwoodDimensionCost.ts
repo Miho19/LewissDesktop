@@ -4,12 +4,12 @@ import { getWidthIndex } from '@/utility/process/tableEntry/shared/getWidthIndex
 import { getToNearest } from '@/utility/process/tableEntry/shared/roundMeasurementUp'
 import { isKineticsMikronwoodPricingSchedule } from '@shared/types/pricing/kineticsMikronwood.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export function getKineticsMikronwoodDimensionCost(
   width: number,
   height: number,
-  factoryDiscount: ProcessSheetFactoryDiscount,
+  _factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsMikronwoodPricingSchedule(pricingSchedule))

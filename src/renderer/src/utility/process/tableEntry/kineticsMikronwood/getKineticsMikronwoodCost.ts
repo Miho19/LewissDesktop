@@ -6,7 +6,7 @@ import { getKineticsMikronwoodHoldDownBracketCost } from '@/utility/process/tabl
 import { getTableEntryCost } from '@/utility/process/tableEntry/shared/cost'
 import { Blind } from '@shared/types/blind/blind.types'
 import { isKineticsMikronwoodPricingSchedule } from '@shared/types/pricing/kineticsMikronwood.types'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { TableEntryCost } from '@shared/types/tableEntry/TableEntry.types'
 
 // Butting blind 2.1 factor, does it apply to the entire blind
@@ -20,7 +20,7 @@ export async function getKineticsMikronwoodCostAsync(
   control: string,
   fascia: string,
   holdDownBracket: string,
-  factoryDiscount: ProcessSheetFactoryDiscount
+  factoryDiscount: FactoryDiscount
 ) {
   try {
     const pricingSchedule = await retrievePricingScheduleAsync(blindType)

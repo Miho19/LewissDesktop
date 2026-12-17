@@ -6,9 +6,9 @@ import { getKineticsRollerControlCost } from '@renderer/utility/process/tableEnt
 import { getKineticsRollerBottomRailCost } from '@renderer/utility/process/tableEntry/kineticsRoller/getKineticsRollerBottomRailCost'
 import { getKineticsRollerPelmetCost } from '@renderer/utility/process/tableEntry/kineticsRoller/getKineticsRollerPelmetCost'
 import { getKineticsRollerBracketCost } from '@/utility/process/tableEntry/kineticsRoller/getKineticsBracketCost'
-import { ProcessSheetFactoryDiscount } from '@shared/types/process/SubmitSheet.types'
 import { TableEntryCost } from '@shared/types/tableEntry/TableEntry.types'
 import { getTableEntryCost } from '@/utility/process/tableEntry/shared/cost'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export async function getKineticsRollerCostAsync(
   blindType: Blind,
@@ -20,7 +20,7 @@ export async function getKineticsRollerCostAsync(
   pelmet: string,
   bracket: string,
   butting: string,
-  factoryDiscount: ProcessSheetFactoryDiscount
+  factoryDiscount: FactoryDiscount
 ) {
   try {
     const pricingSchedule = await retrievePricingScheduleAsync(blindType)
