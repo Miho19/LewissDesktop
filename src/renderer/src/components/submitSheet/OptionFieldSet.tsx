@@ -130,7 +130,7 @@ function getWindowareFactoryDiscountFieldSet(
 
   const options: FactoryDiscount[] = ['none', ...FactoryDiscountWindoware]
 
-  const items = options.map((o) => {})
+  const items = options.map((o) => ({ label: capitalise(o), value: o }))
 
   return (
     <>
@@ -140,14 +140,14 @@ function getWindowareFactoryDiscountFieldSet(
           Windoware Discount
         </FieldLegend>
         <Field aria-labelledby="factory-discount-label">
-          <Select value={factoryDiscount} onValueChange={onValueChangeHandler}>
+          <Select value={factoryDiscount} onValueChange={onValueChangeHandler} items={items}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
             <SelectContent alignItemWithTrigger={false}>
-              {options.map((d) => (
-                <SelectItem key={`windoware-discount-${d}`} value={d}>
-                  {capitalise(d)}
+              {items.map((d) => (
+                <SelectItem key={`windoware-discount-${d.value}`} value={d.value}>
+                  {capitalise(d.label)}
                 </SelectItem>
               ))}
             </SelectContent>

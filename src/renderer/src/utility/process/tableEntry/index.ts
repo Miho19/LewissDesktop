@@ -94,9 +94,9 @@ const getTableEntryFunctionMap: Record<Blind, CreateTableEntryFn> = {
 }
 
 export function getFactoryDiscountPercentage(factoryDiscount: FactoryDiscount) {
-  switch (factoryDiscount.toLocaleLowerCase()) {
+  switch (factoryDiscount) {
     case 'none':
-      return
+      return 1
     case 'free motorisation':
       return 1
     case '20%':
