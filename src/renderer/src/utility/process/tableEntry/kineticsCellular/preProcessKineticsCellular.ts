@@ -6,7 +6,7 @@ import { Blind } from '@shared/types/blind/blind.types'
 
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
-export function preProcessKineticsCellular(
+export async function preProcessKineticsCellular(
   _blindType: Blind,
   windowTableEntry: WindowTableEntry[]
 ) {

@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { ErrorComponentProps } from '@tanstack/react-router'
 import { toast } from 'sonner'
 
+// need to clear query client cache
 function ErrorPage(props: ErrorComponentProps) {
   const { error, reset } = props
 

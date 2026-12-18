@@ -89,7 +89,7 @@ function SubmitSheet(props: Props) {
 
       if (processSheetIsError(blindType, processSheetInputValue, setError)) return
 
-      const preProcessedWindowTableEntryList = preProcessAsync(windowTableEntryList)
+      const preProcessedWindowTableEntryList = await preProcessAsync(windowTableEntryList)
 
       switch (submitType) {
         case 'process':

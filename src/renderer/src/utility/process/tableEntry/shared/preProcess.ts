@@ -3,7 +3,7 @@ import { preProcessKineticsRoller } from '@/utility/process/tableEntry/kineticsR
 import { Blind } from '@shared/types/blind/blind.types'
 import { WindowTableEntry, PreProcessFn } from '@shared/types/WindowTableEntry.types'
 
-function noPreProcess(_blindType: Blind, windowTableEntry: WindowTableEntry[]) {
+async function noPreProcess(_blindType: Blind, windowTableEntry: WindowTableEntry[]) {
   return [...windowTableEntry]
 }
 
@@ -37,13 +37,13 @@ const preProcessFunctionMap: Record<Blind, PreProcessFn> = {
   'Interlined Curtain': noPreProcess
 }
 
-export function preProcessAsync(windowTableEntryList: WindowTableEntry[]) {
+export async function preProcessAsync(windowTableEntryList: WindowTableEntry[]) {
   const blindType = windowTableEntryList[0].blindType
   const preProcessFunction = preProcessFunctionMap[blindType]
   if (typeof preProcessFunction === 'undefined')
     throw new Error(`${blindType} does not have a pre process function`)
 
-  const updatedList = preProcessFunction(blindType, structuredClone(windowTableEntryList))
+  const updatedList = await preProcessFunction(blindType, structuredClone(windowTableEntryList))
 
   return updatedList
 }

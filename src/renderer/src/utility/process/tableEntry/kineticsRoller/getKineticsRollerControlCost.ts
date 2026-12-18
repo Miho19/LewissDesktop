@@ -67,9 +67,11 @@ export function getKineticsRollerControlCost(
     }
   }
 
-  const motorCost = getMotorisationCost(control, pricingSchedule)
-  if (typeof motorCost === 'undefined') throw new Error(`failed to retrieve motor cost: ${control}`)
+  const motorCostObject = getKineticsRollerMotorisationCostObject(control, pricingSchedule)
+  if (typeof motorCostObject === 'undefined')
+    throw new Error(`failed to retrieve motor cost: ${control}`)
 
+  const motorCost = motorCostObject.cost * WHOLESALE_RATE_MOTOR
   const netPrice = factoryDiscount === 'free motorisation' ? FREE_MOTORISATION_NET_PRICE : motorCost
 
   return { cost: motorCost, netPrice }
@@ -128,7 +130,10 @@ export function kineticsRollerDestructureControlString(control: string):
   return { type: split[0], colour: split[1], length: split[2] }
 }
 
-function getMotorisationCost(control: string, pricingSchedule: KineticsRollerPricingSchedule) {
+export function getKineticsRollerMotorisationCostObject(
+  control: string,
+  pricingSchedule: KineticsRollerPricingSchedule
+) {
   const splitMotor = kineticsRollerDestructureControlString(control)
   if (typeof splitMotor === 'undefined') return undefined
 
@@ -142,7 +147,7 @@ function getMotorisationCost(control: string, pricingSchedule: KineticsRollerPri
 
   const [_, motor] = foundMotor
 
-  return motor.cost * WHOLESALE_RATE_MOTOR
+  return motor
 }
 
 export function getKineticsRollerControl(

@@ -15,7 +15,7 @@ export type WindowTableEntry = {
 export type PreProcessFn = (
   blindType: Blind,
   windowTableEntryList: WindowTableEntry[]
-) => WindowTableEntry[]
+) => Promise<WindowTableEntry[]>
 
 export type UpdateWindowTablePriceFn = (
   windowTableEntry: WindowTableEntry,
