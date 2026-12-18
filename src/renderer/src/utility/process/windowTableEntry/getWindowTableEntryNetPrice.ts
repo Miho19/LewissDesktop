@@ -15,12 +15,6 @@ export async function getWindowTableEntryNetPrice(
   factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
-  if (factoryDiscount === 'none') {
-    return windowTableEntryList.map((w) => {
-      return { ...w, tableEntry: { ...w.tableEntry, 'net price': '0.00' } }
-    })
-  }
-
   const blindType = windowTableEntryList[0].blindType
 
   const netPriceFunction = functionMap[blindType]
