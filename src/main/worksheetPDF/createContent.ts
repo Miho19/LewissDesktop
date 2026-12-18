@@ -14,8 +14,14 @@ import { Content } from 'pdfmake'
 export async function createContentAsync(worksheet: Worksheet) {
   const content: Content[] = []
 
-  const { blindType, customer, windowTableEntryList, worksheetCost, factoryInstructions } =
-    worksheet
+  const {
+    blindType,
+    customer,
+    windowTableEntryList,
+    worksheetCost,
+    factoryInstructions,
+    factoryDiscount
+  } = worksheet
 
   if (windowTableEntryList.length === 0) throw new Error(`Window table entry list is empty`)
 
@@ -41,7 +47,12 @@ export async function createContentAsync(worksheet: Worksheet) {
   const blindInformation = createTable(tableEntryList)
   content.push(blindInformation)
 
-  const costTotal = createCostTotalColumn(blindType, worksheetCost, factoryInstructions)
+  const costTotal = createCostTotalColumn(
+    blindType,
+    worksheetCost,
+    factoryInstructions,
+    factoryDiscount
+  )
   content.push(costTotal)
 
   return content

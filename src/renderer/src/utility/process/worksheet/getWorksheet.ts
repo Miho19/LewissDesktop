@@ -53,7 +53,8 @@ export async function getWorksheetAsync(
     worksheetCost,
     windowTableEntryList: windowTableEntryListWithNetPrice,
     factoryInstructions,
-    installInstructions
+    installInstructions,
+    factoryDiscount
   }
 
   return worksheet

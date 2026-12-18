@@ -12,6 +12,7 @@ import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { isKineticsTableEntryList } from '@shared/types/tableEntry/kinetics'
 
+// as per email, extras are not effected by factory discounts
 export async function getKineticsExtraListAsync(
   blindType: Blind,
   windowTableEntryList: WindowTableEntry[],

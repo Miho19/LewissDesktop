@@ -1,6 +1,8 @@
+import { createCostTable } from '@main/worksheetPDF/createCostTable'
 import { Blind } from '@shared/types/blind/blind.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
-import { Cost, Extra } from '@shared/types/worksheet/Cost.types'
+import { Cost } from '@shared/types/worksheet/Cost.types'
 import { Customer } from '@shared/types/worksheet/Customer.types'
 import { Content } from 'pdfmake'
 import {
@@ -190,105 +192,6 @@ export function createColumn(leftContent: Content, rightContent: Content) {
   }
 }
 
-export function createBlindSubTotalCostColumn(worksheetCost: Cost): Content {
-  const blindSubtotalText: Column = {
-    text: 'Blind Subtotal',
-    width: 'auto',
-    alignment: 'left',
-    noWrap: true,
-    marginBottom: 5
-  }
-
-  const blindSubtotalCost = worksheetCost.blindTotal
-
-  const costText: Column = {
-    text: blindSubtotalCost.toFixed(2),
-    width: '*',
-    alignment: 'right',
-    noWrap: true,
-    marginBottom: 5
-  }
-
-  return createColumn(blindSubtotalText, costText)
-}
-
-export function createGSTCostColumn(worksheetCost: Cost): Content {
-  const GSTText: Column = {
-    text: 'GST',
-    width: 'auto',
-    alignment: 'left',
-    noWrap: true
-  }
-
-  const GST = worksheetCost.gst
-
-  const costText: Column = {
-    text: GST.toFixed(2),
-    width: '*',
-    alignment: 'right',
-    noWrap: true
-  }
-
-  return createColumn(GSTText, costText)
-}
-
-export function createTotalCostColumn(worksheetCost: Cost): Content {
-  const totalText: Column = {
-    text: 'Total (Inc. GST)',
-    width: 'auto',
-    alignment: 'left',
-    noWrap: true,
-    bold: true
-  }
-
-  const total = worksheetCost.total
-
-  const costText: Column = {
-    text: total.toFixed(2),
-    width: '*',
-    alignment: 'right',
-    noWrap: true,
-    bold: true
-  }
-
-  return createColumn(totalText, costText)
-}
-
-function getAdditionalProductNameStack(extraList: Extra[]): ContentStack {
-  const names: Content = extraList.map((p) => ({
-    text: `${p.name} x ${p.quantity}`,
-    alignment: 'left',
-    width: 'auto',
-    noWrap: true,
-    marginBottom: 5
-  }))
-
-  return { stack: [...names] }
-}
-
-function getAdditionalProductCostStack(extraList: Extra[]): ContentStack {
-  const costs: Content = extraList.map((p) => ({
-    text: `${(p.cost * p.quantity).toFixed(2)}`,
-    alignment: 'right',
-    width: '*',
-    noWrap: true,
-    marginBottom: 5
-  }))
-
-  return { stack: [...costs] }
-}
-
-export function createAdditionalProductCostColumn(worksheetCost: Cost) {
-  const extraList = worksheetCost.extra.filter((e) => e.quantity > 0)
-  if (extraList.length === 0) return undefined
-
-  const additionalProductNameStack = getAdditionalProductNameStack(extraList)
-
-  const additionalProductCostStack = getAdditionalProductCostStack(extraList)
-
-  return createColumn(additionalProductNameStack, additionalProductCostStack)
-}
-
 export function createCustomerInformationColumn(customerInformation: Customer): ContentColumns {
   const { customerName, reference, salesConsultant } = customerInformation
 
@@ -339,7 +242,9 @@ export function createCustomerInformationColumn(customerInformation: Customer): 
   return content
 }
 
-function createHorizontalLine(margin: [number, number, number, number] = [0, 0, 0, 10]): Content {
+export function createHorizontalLine(
+  margin: [number, number, number, number] = [0, 0, 0, 10]
+): Content {
   const table: Content = {
     table: {
       widths: ['*'],
@@ -359,25 +264,10 @@ function createHorizontalLine(margin: [number, number, number, number] = [0, 0, 
 export function createCostTotalColumn(
   blindType: Blind,
   worksheetCost: Cost,
-  instructions: string
+  instructions: string,
+  factoryDiscount: FactoryDiscount
 ): Column {
-  const costStack: Content[] = []
-
-  const blindSubtotalColumn = createBlindSubTotalCostColumn(worksheetCost)
-  costStack.push(blindSubtotalColumn)
-
-  const additionalProductColumn = createAdditionalProductCostColumn(worksheetCost)
-  if (typeof additionalProductColumn !== 'undefined') {
-    costStack.push(additionalProductColumn)
-  }
-
-  const gstCostColumn = createGSTCostColumn(worksheetCost)
-  costStack.push(gstCostColumn)
-
-  costStack.push(createHorizontalLine())
-
-  const totalCostColumn = createTotalCostColumn(worksheetCost)
-  costStack.push(totalCostColumn)
+  const costTable = createCostTable(worksheetCost, factoryDiscount)
 
   const instructionStack = createInstructionStack(blindType, instructions)
 
@@ -385,7 +275,7 @@ export function createCostTotalColumn(
     columns: [
       { width: 'auto', stack: instructionStack },
       { width: '*', text: ' ' },
-      { width: 'auto', stack: costStack }
+      { width: 'auto', ...costTable }
     ],
     unbreakable: true
   }
@@ -436,9 +326,6 @@ export function createHorizontalLineWithText(
   return table
 }
 
-// one column
-// header
-// horizontal line
 function createInstructionStack(blindType: Blind, instruction: string) {
   const defaultLineMap: Record<Blind, string> = {
     'Kinetics 10mm Cellular Blind': 'Please use Kinetics stickers on all blinds',

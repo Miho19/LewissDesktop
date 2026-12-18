@@ -30,7 +30,7 @@ export function getKineticsMikronwoodControlCost(
     throw new Error(`failed to retrieve motorisatio cost`)
 
   const cost = motorisationCost * WHOLESALE_RATE_MOTOR
-  const netPrice = 0
+  const netPrice = cost
 
   return { cost, netPrice }
 }

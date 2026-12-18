@@ -5,6 +5,7 @@ import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export type Worksheet = {
   blindType: Blind
@@ -13,6 +14,7 @@ export type Worksheet = {
   windowTableEntryList: WindowTableEntry[]
   factoryInstructions: string
   installInstructions: string
+  factoryDiscount: FactoryDiscount
 }
 
 export type GetWorksheetExtraCostFn = (

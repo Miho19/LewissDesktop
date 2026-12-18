@@ -66,7 +66,7 @@ export function getKineticsRollerControlCost(
   const motorCost = getMotorisationCost(control, pricingSchedule)
   if (typeof motorCost === 'undefined') return undefined
 
-  return { cost: motorCost, netPrice: 0 }
+  return { cost: motorCost, netPrice: motorCost }
 }
 
 // magic values currently

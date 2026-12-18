@@ -1,7 +1,12 @@
 export type Cost = {
-  blindTotal: number
-  gst: number
-  total: number
+  grossBlindTotal: number
+  grossGst: number
+  grossTotal: number
+
+  netBlindTotal: number
+  netGst: number
+  netTotal: number
+
   extra: Extra[]
 }
 

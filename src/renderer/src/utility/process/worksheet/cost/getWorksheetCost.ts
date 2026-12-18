@@ -20,15 +20,11 @@ export async function getWorksheetCostAsync(
   factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
-  const windowTableEntryListWithNetPrice = await getWindowTableEntryNetPrice(
+  const entryListUpdated = await getWindowTableEntryNetPrice(
     windowTableEntryList,
     factoryDiscount,
     file
   )
-
-  const blindNetPriceTotal = getTableEntryCost(windowTableEntryListWithNetPrice, 'net price')
-
-  const blindTotal = getTableEntryCost(windowTableEntryList, 'price')
 
   const getWorksheetExtraCostFn = getWorksheetExtraCostFunctionMap[blindType]
   if (typeof getWorksheetExtraCostFn === 'undefined')
@@ -36,23 +32,49 @@ export async function getWorksheetCostAsync(
 
   const extraCostList = await getWorksheetExtraCostFn(
     blindType,
-    windowTableEntryList,
+    entryListUpdated,
     processSheetInputValue,
     file
   )
 
-  const gst = getGST(blindTotal, extraCostList)
-
-  const total = blindTotal + sumExtraList(extraCostList) + gst
+  const gross = getCost(windowTableEntryList, extraCostList, 'gross')
+  const net = getCost(entryListUpdated, extraCostList, 'net')
 
   const worksheetCost: Cost = {
-    blindTotal,
-    gst,
-    total,
-    extra: extraCostList
+    extra: extraCostList,
+
+    grossBlindTotal: gross.blindTotal,
+    grossGst: gross.gst,
+    grossTotal: gross.total,
+
+    netBlindTotal: net.blindTotal,
+    netGst: net.gst,
+    netTotal: net.total
   }
 
   return worksheetCost
+}
+
+function getCost(
+  windowTableEntryList: WindowTableEntry[],
+  extraCostList: Extra[],
+  type: 'gross' | 'net'
+): { type: 'gross' | 'net'; blindTotal: number; gst: number; total: number } {
+  if (typeof type !== 'string') throw new Error(`type:${type} is invalid`)
+
+  const priceFieldName = type === 'gross' ? 'price' : 'net price'
+
+  const blindTotal = getTableEntryCost(windowTableEntryList, priceFieldName)
+  const extraSum = sumExtraList(extraCostList)
+  const gst = getGST(blindTotal, extraSum)
+  const total = blindTotal + extraSum + gst
+
+  return {
+    type,
+    blindTotal,
+    gst,
+    total
+  }
 }
 
 export const getWorksheetExtraCostFunctionMap: Record<Blind, GetWorksheetExtraCostFn> = {
@@ -141,9 +163,8 @@ function getTableEntryCost(
   return blindTotal
 }
 
-function getGST(blindTotal: number, extraList: Extra[], GST: number = 0.15) {
-  const extraSum = sumExtraList(extraList)
-  return (blindTotal + extraSum) * GST
+function getGST(blindTotal: number, extraListSum: number, GST: number = 0.15) {
+  return (blindTotal + extraListSum) * GST
 }
 
 function sumExtraList(extraList: Extra[]) {

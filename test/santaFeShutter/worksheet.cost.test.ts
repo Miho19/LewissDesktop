@@ -66,13 +66,15 @@ describe.skip('getWorksheetCostAsync', () => {
 
     if (typeof result === 'undefined') expect.fail('result is undefined')
 
-    expect('blindTotal' in result).toBeTruthy()
-    expect(result.blindTotal).toBeGreaterThan(0)
+    expect('grossBlindTotal' in result).toBeTruthy()
+    expect(result.grossBlindTotal).toBeGreaterThan(0)
 
-    expect('gst' in result).toBeTruthy()
-    expect(result.gst).toBeGreaterThan(0)
+    expect('grossGst' in result).toBeTruthy()
+    expect(result.grossGst).toBeGreaterThan(0)
 
-    expect('total' in result).toBeTruthy()
-    expect(result.total).toBeGreaterThan(0)
+    expect('grossTotal' in result).toBeTruthy()
+    expect(result.grossTotal).toBeGreaterThan(0)
+
+    expect('extra' in result).toBeTruthy()
   })
 })

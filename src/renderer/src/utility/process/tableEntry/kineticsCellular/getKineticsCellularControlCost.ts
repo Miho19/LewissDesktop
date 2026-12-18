@@ -19,7 +19,7 @@ export function getKineticsCellularControlCost(
   if (!isControlMotorised(control)) throw new Error('Control is neither cord or motorised')
 
   const motorCost = pricingSchedule.control['Lithium-ion'].cost * WHOLESALE_RATE_MOTOR
-  const netPrice = 0
+  const netPrice = motorCost
 
   return { cost: motorCost, netPrice }
 }
