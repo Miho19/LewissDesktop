@@ -9,23 +9,56 @@ import {
   KineticsRollerConnectedBracketOption
 } from '@shared/types/spec/kineticsRoller.types'
 import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 const bracketInput: {
   colour: (typeof KineticsRollerBracketColourOption)[number]
   size: (typeof KineticsRollerBracketSizeOption)[number]
   butting: string
+  discount: FactoryDiscount
   expected: number | undefined
 }[] = [
-  { colour: 'black', size: '40mm', butting: '', expected: 0 },
-  { colour: 'black', size: 'combo front', butting: '', expected: 54 },
-  { colour: 'black', size: 'combo back', butting: '', expected: 0 },
-  { colour: 'black', size: '55mm', butting: '', expected: 0 },
-  { colour: 'cream', size: '40mm', butting: '', expected: 0 },
+  {
+    colour: 'black',
+    size: '40mm',
+    butting: '',
+    expected: 0,
+    discount: 'none'
+  },
+  {
+    colour: 'black',
+    size: 'combo front',
+    butting: '',
+    expected: 54,
+    discount: 'none'
+  },
+  {
+    colour: 'black',
+    size: 'combo back',
+    butting: '',
+    expected: 0,
+    discount: 'none'
+  },
+  {
+    colour: 'black',
+    size: '55mm',
+    butting: '',
+    expected: 0,
+    discount: 'none'
+  },
+  {
+    colour: 'cream',
+    size: '40mm',
+    butting: '',
+    expected: 0,
+    discount: 'none'
+  },
   {
     colour: '' as (typeof KineticsRollerBracketColourOption)[number],
     size: '' as (typeof KineticsRollerBracketSizeOption)[number],
     butting: '',
-    expected: undefined
+    expected: undefined,
+    discount: 'none'
   }
 ]
 
@@ -33,23 +66,50 @@ const connectedBracketInput: {
   colour: (typeof KineticsRollerConnectedBracketColourOption)[number]
   option: (typeof KineticsRollerConnectedBracketOption)[number]
   butting: string
+  discount: FactoryDiscount
   expected: number | undefined
 }[] = [
-  { colour: 'black', option: 'inline', butting: 'LHS', expected: 109 },
-  { colour: 'black', option: 'inline', butting: 'RHS', expected: 0 },
-  { colour: 'black', option: 'intermediate', butting: 'LHS', expected: 54 },
-  { colour: 'black', option: 'intermediate', butting: 'RHS', expected: 0 },
+  {
+    colour: 'black',
+    option: 'inline',
+    butting: 'LHS',
+    expected: 109,
+    discount: 'none'
+  },
+  {
+    colour: 'black',
+    option: 'inline',
+    butting: 'RHS',
+    expected: 0,
+    discount: 'none'
+  },
+  {
+    colour: 'black',
+    option: 'intermediate',
+    butting: 'LHS',
+    expected: 54,
+    discount: 'none'
+  },
+  {
+    colour: 'black',
+    option: 'intermediate',
+    butting: 'RHS',
+    expected: 0,
+    discount: 'none'
+  },
   {
     colour: '' as (typeof KineticsRollerConnectedBracketColourOption)[number],
     option: 'inline',
     butting: 'LHS',
-    expected: undefined
+    expected: undefined,
+    discount: 'none'
   },
   {
     colour: 'black',
     option: '' as (typeof KineticsRollerConnectedBracketOption)[number],
     butting: 'LHS',
-    expected: undefined
+    expected: undefined,
+    discount: 'none'
   }
 
   // will add these back in later date
@@ -72,9 +132,8 @@ describe('getKineticsRollerBracketCost', () => {
   const pricingSchedule = getExamplePricingSchedule('Kinetics Blockout Roller Blind')
 
   it.each(bracketInput)(
-    'given the bracket $size - $colour with butting $butting expect $expected',
-    ({ colour, size, butting, expected }) => {
-      const discount = 'none'
+    'given the bracket $size - $colour with butting $butting at discount $discount should return expect $expected',
+    ({ colour, size, butting, discount, expected }) => {
       const factoryDiscount = getFactoryDiscountPercentage(discount)
 
       const bracket = `${size} - ${colour}`

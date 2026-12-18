@@ -17,6 +17,7 @@ import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export const WHOLESALE_RATE_MAIN = 1.0 - 0.57
 export const WHOLESALE_RATE_MOTOR = 1.0 - 0.5
+export const FREE_MOTORISATION_NET_PRICE = 35
 
 export async function getTableEntryListAsync(
   blindType: Blind,

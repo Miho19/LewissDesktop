@@ -31,8 +31,10 @@ export function createCostTable(cost: Cost, factoryDiscount: FactoryDiscount) {
   table.table.body.push(blindTotal)
   if (extraList.length > 0) table.table.body.push(...extraList)
 
-  const discount = getCostTableRowDiscountName(factoryDiscount, cost)
-  table.table.body.push(discount)
+  if (factoryDiscount !== 'none') {
+    const discount = getCostTableRowDiscountName(factoryDiscount, cost)
+    table.table.body.push(discount)
+  }
 
   const gst = getCostTableRow('GST', cost.grossGst, cost.netGst)
   table.table.body.push(gst)

@@ -1,4 +1,5 @@
 import {
+  FREE_MOTORISATION_NET_PRICE,
   getFactoryDiscountPercentage,
   WHOLESALE_RATE_MAIN,
   WHOLESALE_RATE_MOTOR
@@ -14,7 +15,8 @@ import { KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
 
 export const KineticsRollerControlOption = [
   'Chain FastRise',
-  'Lithium-ion',
+  'Lithium-ion Internal',
+  'Lithium-ion External',
   'Hardwired Smart Home',
   'Hardwired WiFi Remote Control'
 ] as const
@@ -51,12 +53,14 @@ export function getKineticsRollerControlCost(
   factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined
-  if (!control || control.trim().length === 0) return undefined
+  if (!isKineticsRollerPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Roller Pricing Schedule required for control cost')
+
+  if (!control || control.trim().length === 0) throw new Error(`control: ${control} is invalid`)
 
   if (kineticsRollerIsChain(control)) {
     const controlCost = getChainCost(control, pricingSchedule)
-    if (typeof controlCost === 'undefined') return undefined
+    if (typeof controlCost === 'undefined') throw new Error(`failed to retrieve chain cost`)
     return {
       cost: controlCost,
       netPrice: controlCost * getFactoryDiscountPercentage(factoryDiscount)
@@ -64,9 +68,11 @@ export function getKineticsRollerControlCost(
   }
 
   const motorCost = getMotorisationCost(control, pricingSchedule)
-  if (typeof motorCost === 'undefined') return undefined
+  if (typeof motorCost === 'undefined') throw new Error(`failed to retrieve motor cost: ${control}`)
 
-  return { cost: motorCost, netPrice: motorCost }
+  const netPrice = factoryDiscount === 'free motorisation' ? FREE_MOTORISATION_NET_PRICE : motorCost
+
+  return { cost: motorCost, netPrice }
 }
 
 // magic values currently
@@ -145,13 +151,18 @@ export function getKineticsRollerControl(
 ) {
   const controlLength = windowMeasurement.controlLength || '1000'
 
-  if (spec.motorisation == null) {
+  const { motorisation } = spec
+  if (motorisation == null) {
     return `Chain FastRise / ${spec.chainColour} / ${controlLength}`
   }
 
-  const motorisation = spec.motorisation
-  if (motorisation.localeCompare('lithium', undefined, { sensitivity: 'base' }) === 0)
-    return `Lithium-ion / ${spec.chainColour} / ${controlLength}`
+  if (motorisation.localeCompare('lithium', undefined, { sensitivity: 'base' }) === 0) {
+    return `Lithium-ion External / ${spec.chainColour} / ${controlLength}`
+  }
+
+  if (motorisation.localeCompare('Lithium built-in', undefined, { sensitivity: 'base' }) === 0) {
+    return `Lithium-ion Internal / ${spec.chainColour} / ${controlLength}`
+  }
 
   return `${motorisation} / ${spec.chainColour} / ${controlLength}`
 }

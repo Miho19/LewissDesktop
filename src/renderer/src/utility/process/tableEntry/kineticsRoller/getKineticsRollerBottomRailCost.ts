@@ -14,15 +14,21 @@ export function getKineticsRollerBottomRailCost(
   factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined
-  if (!isWidthValid(width)) return undefined
+  if (!isKineticsRollerPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Roller Pricing Schedule required for bottom rail cost')
+
+  if (!isWidthValid(width)) throw new Error(`width: ${width} is invalid`)
   const splitBottomRail = destructureBottomRail(bottomRail)
-  if (typeof splitBottomRail === 'undefined') return undefined
+  if (typeof splitBottomRail === 'undefined')
+    throw new Error(`bottomRail: ${bottomRail} invalid format`)
+
   const { type, colour } = splitBottomRail
-  if (!isBottomRailTypeValid(type) || !isBottomRailColourValid(colour)) return undefined
+  if (!isBottomRailTypeValid(type)) throw new Error(`bottom rail type: ${type} is invalid`)
+
+  if (!isBottomRailColourValid(colour)) throw new Error(`bottom rail colour: ${colour} is invalid`)
 
   const baseCost = getBottomRailTypeCost(width, type, pricingSchedule)
-  if (typeof baseCost === 'undefined') return undefined
+  if (typeof baseCost === 'undefined') throw new Error(`failed to retrieve base cost`)
 
   const colourCost = getColourCost(colour, pricingSchedule)
 

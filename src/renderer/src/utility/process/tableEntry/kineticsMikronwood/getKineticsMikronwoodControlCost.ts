@@ -1,4 +1,4 @@
-import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
+import { FREE_MOTORISATION_NET_PRICE, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
 import {
   isKineticsMikronwoodPricingSchedule,
   KineticsMikronwoodPricingSchedule
@@ -12,7 +12,7 @@ export const kineticsMikronwoodControlOption = ['Cord', 'Lithium-ion'] as const
 
 export function getKineticsMikronwoodControlCost(
   control: string,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsMikronwoodPricingSchedule(pricingSchedule))
@@ -29,10 +29,10 @@ export function getKineticsMikronwoodControlCost(
   if (typeof motorisationCost === 'undefined')
     throw new Error(`failed to retrieve motorisatio cost`)
 
-  const cost = motorisationCost * WHOLESALE_RATE_MOTOR
-  const netPrice = cost
+  const motorCost = motorisationCost * WHOLESALE_RATE_MOTOR
+  const netPrice = factoryDiscount === 'free motorisation' ? FREE_MOTORISATION_NET_PRICE : motorCost
 
-  return { cost, netPrice }
+  return { cost: motorCost, netPrice }
 }
 
 function isInputValid(control: string) {

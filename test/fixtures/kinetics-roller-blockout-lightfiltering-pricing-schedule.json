@@ -12,10 +12,10 @@
       ]
     },
 
-    "Lithium-ion": {
+    "Lithium-ion Internal": {
       "cost": 170,
-      "id": "103171",
-      "name": "Lithium-ion"
+      "id": "103171 | 103200",
+      "name": "Lithium-ion Internal"
     },
     "Hardwired Smart Home": {
       "cost": 202,
@@ -26,6 +26,11 @@
       "cost": 202,
       "id": "103186",
       "name": "Hardwired WiFi Remote Control"
+    },
+    "Lithium-ion External": {
+      "cost": 259,
+      "id": "103175 + 103169",
+      "name": "Lithium-ion External"
     }
   },
 

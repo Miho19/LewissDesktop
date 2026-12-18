@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsRollerPelmetCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
 import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 /**
  *  add these in later
@@ -19,72 +20,96 @@ import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/pro
 const petlmetInput: {
   width: number
   pelmet: string
+  discount: FactoryDiscount
   expected: number | undefined
 }[] = [
   {
     width: 1200,
     pelmet: '110 - inside',
-    expected: 57.91
+    expected: 57.91,
+    discount: 'none'
   },
   {
     width: 0,
     pelmet: '110 - Inside',
-    expected: undefined
+    expected: undefined,
+    discount: 'none'
   },
 
   {
     width: -1,
     pelmet: '110 - inside',
-    expected: undefined
+    expected: undefined,
+    discount: 'none'
   },
   {
     width: 10000,
     pelmet: '110 - inside',
-    expected: undefined
+    expected: undefined,
+    discount: 'none'
   },
 
   {
     width: 1200,
     pelmet: '110',
-    expected: undefined
+    expected: undefined,
+    discount: 'none'
   },
 
-  { width: 1200, pelmet: 'I/S', expected: undefined },
+  {
+    width: 1200,
+    pelmet: 'I/S',
+    expected: undefined,
+    discount: 'none'
+  },
 
   {
     width: 1200,
     pelmet: '',
-    expected: 0
+    expected: 0,
+    discount: 'none'
   },
 
   {
     width: 1200,
     pelmet: '  ',
-    expected: 0
+    expected: 0,
+    discount: 'none'
   },
 
   {
     width: 1200,
     pelmet: ' I/S',
-    expected: undefined
+    expected: undefined,
+    discount: 'none'
   },
 
   {
     width: 1200,
     pelmet: '110  ',
-    expected: undefined
+    expected: undefined,
+    discount: 'none'
   },
-  { width: 240, pelmet: '110 - inside', expected: 46.33 },
-  { width: 1200, pelmet: '150 - inside', expected: undefined }
+  {
+    width: 240,
+    pelmet: '110 - inside',
+    expected: 46.33,
+    discount: 'none'
+  },
+  {
+    width: 1200,
+    pelmet: '150 - inside',
+    expected: undefined,
+    discount: 'none'
+  }
 ]
 
 describe('getKineticsRollerPelmetCost', () => {
   const pricingSchedule = getExamplePricingSchedule('Kinetics Blockout Roller Blind')
 
   it.each(petlmetInput)(
-    'given the width $width with pelmet $pelmet should return $expected',
-    ({ width, pelmet, expected }) => {
-      const discount = 'none'
+    'given the width $width with pelmet $pelmet at discount $discount should return $expected',
+    ({ width, pelmet, discount, expected }) => {
       const factoryDiscount = getFactoryDiscountPercentage(discount)
 
       if (typeof expected === 'undefined') {

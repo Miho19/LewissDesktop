@@ -24,7 +24,6 @@ export async function getKineticsRollerCostAsync(
 ) {
   try {
     const pricingSchedule = await retrievePricingScheduleAsync(blindType)
-    if (typeof pricingSchedule === 'undefined') throw new Error('pricing schedule undefined')
     if (!isKineticsRollerPricingSchedule(pricingSchedule))
       throw new Error('incorrect pricing schedule')
 
@@ -37,12 +36,10 @@ export async function getKineticsRollerCostAsync(
       factoryDiscount,
       pricingSchedule
     )
-    if (typeof dimensionCost === 'undefined') throw new Error('dimension cost failure')
+
     costObjectArray.push(dimensionCost)
 
     const controlCost = getKineticsRollerControlCost(control, factoryDiscount, pricingSchedule)
-    if (typeof controlCost === 'undefined') throw new Error('control cost failure')
-
     costObjectArray.push(controlCost)
 
     const bottomRailCost = getKineticsRollerBottomRailCost(
@@ -51,12 +48,10 @@ export async function getKineticsRollerCostAsync(
       factoryDiscount,
       pricingSchedule
     )
-    if (typeof bottomRailCost === 'undefined') throw new Error('bottom rail cost failure')
+
     costObjectArray.push(bottomRailCost)
 
     const pelmetCost = getKineticsRollerPelmetCost(width, pelmet, factoryDiscount, pricingSchedule)
-    if (typeof pelmetCost === 'undefined') throw new Error('pelemt cost failure')
-
     costObjectArray.push(pelmetCost)
 
     const bracketCost = getKineticsRollerBracketCost(
@@ -65,7 +60,7 @@ export async function getKineticsRollerCostAsync(
       factoryDiscount,
       pricingSchedule
     )
-    if (typeof bracketCost === 'undefined') throw new Error('bracket cost failure')
+
     costObjectArray.push(bracketCost)
 
     return getTableEntryCost(costObjectArray)

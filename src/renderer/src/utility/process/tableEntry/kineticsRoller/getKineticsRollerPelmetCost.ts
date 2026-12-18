@@ -19,16 +19,16 @@ export function getKineticsRollerPelmetCost(
 ) {
   if (!isKineticsRollerPricingSchedule(pricingSchedule))
     throw new Error('Kinetics Pricing Schedule required for bracket cost')
-  if (!isWidthValid(width)) throw new Error('Invalid width')
+  if (!isWidthValid(width)) throw new Error(`width: ${width} is invalid`)
   if (!isPelmetValid(pelmet)) return { cost: 0, netPrice: 0 } // if pelmet is not specified we assume it is not needed
 
   const { size, fit } = getPelmetInformation(pelmet)
 
   const costArray = getCostArray(size, fit, pricingSchedule)
-  if (typeof costArray === 'undefined') throw new Error('Failed to retrieve pelmet cost object')
+  if (typeof costArray === 'undefined') throw new Error('Failed to retrieve pelmet cost')
 
   const widthIndex = getPelmetWidthArrayIndex(width, pricingSchedule)
-  if (typeof widthIndex === 'undefined') throw new Error('Width is out of bounds')
+  if (typeof widthIndex === 'undefined') throw new Error(`width: ${width} is out of range`)
 
   const cost = costArray[widthIndex] * WHOLESALE_RATE_MAIN
   const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)

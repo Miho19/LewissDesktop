@@ -13,26 +13,38 @@ export function getKineticsRollerDimensionCost(
   factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
-  if (!isKineticsRollerPricingSchedule(pricingSchedule)) return undefined
+  if (!isKineticsRollerPricingSchedule(pricingSchedule))
+    throw new Error('Kinetics Roller Pricing Schedule required for dimension cost')
 
-  if (width <= 0 || height <= 0) return undefined
-  if (typeof fabricMultiplier !== 'number' || fabricMultiplier <= 0) return undefined
+  if (!isDimensionInputValid(width)) throw new Error(`width: ${width} is invalid`)
+  if (!isDimensionInputValid(height)) throw new Error(`height: ${height} is invalid`)
+
+  if (typeof fabricMultiplier !== 'number' || fabricMultiplier <= 0)
+    throw new Error(`fabric multiplier: ${fabricMultiplier} is invalid`)
 
   const toNearest = getToNearest('Kinetics Blockout Roller Blind')
 
   const widthIndex = getWidthIndex(width, toNearest, pricingSchedule)
-  if (typeof widthIndex === 'undefined') return undefined
+  if (typeof widthIndex === 'undefined') throw new Error(`width: ${width} is out of range`)
 
   const heightIndex = getHeightIndex(height, toNearest, pricingSchedule)
-  if (typeof heightIndex === 'undefined') return undefined
+  if (typeof heightIndex === 'undefined') throw new Error(`height: ${height} is out of range`)
 
   const { data } = pricingSchedule.dimension
 
   const dimensionCost = data[heightIndex][widthIndex]
-  if (dimensionCost === 0 || typeof dimensionCost === 'undefined') return undefined
+  if (dimensionCost === 0 || typeof dimensionCost === 'undefined')
+    throw new Error(`unable to retrieve dimension cost for ${width}x${height}`)
 
   const cost = dimensionCost * fabricMultiplier * WHOLESALE_RATE_MAIN
   const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
 
   return { cost, netPrice }
+}
+
+function isDimensionInputValid(input: number) {
+  if (typeof input !== 'number') return false
+  if (input <= 0) return false
+
+  return true
 }

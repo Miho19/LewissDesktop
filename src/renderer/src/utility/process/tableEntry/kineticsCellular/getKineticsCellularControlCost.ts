@@ -1,4 +1,4 @@
-import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
+import { FREE_MOTORISATION_NET_PRICE, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
 import { isKineticsCellularPricingSchedule } from '@shared/types/pricing/kineticsCellular.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
@@ -7,7 +7,7 @@ export const KineticsCellularControlOption = ['cord', 'lithium-ion'] as const
 
 export function getKineticsCellularControlCost(
   control: string,
-  _factoryDiscount: FactoryDiscount,
+  factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
   if (!isKineticsCellularPricingSchedule(pricingSchedule))
@@ -19,7 +19,7 @@ export function getKineticsCellularControlCost(
   if (!isControlMotorised(control)) throw new Error('Control is neither cord or motorised')
 
   const motorCost = pricingSchedule.control['Lithium-ion'].cost * WHOLESALE_RATE_MOTOR
-  const netPrice = motorCost
+  const netPrice = factoryDiscount === 'free motorisation' ? FREE_MOTORISATION_NET_PRICE : motorCost
 
   return { cost: motorCost, netPrice }
 }
