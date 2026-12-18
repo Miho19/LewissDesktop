@@ -128,8 +128,9 @@ function getWindowareFactoryDiscountFieldSet(
     setFactoryDiscount(newValue)
   }
 
-  const options = FactoryDiscountWindoware.map((d) => capitalise(d))
-  options.unshift('None')
+  const options: FactoryDiscount[] = ['none', ...FactoryDiscountWindoware]
+
+  const items = options.map((o) => {})
 
   return (
     <>

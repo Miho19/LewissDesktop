@@ -66,7 +66,7 @@ function SubmitSheet(props: Props) {
 
   const [submitType, setSubmitType] = useState<ProcessSheetSubmit>('process')
 
-  const [factoryDiscount, setFactoryDiscount] = useState<FactoryDiscount>('None' as FactoryDiscount)
+  const [factoryDiscount, setFactoryDiscount] = useState<FactoryDiscount>('none')
 
   if (windowTableEntryList.length === 0) {
     return <SheetContentEmpty />
