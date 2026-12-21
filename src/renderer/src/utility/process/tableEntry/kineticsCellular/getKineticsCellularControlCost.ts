@@ -1,5 +1,9 @@
 import { FREE_MOTORISATION_NET_PRICE, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
-import { isKineticsCellularPricingSchedule } from '@shared/types/pricing/kineticsCellular.types'
+import { kineticsRollerDestructureControlString } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerControlCost'
+import {
+  isKineticsCellularPricingSchedule,
+  KineticsCellularPricingSchedule
+} from '@shared/types/pricing/kineticsCellular.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
@@ -18,25 +22,52 @@ export function getKineticsCellularControlCost(
 
   if (!isControlMotorised(control)) throw new Error('Control is neither cord or motorised')
 
-  const motorCost = pricingSchedule.control['Lithium-ion'].cost * WHOLESALE_RATE_MOTOR
-  const netPrice = getMotorNetPrice(control, motorCost, factoryDiscount)
+  const motorCost = getMotorCostObject(pricingSchedule).cost * WHOLESALE_RATE_MOTOR
+
+  const netPrice = getMotorNetPrice(control, motorCost, factoryDiscount, pricingSchedule)
 
   return { cost: motorCost, netPrice }
 }
 
-function getMotorNetPrice(control: string, motorCost: number, factoryDiscount: FactoryDiscount) {
+function getMotorNetPrice(
+  control: string,
+  motorCost: number,
+  factoryDiscount: FactoryDiscount,
+  pricingSchedule: KineticsCellularPricingSchedule
+) {
   if (factoryDiscount !== 'free motorisation') return motorCost
+  if (!control.toLocaleLowerCase().includes('lithium-ion'))
+    throw new Error(`control: ${control} must be motorised`)
 
-  const splitMotor = kineticsRollerDestructureControlString(control)
-  if (typeof splitMotor === 'undefined')
-    throw new Error(`control: ${control} unable to split control string`)
-  const { type } = splitMotor
+  const controlArray = pricingSchedule.control
 
-  const typeQuery = type.trim().toLocaleLowerCase()
+  const biDirectionMotorCostObject = controlArray.find(
+    (c) => c.name.localeCompare('bi-directional motor', undefined, { sensitivity: 'base' }) === 0
+  )
 
-  if (typeQuery.includes('internal')) return FREE_MOTORISATION_NET_PRICE
+  if (typeof biDirectionMotorCostObject === 'undefined')
+    throw new Error(`unable to retrieve biDirectionMotorCostObject`)
 
-  return motorCost
+  const externalBatteryPackCostObject = controlArray.find(
+    (c) => c.name.localeCompare('external battery pack', undefined, { sensitivity: 'base' }) === 0
+  )
+
+  if (typeof externalBatteryPackCostObject === 'undefined')
+    throw new Error(`unable to retrieve externalBatteryPackCostObject`)
+
+  return FREE_MOTORISATION_NET_PRICE + externalBatteryPackCostObject.cost * WHOLESALE_RATE_MOTOR
+}
+
+function getMotorCostObject(pricingSchedule: KineticsCellularPricingSchedule) {
+  const controlArray = pricingSchedule.control
+  const motorCostObject = controlArray.find(
+    (c) => c.name.localeCompare('lithium-ion', undefined, { sensitivity: 'base' }) === 0
+  )
+
+  if (typeof motorCostObject === 'undefined')
+    throw new Error(`unable to find lithium-ion cost object`)
+
+  return motorCostObject
 }
 
 function isControlValid(control: string) {

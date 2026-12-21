@@ -171,14 +171,6 @@ describe('getKineticsRollerControlCost', () => {
       }
 
       const result = getKineticsRollerControlCost(controlString, discount, pricingSchedule)
-
-      if (control.toLocaleLowerCase().includes('chain')) {
-        expect(result.cost).toBeCloseTo(expected)
-        expect(result.netPrice).toBeCloseTo(expected)
-
-        return
-      }
-
       expect(result.cost).toBeCloseTo(expected)
     }
   )
