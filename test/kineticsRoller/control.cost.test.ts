@@ -3,7 +3,6 @@ import { getExamplePricingSchedule } from '../utility'
 import { getKineticsRollerControlCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
 import {
   FREE_MOTORISATION_NET_PRICE,
-  getFactoryDiscountPercentage,
   WHOLESALE_RATE_MAIN,
   WHOLESALE_RATE_MOTOR
 } from '@/utility/process/tableEntry'
@@ -155,11 +154,60 @@ const controlInput: {
   }
 ]
 
+const netPriceInput: {
+  control: string
+  length: string
+  discount: FactoryDiscount
+  expected: number | undefined
+}[] = [
+  {
+    control: 'Lithium-ion Internal / white',
+    length: '  ',
+    expected: 170 * WHOLESALE_RATE_MOTOR,
+    discount: 'none'
+  },
+
+  {
+    control: 'Lithium-ion Internal / white',
+    length: '  ',
+    expected: 170 * WHOLESALE_RATE_MOTOR,
+    discount: '15%'
+  },
+
+  {
+    control: 'Lithium-ion Internal / white',
+    length: '  ',
+    expected: FREE_MOTORISATION_NET_PRICE,
+    discount: 'free motorisation'
+  },
+
+  {
+    control: 'Lithium-ion External / white',
+    length: '  ',
+    expected: 259 * WHOLESALE_RATE_MOTOR,
+    discount: 'none'
+  },
+
+  {
+    control: 'Lithium-ion External / white',
+    length: '  ',
+    expected: 259 * WHOLESALE_RATE_MOTOR,
+    discount: '15%'
+  },
+
+  {
+    control: 'Lithium-ion External / white',
+    length: '  ',
+    expected: FREE_MOTORISATION_NET_PRICE + 105.0 * WHOLESALE_RATE_MOTOR,
+    discount: 'free motorisation'
+  }
+]
+
 describe('getKineticsRollerControlCost', () => {
   const pricingSchedule = getExamplePricingSchedule('Kinetics Blockout Roller Blind')
 
   it.each(controlInput)(
-    'given the control: $control with length: $length at discount $discount should return $expected',
+    'given the control: $control with length: $length at discount $discount should return cost of $expected',
     ({ control, length, discount, expected }) => {
       const controlString = `${control} / ${length}`
 
@@ -172,6 +220,23 @@ describe('getKineticsRollerControlCost', () => {
 
       const result = getKineticsRollerControlCost(controlString, discount, pricingSchedule)
       expect(result.cost).toBeCloseTo(expected)
+    }
+  )
+
+  it.each(netPriceInput)(
+    'given the control: $control with length: $length at discount $discount should return netPrice of $expected',
+    ({ control, length, discount, expected }) => {
+      const controlString = `${control} / ${length}`
+
+      if (typeof expected === 'undefined') {
+        expect(() =>
+          getKineticsRollerControlCost(controlString, discount, pricingSchedule)
+        ).toThrow()
+        return
+      }
+
+      const result = getKineticsRollerControlCost(controlString, discount, pricingSchedule)
+      expect(result.netPrice).toBeCloseTo(expected)
     }
   )
 })
