@@ -19,9 +19,24 @@ export function getKineticsCellularControlCost(
   if (!isControlMotorised(control)) throw new Error('Control is neither cord or motorised')
 
   const motorCost = pricingSchedule.control['Lithium-ion'].cost * WHOLESALE_RATE_MOTOR
-  const netPrice = factoryDiscount === 'free motorisation' ? FREE_MOTORISATION_NET_PRICE : motorCost
+  const netPrice = getMotorNetPrice(control, motorCost, factoryDiscount)
 
   return { cost: motorCost, netPrice }
+}
+
+function getMotorNetPrice(control: string, motorCost: number, factoryDiscount: FactoryDiscount) {
+  if (factoryDiscount !== 'free motorisation') return motorCost
+
+  const splitMotor = kineticsRollerDestructureControlString(control)
+  if (typeof splitMotor === 'undefined')
+    throw new Error(`control: ${control} unable to split control string`)
+  const { type } = splitMotor
+
+  const typeQuery = type.trim().toLocaleLowerCase()
+
+  if (typeQuery.includes('internal')) return FREE_MOTORISATION_NET_PRICE
+
+  return motorCost
 }
 
 function isControlValid(control: string) {

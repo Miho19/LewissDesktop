@@ -4,10 +4,12 @@
   "sideChannelCustomColourSurcharge": 103,
   "sideChannelCostPerMetreHeight": 125,
   "headRailCustomColourSurcharge": 103,
-  "control": {
-    "cord": { "cost": 0, "id": "0", "name": "Cord" },
-    "Lithium-ion": { "cost": 154, "id": "1032012", "name": "Lithium-ion" }
-  },
+  "control": [
+    { "cost": 0, "id": "0", "name": "Cord" },
+    { "cost": 259, "id": "1032012 and 103169", "name": "Lithium-ion" },
+    { "cost": 154, "id": "1032012", "name": "Bi-Directional Motor" },
+    { "cost": 105, "id": "103169", "name": "External Battery Pack" }
+  ],
 
   "dimension": {
     "heightHeader": [

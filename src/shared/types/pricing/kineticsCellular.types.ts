@@ -8,7 +8,7 @@ export type KineticsCellularPricingSchedule = {
   sideChannelCustomColourSurcharge: number
   sideChannelCostPerMetreHeight: number
   headRailCustomColourSurcharge: number
-  control: Control
+  control: Base[]
   dimension: Dimension
 }
 

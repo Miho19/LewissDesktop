@@ -4,22 +4,11 @@ import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 export type KineticsRollerPricingSchedule = {
   blindType: string[]
   dimension: Dimension
-  control: Control
+  control: Base[]
+  chainColour: Base[]
   bottomRail: BottomRail
   pelmet: Pelmet
   bracket: Base[]
-}
-
-type Control = {
-  chain: Chain
-  'Lithium-ion Internal': Base
-  'Lithium-ion External': Base
-  'Hardwired Smart Home': Base
-  'Hardwired WiFi Remote Control': Base
-}
-
-type Chain = Base & {
-  colours: Base[]
 }
 
 type Base = {

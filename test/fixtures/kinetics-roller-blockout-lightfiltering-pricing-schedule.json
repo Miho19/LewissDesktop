@@ -1,38 +1,48 @@
 {
   "blindType": ["Kinetics Blockout Roller Blind", "Kinetics Light Filtering Roller Blind"],
-  "control": {
-    "chain": {
+  "chainColour": [
+    { "id": "", "name": "White Metal", "cost": 17 },
+    { "id": "", "name": "Black Metal", "cost": 17 },
+    { "id": "", "name": "Stainless Steel", "cost": 17 }
+  ],
+
+  "control": [
+    {
       "id": "",
       "name": "chain",
-      "cost": 21,
-      "colours": [
-        { "id": "", "name": "White Metal", "cost": 17 },
-        { "id": "", "name": "Black Metal", "cost": 17 },
-        { "id": "", "name": "Stainless Steel", "cost": 17 }
-      ]
+      "cost": 21
     },
-
-    "Lithium-ion Internal": {
+    {
       "cost": 170,
-      "id": "103171 | 103200",
+      "id": "103171 or 103200",
       "name": "Lithium-ion Internal"
     },
-    "Hardwired Smart Home": {
+    {
       "cost": 202,
       "id": "103189",
       "name": "Hardwired Smart Home"
     },
-    "Hardwired WiFi Remote Control": {
+    {
       "cost": 202,
       "id": "103186",
       "name": "Hardwired WiFi Remote Control"
     },
-    "Lithium-ion External": {
+    {
       "cost": 259,
-      "id": "103175 + 103169",
+      "id": "103175 and 103169",
       "name": "Lithium-ion External"
+    },
+    {
+      "cost": 154,
+      "id": "103175",
+      "name": "Lithium-ion Battery Motor SMALL"
+    },
+    {
+      "cost": 105,
+      "id": "103169",
+      "name": "External Battery Pack"
     }
-  },
+  ],
 
   "bottomRail": {
     "cost": [
