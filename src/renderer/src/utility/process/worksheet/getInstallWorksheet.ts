@@ -69,7 +69,7 @@ async function getExtraList(
 function getInstallWindowTableEntryList(windowTableEntryList: WindowTableEntry[]) {
   return windowTableEntryList.map((w) => {
     const { blindType, roomId, windowId, tableEntry } = w
-    const { price: _price, ...rest } = tableEntry
+    const { price: _price, 'net price': _netPrice, ...rest } = tableEntry
 
     const newEntry: InstallWindowTableEntry = {
       blindType,

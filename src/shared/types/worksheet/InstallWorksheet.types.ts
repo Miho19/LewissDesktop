@@ -10,7 +10,7 @@ export type InstallWindowTableEntry = {
   blindType: Blind
   roomId: string
   windowId: string
-  tableEntry: Omit<TableEntry, 'price'>
+  tableEntry: Omit<TableEntry, 'price' | 'net price'>
 }
 
 export type InstallWorksheet = {
