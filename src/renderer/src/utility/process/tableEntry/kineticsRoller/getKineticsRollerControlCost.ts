@@ -60,7 +60,8 @@ export function getKineticsRollerControlCost(
 
   if (kineticsRollerIsChain(control)) {
     const controlCost = getChainCost(control, pricingSchedule)
-    if (typeof controlCost === 'undefined') throw new Error(`failed to retrieve chain cost`)
+    if (typeof controlCost === 'undefined')
+      throw new Error(`failed to retrieve chain cost: ${control}`)
     return {
       cost: controlCost,
       netPrice: controlCost * getFactoryDiscountPercentage(factoryDiscount)

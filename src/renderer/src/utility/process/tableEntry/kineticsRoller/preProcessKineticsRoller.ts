@@ -61,5 +61,5 @@ function adjustControlString(control: string, pricingSchedule: KineticsRollerPri
   if (typeof motorCostObject === 'undefined')
     throw new Error(`control: ${control} was not found in Kinetics Roller Pricing Schedule`)
 
-  return `${controlObject.type}\n(${motorCostObject.id})`
+  return `${controlObject.type} - (${motorCostObject.id})`
 }

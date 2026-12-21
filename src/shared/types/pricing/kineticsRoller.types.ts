@@ -12,7 +12,8 @@ export type KineticsRollerPricingSchedule = {
 
 type Control = {
   chain: Chain
-  'Lithium-ion': Base
+  'Lithium-ion Internal': Base
+  'Lithium-ion External': Base
   'Hardwired Smart Home': Base
   'Hardwired WiFi Remote Control': Base
 }

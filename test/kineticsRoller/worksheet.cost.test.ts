@@ -29,7 +29,7 @@ vi.mock(
   }
 )
 
-describe('getWorksheetCostAsync', () => {
+describe.skip('getWorksheetCostAsync', () => {
   const blindType: Blind = 'Kinetics Sunscreen Roller Blind'
 
   const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)

@@ -8,6 +8,11 @@ import {
 } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
+// Lithium-ion Internal
+// (103171 or 103200)
+
+// Chain FastRise - White - 750mm
+
 // add in test cases for surcharge colours
 const controlInput: {
   control: string

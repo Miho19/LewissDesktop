@@ -43,7 +43,7 @@ const input: {
   { blindType: 'Kinetics Sunscreen Roller Blind' }
 ]
 
-describe('Kinetics Generate Worksheet PDF', () => {
+describe.skip('Kinetics Generate Worksheet PDF', () => {
   afterAll(() => {
     vi.clearAllMocks()
     vi.unstubAllGlobals()

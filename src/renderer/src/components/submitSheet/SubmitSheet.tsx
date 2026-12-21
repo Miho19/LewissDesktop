@@ -18,7 +18,6 @@ import {
   SheetTitle
 } from '@/components/ui/sheet'
 import { Spinner } from '@/components/ui/spinner'
-import { preProcessAsync } from '@/utility/process/tableEntry/shared/preProcess'
 
 import { Blind } from '@shared/types/blind/blind.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
@@ -89,23 +88,17 @@ function SubmitSheet(props: Props) {
 
       if (processSheetIsError(blindType, processSheetInputValue, setError)) return
 
-      const preProcessedWindowTableEntryList = await preProcessAsync(windowTableEntryList)
-
       switch (submitType) {
         case 'process':
           await SubmitProcessWorksheetAsync(
-            preProcessedWindowTableEntryList,
+            windowTableEntryList,
             processSheetInputValue,
             factoryDiscount,
             file
           )
           break
         case 'install':
-          await SubmitInstallWorksheet(
-            preProcessedWindowTableEntryList,
-            processSheetInputValue,
-            file
-          )
+          await SubmitInstallWorksheet(windowTableEntryList, processSheetInputValue, file)
           break
       }
 

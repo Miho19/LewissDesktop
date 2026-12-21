@@ -10,7 +10,7 @@ import {
   WindowTableEntry
 } from '@shared/types/WindowTableEntry.types'
 
-export async function getWindowTableEntryNetPrice(
+export async function getWindowTableEntryNetPriceAsync(
   windowTableEntryList: WindowTableEntry[],
   factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile

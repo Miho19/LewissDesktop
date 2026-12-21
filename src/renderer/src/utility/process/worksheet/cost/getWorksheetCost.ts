@@ -11,34 +11,28 @@ import { getLewissAluminiumExtraListAsync } from '@/utility/process/worksheet/co
 import { getLewissFauxwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissFauxwoodExtraList'
 import { getLewissPhoenixwoodExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissPhoenixwoodExtraList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
-import { getWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/getWindowTableEntryNetPrice'
 
 export async function getWorksheetCostAsync(
   blindType: Blind,
-  windowTableEntryList: WindowTableEntry[],
+  windowTableEntryListGross: WindowTableEntry[],
+  windowTableEntryListNet: WindowTableEntry[],
   processSheetInputValue: ProcessSheetInputValue,
-  factoryDiscount: FactoryDiscount,
+  _factoryDiscount: FactoryDiscount,
   file: ProjectFile | ProcessFile
 ) {
-  const entryListUpdated = await getWindowTableEntryNetPrice(
-    windowTableEntryList,
-    factoryDiscount,
-    file
-  )
-
   const getWorksheetExtraCostFn = getWorksheetExtraCostFunctionMap[blindType]
   if (typeof getWorksheetExtraCostFn === 'undefined')
     throw new Error(`${blindType} does not have a get worksheet extra cost function`)
 
   const extraCostList = await getWorksheetExtraCostFn(
     blindType,
-    entryListUpdated,
+    windowTableEntryListNet,
     processSheetInputValue,
     file
   )
 
-  const gross = getCost(windowTableEntryList, extraCostList, 'gross')
-  const net = getCost(entryListUpdated, extraCostList, 'net')
+  const gross = getCost(windowTableEntryListGross, extraCostList, 'gross')
+  const net = getCost(windowTableEntryListNet, extraCostList, 'net')
 
   const worksheetCost: Cost = {
     extra: extraCostList,

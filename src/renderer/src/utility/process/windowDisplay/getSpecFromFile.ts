@@ -29,6 +29,7 @@ function getSpecFromProcessFile(roomId: string, file: ProcessFile) {
 }
 
 function getSpecFromProjectFile(roomId: string, fit: Fit, file: ProjectFile) {
+  console.log(`${roomId}`)
   const room = getRoom(roomId, file)
   if (typeof room === 'undefined') throw new Error(`${roomId} could not be found in Project file`)
   if (fit === 'inside') return room.treatment.insideLayer.spec

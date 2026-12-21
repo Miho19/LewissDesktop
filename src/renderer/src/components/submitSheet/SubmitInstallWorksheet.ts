@@ -1,4 +1,5 @@
 import ToastMessage from '@/components/toastMessage/ToastMessage'
+import { preProcessAsync } from '@/utility/process/tableEntry/shared/preProcess'
 import { getInstallWorksheetAsync } from '@/utility/process/worksheet/getInstallWorksheet'
 import { uploadInstallWorksheet } from '@/utility/process/worksheet/uploadWorksheet'
 import { ProcessFile } from '@shared/types/process/Process.types'
@@ -11,8 +12,10 @@ export async function SubmitInstallWorksheet(
   processSheetInputValue: ProcessSheetInputValue,
   file: ProjectFile | ProcessFile
 ) {
+  const preProcessedWindowTableEntryList = await preProcessAsync(windowTableEntryList)
+
   const installWorksheet = await getInstallWorksheetAsync(
-    windowTableEntryList,
+    preProcessedWindowTableEntryList,
     processSheetInputValue,
     file
   )

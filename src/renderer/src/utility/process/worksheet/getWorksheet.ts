@@ -1,4 +1,5 @@
-import { getWindowTableEntryNetPrice } from '@/utility/process/windowTableEntry/getWindowTableEntryNetPrice'
+import { preProcessAsync } from '@/utility/process/tableEntry/shared/preProcess'
+import { getWindowTableEntryNetPriceAsync } from '@/utility/process/windowTableEntry/getWindowTableEntryNetPrice'
 import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost'
 import { getWorksheetReference } from '@/utility/process/worksheet/getInstallWorksheet'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
@@ -17,9 +18,16 @@ export async function getWorksheetAsync(
 ) {
   const blindType = windowTableEntryList[0].blindType
 
+  const windowTableEntryListWithNetPrice = await getWindowTableEntryNetPriceAsync(
+    windowTableEntryList,
+    factoryDiscount,
+    file
+  )
+
   const worksheetCost = await getWorksheetCostAsync(
     blindType,
     windowTableEntryList,
+    windowTableEntryListWithNetPrice,
     processSheetInputValue,
     factoryDiscount,
     file
@@ -40,18 +48,13 @@ export async function getWorksheetAsync(
     salesConsultant
   }
 
-  // we are going to change this later but for now we are doing this twice
-  const windowTableEntryListWithNetPrice = await getWindowTableEntryNetPrice(
-    windowTableEntryList,
-    factoryDiscount,
-    file
-  )
+  const preProcessedWindowTableEntryList = await preProcessAsync(windowTableEntryListWithNetPrice)
 
   const worksheet: Worksheet = {
     blindType,
     customer,
     worksheetCost,
-    windowTableEntryList: windowTableEntryListWithNetPrice,
+    windowTableEntryList: preProcessedWindowTableEntryList,
     factoryInstructions,
     installInstructions,
     factoryDiscount
