@@ -26,8 +26,10 @@ export async function getTableEntryListAsync(
   cb?: (blindType: Blind, tableEntry: TableEntry, roomId: string, windowId: string) => void
 ) {
   const createFn = getTableEntryFunctionMap[blindType]
-  if (typeof createFn === 'undefined')
+  if (typeof createFn === 'undefined') {
+    console.log(getTableEntryFunctionMap)
     throw new Error('Blind type does not have table entry creation function')
+  }
 
   const entries: TableEntry[] = []
 
@@ -69,12 +71,13 @@ function getCurrentTableEntryIndex(tableEntryList: TableEntry[]) {
   return currentMax + 1
 }
 
-const getTableEntryFunctionMap: Record<Blind, CreateTableEntryFn> = {
-  'Kinetics 10mm Cellular Blind': getKineticsCellularTableEntryAsync,
-  'Kinetics 20mm Cellular Blind': getKineticsCellularTableEntryAsync,
+const getTableEntryFunctionMap: Readonly<Record<Blind, CreateTableEntryFn>> = Object.freeze({
   'Kinetics Blockout Roller Blind': getKineticsRollerTableEntryAsync,
   'Kinetics Light Filtering Roller Blind': getKineticsRollerTableEntryAsync,
   'Kinetics Sunscreen Roller Blind': getKineticsRollerTableEntryAsync,
+  'Kinetics 10mm Cellular Blind': getKineticsCellularTableEntryAsync,
+  'Kinetics 20mm Cellular Blind': getKineticsCellularTableEntryAsync,
+
   'Kinetics Mikronwood 50mm Venetian': getKineticsMikronwoodTableEntryAsync,
   'Santa Fe Normandy Shutter': getSantaFeShutterTableEntryAsync,
   'Santa Fe Waterproof Woodlore Plus Shutter': getSantaFeShutterTableEntryAsync,
@@ -92,7 +95,7 @@ const getTableEntryFunctionMap: Record<Blind, CreateTableEntryFn> = {
   'Lined Curtain': getCurtainTableEntryAsync,
   'Sheer Curtain': getCurtainTableEntryAsync,
   'Interlined Curtain': getCurtainTableEntryAsync
-}
+})
 
 export function getFactoryDiscountPercentage(factoryDiscount: FactoryDiscount) {
   switch (factoryDiscount) {

@@ -37,13 +37,13 @@ const input: {
   blindType: Extract<Blind, KineticsCellularBlind | KineticsRollerBlind | KineticsMikronwood>
 }[] = [
   { blindType: 'Kinetics 10mm Cellular Blind' },
-  { blindType: 'Kinetics 20mm Cellular Blind' },
-  { blindType: 'Kinetics Blockout Roller Blind' },
-  { blindType: 'Kinetics Light Filtering Roller Blind' },
-  { blindType: 'Kinetics Sunscreen Roller Blind' }
+  // { blindType: 'Kinetics 20mm Cellular Blind' },
+  // { blindType: 'Kinetics Blockout Roller Blind' }
+  { blindType: 'Kinetics Light Filtering Roller Blind' }
+  // { blindType: 'Kinetics Sunscreen Roller Blind' }
 ]
 
-describe.skip('Kinetics Generate Worksheet PDF', () => {
+describe('Kinetics Generate Worksheet PDF', () => {
   afterAll(() => {
     vi.clearAllMocks()
     vi.unstubAllGlobals()
@@ -64,6 +64,7 @@ describe.skip('Kinetics Generate Worksheet PDF', () => {
     const { projectFile, windowDisplayList } = getWindowDisplayAndProjectFile(blindType)
 
     const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
+
     const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
 
     const extraInput: KineticsProcessSheetInputValue = {
