@@ -39,7 +39,7 @@ export async function createContentAsync(worksheet: Worksheet) {
   const customerInformationColumn = createCustomerInformationColumn(customer)
   content.push(customerInformationColumn)
 
-  const blindInformation = createBlindInformationTable(windowTableEntryList)
+  const blindInformation = createBlindInformationTable(windowTableEntryList, factoryDiscount)
   content.push(blindInformation)
 
   const costTotal = createCostTotalColumn(

@@ -6,6 +6,11 @@ import { Customer } from '@shared/types/worksheet/Customer.types'
 import { Content } from 'pdfmake'
 import { Column, ContentStack, ContentColumns } from 'pdfmake/interfaces'
 
+export function capString(str: string) {
+  const columnSplitCapitalised = str.split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+  return columnSplitCapitalised.join(' ')
+}
+
 export function createColumn(leftContent: Content, rightContent: Content) {
   return {
     columns: [leftContent, { text: ' ', width: 'auto' }, rightContent],

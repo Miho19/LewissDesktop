@@ -1,3 +1,4 @@
+import { capString } from '@main/worksheetPDF/shared'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { Cost } from '@shared/types/worksheet/Cost.types'
 import { TableCell } from 'pdfmake'
@@ -146,7 +147,7 @@ function getCostTableRow(
 
 function getCostTableRowDiscountName(factoryDiscount: FactoryDiscount, cost: Cost) {
   const text: TableCell = {
-    text: `Discount '${factoryDiscount}'`,
+    text: `Discount '${capString(factoryDiscount)}'`,
     alignment: 'left',
     noWrap: true,
     colSpan: 2

@@ -1,3 +1,4 @@
+import { capString } from '@main/worksheetPDF/shared'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
@@ -49,23 +50,22 @@ export function createBlindInformationTable(
   return table
 }
 
-function capString(str: string) {
-  const columnSplitCapitalised = str.split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-  return columnSplitCapitalised.join(' ')
-}
-
-function convertTableEntryToStringArray(tableEntry: TableEntry) {
+function convertTableEntryToStringArray(tableEntry: TableEntry, factoryDiscount: FactoryDiscount) {
   return Object.keys(tableEntry)
     .map((column) => {
       if (typeof tableEntry[column] === 'object') return undefined
+
+      if (column.localeCompare('net price', undefined, { sensitivity: 'base' }) === 0) {
+        if (factoryDiscount === 'none') return undefined
+      }
 
       return capString(column)
     })
     .filter((k) => typeof k !== 'undefined')
 }
 
-function generateTableHeader(tableEntry: TableEntry) {
-  const columnStringArray = convertTableEntryToStringArray(tableEntry)
+function generateTableHeader(tableEntry: TableEntry, factoryDiscount: FactoryDiscount) {
+  const columnStringArray = convertTableEntryToStringArray(tableEntry, factoryDiscount)
 
   const tableHeaderArray: Content[] = columnStringArray.map((column) => {
     return {
@@ -80,10 +80,14 @@ function generateTableHeader(tableEntry: TableEntry) {
   return tableHeaderArray
 }
 
-function createWidthArray(tableEntry: TableEntry) {
+function createWidthArray(tableEntry: TableEntry, factoryDiscount: FactoryDiscount) {
   return Object.keys(tableEntry)
     .map((key) => {
       if (typeof tableEntry[key] === 'object') return undefined
+
+      if (key.localeCompare('net price', undefined, { sensitivity: 'base' }) === 0) {
+        if (factoryDiscount === 'none') return undefined
+      }
 
       if (key.localeCompare('fabric', undefined, { sensitivity: 'base' }) === 0) return '*'
 
@@ -94,30 +98,47 @@ function createWidthArray(tableEntry: TableEntry) {
     .filter((k) => typeof k !== 'undefined')
 }
 
-// want to make net price bold, need to change this to get key + value
-function createBlindTableTextData(tableEntryList: TableEntry[]): TableCell[][] {
-  const entries: TableCell[][] = tableEntryList.map((entry) => {
-    const output = Object.values(entry)
-      .map((value) => {
-        if (typeof value === 'object') return undefined
+function createBlindTableTextData(
+  tableEntryList: TableEntry[],
+  factoryDiscount: FactoryDiscount
+): TableCell[][] {
+  const entries: TableCell[][] = []
 
-        if (typeof value === 'undefined') return undefined
+  for (const entry of tableEntryList) {
+    const currentEntry: TableCell[] = []
 
-        const adjustedValue = getAdjustedValue(value)
+    for (const [key, value] of Object.entries(entry)) {
+      if (typeof value === 'object') continue
+      if (typeof value === 'undefined') continue
 
-        const tableCell: TableCell = {
-          text: adjustedValue,
+      if (key.localeCompare('net price', undefined, { sensitivity: 'base' }) === 0) {
+        if (factoryDiscount === 'none') continue
+
+        const netPriceTableCell: TableCell = {
+          text: value,
           alignment: 'center',
           verticalAlignment: 'middle',
-          fontSize: 8
+          fontSize: 8,
+          bold: true
         }
+        currentEntry.push(netPriceTableCell)
+        continue
+      }
 
-        return tableCell
-      })
-      .filter((c) => typeof c !== 'undefined')
+      const adjustedValue = getAdjustedValue(value)
 
-    return output
-  })
+      const tableCell: TableCell = {
+        text: adjustedValue,
+        alignment: 'center',
+        verticalAlignment: 'middle',
+        fontSize: 8
+      }
+
+      currentEntry.push(tableCell)
+    }
+
+    if (currentEntry.length > 0) entries.push(currentEntry)
+  }
 
   return entries
 }
