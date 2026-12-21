@@ -1,12 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsCellularControlCost } from '@renderer/utility/process/tableEntry/kineticsCellular'
-import {
-  FREE_MOTORISATION_NET_PRICE,
-  getFactoryDiscountPercentage,
-  WHOLESALE_RATE_MAIN,
-  WHOLESALE_RATE_MOTOR
-} from '@/utility/process/tableEntry'
+import { FREE_MOTORISATION_NET_PRICE, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 const controlInput: {

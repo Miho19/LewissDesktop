@@ -24,11 +24,6 @@ type Base = {
   name: string
 }
 
-type Control = {
-  cord: Base
-  'Lithium-ion': Base
-}
-
 export function isKineticsCellularPricingSchedule(
   pricingSchedule: PricingSchedule
 ): pricingSchedule is KineticsCellularPricingSchedule {
