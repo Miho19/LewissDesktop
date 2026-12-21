@@ -68,22 +68,22 @@ export function createCustomerInformationColumn(customerInformation: Customer): 
   return content
 }
 
-function createHorizontalLine(margin: [number, number, number, number] = [0, 0, 0, 10]): Content {
-  const table: Content = {
-    table: {
-      widths: ['*'],
-      body: [['']]
-    },
-    layout: {
-      hLineWidth: (index) => (index === 1 ? 1 : 0),
-      hLineColor: () => '#000000',
-      vLineWidth: () => 0
-    },
-    margin
-  }
+// function createHorizontalLine(margin: [number, number, number, number] = [0, 0, 0, 10]): Content {
+//   const table: Content = {
+//     table: {
+//       widths: ['*'],
+//       body: [['']]
+//     },
+//     layout: {
+//       hLineWidth: (index) => (index === 1 ? 1 : 0),
+//       hLineColor: () => '#000000',
+//       vLineWidth: () => 0
+//     },
+//     margin
+//   }
 
-  return table
-}
+//   return table
+// }
 
 export function createCostTotalColumn(
   blindType: Blind,

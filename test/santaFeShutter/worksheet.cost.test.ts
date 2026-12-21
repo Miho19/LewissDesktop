@@ -57,6 +57,7 @@ describe.skip('getWorksheetCostAsync', () => {
     const result = await getWorksheetCostAsync(
       blindType,
       windowTableEntryList,
+      windowTableEntryList,
       extraInput,
       'none',
       projectFile
