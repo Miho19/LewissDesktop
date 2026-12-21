@@ -18,7 +18,30 @@ export function createCostTable(cost: Cost, factoryDiscount: FactoryDiscount) {
     }
   }
 
+  const body = getCostTableBody(cost, factoryDiscount)
+  table.table.body.push(...body)
+
+  return table
+}
+
+function getCostTableBody(cost: Cost, factoryDiscount: FactoryDiscount) {
+  switch (factoryDiscount) {
+    case 'none':
+      return getCostTableNoDiscount(cost)
+    case '15%':
+    case 'free motorisation':
+      return getCostTableDiscountApplied(cost, factoryDiscount)
+    default:
+      throw new Error(`discount: ${factoryDiscount} is not valid`)
+  }
+}
+
+function getCostTableDiscountApplied(cost: Cost, factoryDiscount: FactoryDiscount) {
+  const body: TableCell[][] = []
+
   const blindTotal = getCostTableRow('Blind Subtotal', cost.grossBlindTotal, cost.netBlindTotal)
+  body.push(blindTotal)
+
   const extraList = cost.extra
     .filter((e) => e.quantity > 0 && e.cost > 0)
     .map((e) => {
@@ -28,30 +51,62 @@ export function createCostTable(cost: Cost, factoryDiscount: FactoryDiscount) {
       return getCostTableRow(text, value, value)
     })
 
-  table.table.body.push(blindTotal)
-  if (extraList.length > 0) table.table.body.push(...extraList)
+  if (extraList.length > 0) body.push(...extraList)
 
-  if (factoryDiscount !== 'none') {
-    const discount = getCostTableRowDiscountName(factoryDiscount, cost)
-    table.table.body.push(discount)
-  }
+  const discount = getCostTableRowDiscountName(factoryDiscount, cost)
+  body.push(discount)
 
   const gst = getCostTableRow('GST', cost.grossGst, cost.netGst)
-  table.table.body.push(gst)
+  body.push(gst)
 
   const line: TableCell[] = Array.from({ length: 3 }, () => ({
     text: '',
     border: [false, false, false, true]
   }))
 
-  table.table.body.push(line)
+  body.push(line)
 
-  table.table.body.push([{}, {}, {}])
+  body.push([{}, {}, {}])
 
   const total = getCostTableRow('Total (Inc. GST)', cost.grossTotal, cost.netTotal, true)
-  table.table.body.push(total)
+  body.push(total)
 
-  return table
+  return body
+}
+
+function getCostTableNoDiscount(cost: Cost) {
+  const body: TableCell[][] = []
+
+  const blindTotal = getCostTableRow('Blind Subtotal', '', cost.grossBlindTotal)
+  body.push(blindTotal)
+
+  const extraList = cost.extra
+    .filter((e) => e.quantity > 0 && e.cost > 0)
+    .map((e) => {
+      const { cost, name, quantity } = e
+      const text = `${quantity} x ${name}`
+      const value = cost * quantity
+      return getCostTableRow(text, value, value)
+    })
+
+  if (extraList.length > 0) body.push(...extraList)
+
+  const gst = getCostTableRow('GST', '', cost.grossGst)
+  body.push(gst)
+
+  const line: TableCell[] = Array.from({ length: 3 }, () => ({
+    text: '',
+    border: [false, false, false, true]
+  }))
+
+  body.push(line)
+
+  body.push([{}, {}, {}])
+
+  const total = getCostTableRow('Total (Inc. GST)', '', cost.grossTotal, true)
+  body.push(total)
+
+  return body
 }
 
 function getCostTableRow(

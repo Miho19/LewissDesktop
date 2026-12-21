@@ -4,6 +4,51 @@ import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { Content } from 'pdfmake'
 import { ContentTable, TableCell } from 'pdfmake/interfaces'
 
+export function createBlindInformationTable(
+  windowTableEntryList: WindowTableEntry[],
+  factoryDiscount: FactoryDiscount
+): ContentTable {
+  const tableEntryList = windowTableEntryList.map((w) => w.tableEntry)
+
+  const tableHeaderArray: Content[] = generateTableHeader(tableEntryList[0], factoryDiscount)
+
+  const widthArray = createWidthArray(tableEntryList[0], factoryDiscount)
+
+  const table: ContentTable = {
+    table: {
+      headerRows: 1,
+      dontBreakRows: true,
+      keepWithHeaderRows: 1,
+      widths: widthArray,
+      body: [tableHeaderArray]
+    },
+    layout: {
+      paddingBottom: () => {
+        return 5
+      },
+
+      paddingTop: () => {
+        return 5
+      },
+
+      hLineWidth: () => {
+        return 1
+      },
+
+      vLineWidth: () => {
+        return 1
+      }
+    },
+    marginBottom: 14
+  }
+
+  const tableEntries = createBlindTableTextData(tableEntryList, factoryDiscount)
+
+  table.table.body.push(...tableEntries)
+
+  return table
+}
+
 function capString(str: string) {
   const columnSplitCapitalised = str.split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1))
   return columnSplitCapitalised.join(' ')
@@ -35,50 +80,6 @@ function generateTableHeader(tableEntry: TableEntry) {
   return tableHeaderArray
 }
 
-export function createBlindInformationTable(
-  windowTableEntryList: WindowTableEntry[]
-): ContentTable {
-  const tableEntryList = windowTableEntryList.map((w) => w.tableEntry)
-
-  const tableHeaderArray: Content[] = generateTableHeader(tableEntryList[0])
-
-  const widthArray = createWidthArray(tableEntryList[0])
-
-  const table: ContentTable = {
-    table: {
-      headerRows: 1,
-      dontBreakRows: true,
-      keepWithHeaderRows: 1,
-      widths: widthArray,
-      body: [tableHeaderArray]
-    },
-    layout: {
-      paddingBottom: () => {
-        return 5
-      },
-
-      paddingTop: () => {
-        return 5
-      },
-
-      hLineWidth: () => {
-        return 1
-      },
-
-      vLineWidth: () => {
-        return 1
-      }
-    },
-    marginBottom: 14
-  }
-
-  const tableEntries = createBlindTableTextData(tableEntryList)
-
-  table.table.body.push(...tableEntries)
-
-  return table
-}
-
 function createWidthArray(tableEntry: TableEntry) {
   return Object.keys(tableEntry)
     .map((key) => {
@@ -93,16 +94,14 @@ function createWidthArray(tableEntry: TableEntry) {
     .filter((k) => typeof k !== 'undefined')
 }
 
+// want to make net price bold, need to change this to get key + value
 function createBlindTableTextData(tableEntryList: TableEntry[]): TableCell[][] {
   const entries: TableCell[][] = tableEntryList.map((entry) => {
     const output = Object.values(entry)
       .map((value) => {
         if (typeof value === 'object') return undefined
 
-        if (typeof value === 'undefined') {
-          console.log(value)
-          return undefined
-        }
+        if (typeof value === 'undefined') return undefined
 
         const adjustedValue = getAdjustedValue(value)
 
