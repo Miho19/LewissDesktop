@@ -1,11 +1,8 @@
+import { createBlindInformationTable } from '@main/worksheetPDF/createBlindInformationTable'
 import { createWindowWareHeaderAsync, getKineticsTitle } from '@main/worksheetPDF/kinetics'
 import { createLewissHeaderAsync, getLewissTitle } from '@main/worksheetPDF/lewiss'
 import { createSantaFeOrderLogoAsync, getSantaFeTitle } from '@main/worksheetPDF/santaFe'
-import {
-  createCostTotalColumn,
-  createCustomerInformationColumn,
-  createTable
-} from '@main/worksheetPDF/shared'
+import { createCostTotalColumn, createCustomerInformationColumn } from '@main/worksheetPDF/shared'
 import { Blind } from '@shared/types/blind/blind.types'
 import { GetLogoHeaderFn, GetPDFTitleFn } from '@shared/types/pdf.types'
 import { Worksheet } from '@shared/types/worksheet/Worksheet.types'
@@ -42,9 +39,7 @@ export async function createContentAsync(worksheet: Worksheet) {
   const customerInformationColumn = createCustomerInformationColumn(customer)
   content.push(customerInformationColumn)
 
-  const tableEntryList = windowTableEntryList.map((w) => w.tableEntry)
-
-  const blindInformation = createTable(tableEntryList)
+  const blindInformation = createBlindInformationTable(windowTableEntryList)
   content.push(blindInformation)
 
   const costTotal = createCostTotalColumn(

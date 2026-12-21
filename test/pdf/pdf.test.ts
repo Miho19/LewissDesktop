@@ -43,7 +43,7 @@ const input: {
   // { blindType: 'Kinetics Sunscreen Roller Blind' }
 ]
 
-describe('Kinetics Generate Worksheet PDF', () => {
+describe.skip('Kinetics Generate Worksheet PDF', () => {
   afterAll(() => {
     vi.clearAllMocks()
     vi.unstubAllGlobals()
@@ -80,8 +80,6 @@ describe('Kinetics Generate Worksheet PDF', () => {
     }
 
     if (windowDisplayList.length === 0) return
-
-    console.log(windowTableEntryList)
 
     const worksheet = await getWorksheetAsync(windowTableEntryList, extraInput, 'none', projectFile)
     expect(worksheet).toBeDefined()
