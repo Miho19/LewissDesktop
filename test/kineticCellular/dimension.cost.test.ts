@@ -34,49 +34,49 @@ const dimensionInput: {
     width: 1200,
     height: 900,
     fabricName: 'Translucent',
-    discount: '20%',
+    discount: '15%',
     expected: 387.11
   },
   {
     width: 1986,
     height: 988,
     fabricName: 'Translucent',
-    discount: '20%',
+    discount: '15%',
     expected: 613.03
   },
   {
     width: 240,
     height: 900,
     fabricName: 'Translucent',
-    discount: '20%',
+    discount: '15%',
     expected: 196.86
   },
   {
     width: 300,
     height: 3600,
     fabricName: 'Translucent',
-    discount: '20%',
+    discount: '15%',
     expected: 422.78
   },
   {
     width: 3499,
     height: 1999,
     fabricName: 'Translucent',
-    discount: '20%',
+    discount: '15%',
     expected: 1769.08
   },
   {
     width: 1200,
     height: 900,
     fabricName: 'Blockout',
-    discount: '20%',
+    discount: '15%',
     expected: 445.18
   },
   {
     width: 240,
     height: 240,
     fabricName: 'Translucent',
-    discount: '20%',
+    discount: '15%',
     expected: 161.19
   }
 ]

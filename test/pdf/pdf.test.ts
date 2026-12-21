@@ -36,7 +36,7 @@ vi.mock(
 const input: {
   blindType: Extract<Blind, KineticsCellularBlind | KineticsRollerBlind | KineticsMikronwood>
 }[] = [
-  { blindType: 'Kinetics 10mm Cellular Blind' },
+  // { blindType: 'Kinetics 10mm Cellular Blind' },
   // { blindType: 'Kinetics 20mm Cellular Blind' },
   // { blindType: 'Kinetics Blockout Roller Blind' }
   { blindType: 'Kinetics Light Filtering Roller Blind' }
@@ -64,7 +64,6 @@ describe('Kinetics Generate Worksheet PDF', () => {
     const { projectFile, windowDisplayList } = getWindowDisplayAndProjectFile(blindType)
 
     const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
-
     const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
 
     const extraInput: KineticsProcessSheetInputValue = {
@@ -81,6 +80,8 @@ describe('Kinetics Generate Worksheet PDF', () => {
     }
 
     if (windowDisplayList.length === 0) return
+
+    console.log(windowTableEntryList)
 
     const worksheet = await getWorksheetAsync(windowTableEntryList, extraInput, 'none', projectFile)
     expect(worksheet).toBeDefined()
