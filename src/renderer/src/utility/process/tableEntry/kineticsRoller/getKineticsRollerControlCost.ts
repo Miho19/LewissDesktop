@@ -60,8 +60,6 @@ export function getKineticsRollerControlCost(
 
   if (kineticsRollerIsChain(control)) {
     const controlCost = getChainCost(control, pricingSchedule)
-    if (typeof controlCost === 'undefined')
-      throw new Error(`failed to retrieve chain cost: ${control}`)
     return {
       cost: controlCost,
       netPrice: controlCost * getFactoryDiscountPercentage(factoryDiscount)
@@ -73,12 +71,17 @@ export function getKineticsRollerControlCost(
     throw new Error(`failed to retrieve motor cost: ${control}`)
 
   const motorCost = motorCostObject.cost * WHOLESALE_RATE_MOTOR
-  const netPrice = getMotorNetPrice(control, motorCost, factoryDiscount)
+  const netPrice = getMotorNetPrice(control, motorCost, factoryDiscount, pricingSchedule)
 
   return { cost: motorCost, netPrice }
 }
 
-function getMotorNetPrice(control: string, motorCost: number, factoryDiscount: FactoryDiscount) {
+function getMotorNetPrice(
+  control: string,
+  motorCost: number,
+  factoryDiscount: FactoryDiscount,
+  pricingSchedule: KineticsRollerPricingSchedule
+) {
   if (factoryDiscount !== 'free motorisation') return motorCost
 
   const splitMotor = kineticsRollerDestructureControlString(control)
@@ -90,7 +93,28 @@ function getMotorNetPrice(control: string, motorCost: number, factoryDiscount: F
 
   if (typeQuery.includes('internal')) return FREE_MOTORISATION_NET_PRICE
 
-  return motorCost
+  if (!typeQuery.includes('external')) return motorCost // handles hardwired which does not have a discount
+
+  const controlArray = pricingSchedule.control
+
+  const smallMotor = controlArray.find(
+    (c) =>
+      c.name.localeCompare('lithium-ion battery motor small', undefined, {
+        sensitivity: 'base'
+      }) === 0
+  )
+
+  if (typeof smallMotor === 'undefined')
+    throw new Error(`unable to retrieve lithium-ion battery motor small cost object`)
+
+  const batteryPack = controlArray.find(
+    (c) => c.name.localeCompare('external battery pack', undefined, { sensitivity: 'base' }) === 0
+  )
+
+  if (typeof batteryPack === 'undefined')
+    throw new Error(`unable to retrieve external battery pack cost object`)
+
+  return FREE_MOTORISATION_NET_PRICE + batteryPack.cost * WHOLESALE_RATE_MOTOR
 }
 
 // magic values currently
@@ -112,37 +136,36 @@ export function kineticsRollerIsChain(control: string) {
 
 function getChainCost(control: string, pricingSchedule: KineticsRollerPricingSchedule) {
   const splitChain = kineticsRollerDestructureControlString(control)
-  if (typeof splitChain === 'undefined') return undefined
 
   const { colour, length } = splitChain
-  if (!isControlLengthValid(length)) return undefined
+  if (!isControlLengthValid(length)) throw new Error(`length: ${length} invalid chain length`)
 
-  const baseCost = pricingSchedule.control.chain.cost
+  const baseCost = pricingSchedule.control.find(
+    (c) => c.name.localeCompare('chain', undefined, { sensitivity: 'base' }) === 0
+  )
 
-  const surchargeColours = pricingSchedule.control.chain.colours
+  if (typeof baseCost === 'undefined') throw new Error(`unable to find chain cost object`)
+
+  const surchargeColours = pricingSchedule.chainColour
   const foundColour = surchargeColours.find(
     (c) => c.name.localeCompare(colour, undefined, { sensitivity: 'base' }) === 0
   )
-  if (typeof foundColour === 'undefined') return baseCost * WHOLESALE_RATE_MAIN
+  if (typeof foundColour === 'undefined') return baseCost.cost * WHOLESALE_RATE_MAIN
 
   const lengthParsed = parseInt(length)
 
   const surcharge = foundColour.cost * (lengthParsed / 1000)
 
-  return (surcharge + baseCost) * WHOLESALE_RATE_MAIN
+  return (surcharge + baseCost.cost) * WHOLESALE_RATE_MAIN
 }
 
-export function kineticsRollerDestructureControlString(control: string):
-  | {
-      type: string
-      colour: string
-      length: string
-    }
-  | undefined {
+export function kineticsRollerDestructureControlString(control: string): {
+  type: string
+  colour: string
+  length: string
+} {
   const split = control.split('/').map((s) => s.trim())
-  if (split.length !== 3) {
-    return undefined
-  }
+  if (split.length !== 3) throw new Error(`control: ${control} must split into three components`)
   return { type: split[0], colour: split[1], length: split[2] }
 }
 
@@ -151,19 +174,17 @@ export function getKineticsRollerMotorisationCostObject(
   pricingSchedule: KineticsRollerPricingSchedule
 ) {
   const splitMotor = kineticsRollerDestructureControlString(control)
-  if (typeof splitMotor === 'undefined') return undefined
 
   const { type } = splitMotor
 
-  const foundMotor = Object.entries(pricingSchedule.control).find(
-    ([_, value]) => value.name.localeCompare(type, undefined, { sensitivity: 'base' }) === 0
+  const motorObject = pricingSchedule.control.find(
+    (c) => c.name.localeCompare(type, undefined, { sensitivity: 'base' }) === 0
   )
 
-  if (typeof foundMotor === 'undefined') return undefined
+  if (typeof motorObject === 'undefined')
+    throw new Error(`type: ${type} unable to retrieve from pricing schedule`)
 
-  const [_, motor] = foundMotor
-
-  return motor
+  return motorObject
 }
 
 export function getKineticsRollerControl(

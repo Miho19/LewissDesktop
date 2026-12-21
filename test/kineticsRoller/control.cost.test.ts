@@ -2,18 +2,15 @@ import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsRollerControlCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
 import {
+  FREE_MOTORISATION_NET_PRICE,
   getFactoryDiscountPercentage,
   WHOLESALE_RATE_MAIN,
   WHOLESALE_RATE_MOTOR
 } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
-// Lithium-ion Internal
-// (103171 or 103200)
+// need to add net price test
 
-// Chain FastRise - White - 750mm
-
-// add in test cases for surcharge colours
 const controlInput: {
   control: string
   length: string
@@ -23,13 +20,13 @@ const controlInput: {
   {
     control: 'Chain FastRise / White',
     length: '1000',
-    expected: 21,
+    expected: 21 * WHOLESALE_RATE_MAIN,
     discount: 'none'
   },
   {
     control: 'Chain FastRise / White',
     length: '2000',
-    expected: 21,
+    expected: 21 * WHOLESALE_RATE_MAIN,
     discount: 'none'
   },
   {
@@ -90,20 +87,20 @@ const controlInput: {
   {
     control: 'Lithium-ion Internal / white',
     length: '1000',
-    expected: 170,
+    expected: 170 * WHOLESALE_RATE_MOTOR,
     discount: 'none'
   },
   {
     control: 'Lithium-ion Internal / white',
     length: '',
-    expected: 170,
+    expected: 170 * WHOLESALE_RATE_MOTOR,
     discount: 'none'
   },
 
   {
     control: 'Lithium-ion Internal / white',
     length: '  ',
-    expected: 170,
+    expected: 170 * WHOLESALE_RATE_MOTOR,
     discount: 'none'
   },
 
@@ -112,34 +109,48 @@ const controlInput: {
   {
     control: 'Lithium-ion External / white',
     length: '1000',
-    expected: 259,
+    expected: 259 * WHOLESALE_RATE_MOTOR,
     discount: 'none'
   },
   {
     control: 'Lithium-ion External / white',
     length: '',
-    expected: 259,
+    expected: 259 * WHOLESALE_RATE_MOTOR,
     discount: 'none'
   },
 
   {
     control: 'Lithium-ion External / white',
     length: '  ',
-    expected: 259,
+    expected: 259 * WHOLESALE_RATE_MOTOR,
     discount: 'none'
+  },
+
+  {
+    control: 'Lithium-ion External / white',
+    length: '  ',
+    expected: 259 * WHOLESALE_RATE_MOTOR,
+    discount: 'free motorisation'
+  },
+
+  {
+    control: 'Lithium-ion Internal / white',
+    length: '  ',
+    expected: 170 * WHOLESALE_RATE_MOTOR,
+    discount: 'free motorisation'
   },
 
   {
     control: 'Hardwired Smart Home / white',
     length: '1000',
-    expected: 202,
+    expected: 202 * WHOLESALE_RATE_MOTOR,
     discount: 'none'
   },
 
   {
     control: 'Hardwired WiFi Remote Control / white',
     length: '1000',
-    expected: 202,
+    expected: 202 * WHOLESALE_RATE_MOTOR,
     discount: 'none'
   }
 ]
@@ -150,24 +161,25 @@ describe('getKineticsRollerControlCost', () => {
   it.each(controlInput)(
     'given the control: $control with length: $length at discount $discount should return $expected',
     ({ control, length, discount, expected }) => {
-      const factoryDiscount = getFactoryDiscountPercentage(discount)
       const controlString = `${control} / ${length}`
 
       if (typeof expected === 'undefined') {
-        expect(() => getKineticsRollerControlCost(controlString, 'none', pricingSchedule)).toThrow()
+        expect(() =>
+          getKineticsRollerControlCost(controlString, discount, pricingSchedule)
+        ).toThrow()
         return
       }
 
-      const result = getKineticsRollerControlCost(controlString, 'none', pricingSchedule)
+      const result = getKineticsRollerControlCost(controlString, discount, pricingSchedule)
 
       if (control.toLocaleLowerCase().includes('chain')) {
-        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
-        expect(result?.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
+        expect(result.cost).toBeCloseTo(expected)
+        expect(result.netPrice).toBeCloseTo(expected)
 
         return
       }
 
-      expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MOTOR)
+      expect(result.cost).toBeCloseTo(expected)
     }
   )
 })

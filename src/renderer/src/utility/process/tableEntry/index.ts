@@ -18,7 +18,7 @@ import { getCurtainTableEntryAsync } from '@/utility/process/tableEntry/curtain/
 
 export const WHOLESALE_RATE_MAIN = 1.0 - 0.57
 export const WHOLESALE_RATE_MOTOR = 1.0 - 0.5
-export const FREE_MOTORISATION_NET_PRICE = 35
+export const FREE_MOTORISATION_NET_PRICE = 35.0
 
 const getTableEntryFunctionMap: Readonly<Record<Blind, CreateTableEntryFn>> = Object.freeze({
   'Kinetics Blockout Roller Blind': getKineticsRollerTableEntryAsync,
