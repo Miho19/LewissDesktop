@@ -1,11 +1,9 @@
 import { capitalise } from '@/utility/general/capitalise'
-import {
-  getKineticsMikronwoodButtingString,
-  getKineticsMikronwoodControl,
-  getKineticsMikronwoodCostAsync,
-  getKineticsMikronwoodFascia,
-  getKineticsMikronwoodHoldDownBracket
-} from '@/utility/process/tableEntry/kineticsMikronwood'
+import { getKineticsMikronwoodControl } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodControlCost'
+import { getKineticsMikronwoodCostAsync } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodCost'
+import { getKineticsMikronwoodFascia } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodFasciaCost'
+import { getKineticsMikronwoodHoldDownBracket } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodHoldDownBracketCost'
+import { getKineticsMikronwoodButtingString } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodTableEntry'
 import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
@@ -54,6 +52,8 @@ export async function getKineticsMikronwoodWindowTableEntryListAsync(
     throw windowTableEntryThrowError(blindType, 'Incorrect blind count')
 
   const leftButtingString = getKineticsMikronwoodButtingString(blindCountString, index, 'LHS')
+
+  // add butting here then we price at 2.1 factor of dimension only?
 
   const leftBlindCost = await getKineticsMikronwoodCostAsync(
     blindType,
