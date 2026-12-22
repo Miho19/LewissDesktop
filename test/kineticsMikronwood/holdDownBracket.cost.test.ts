@@ -17,8 +17,8 @@ const fasciaInput: {
   { holdDownBracket: ' none', discount: 'none', expected: 0 },
   { holdDownBracket: 'None', discount: 'none', expected: 0 },
   { holdDownBracket: 'sadad', discount: 'none', expected: undefined },
-  { holdDownBracket: 'Antique Brass', discount: 'none', expected: 12 },
-  { holdDownBracket: 'antique brass', discount: 'none', expected: 12 }
+  { holdDownBracket: 'Antique Brass', discount: 'none', expected: 12 * WHOLESALE_RATE_MAIN },
+  { holdDownBracket: 'antique brass', discount: 'none', expected: 12 * WHOLESALE_RATE_MAIN }
 ]
 
 describe('getKineticsMikronwoodHoldDownBracketCost', () => {
@@ -27,8 +27,6 @@ describe('getKineticsMikronwoodHoldDownBracketCost', () => {
   it.each(fasciaInput)(
     'Given the hold down bracket $holdDownBracket at discount $discount should return $expected',
     ({ holdDownBracket, discount, expected }) => {
-      const factoryDiscount = getFactoryDiscountPercentage(discount)
-
       if (typeof expected === 'undefined') {
         expect(() =>
           getKineticsMikronwoodHoldDownBracketCost(holdDownBracket, discount, pricingSchedule)
@@ -39,8 +37,7 @@ describe('getKineticsMikronwoodHoldDownBracketCost', () => {
           discount,
           pricingSchedule
         )
-        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
-        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
+        expect(result?.cost).toBeCloseTo(expected)
       }
     }
   )

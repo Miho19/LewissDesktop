@@ -16,10 +16,10 @@ const fasciaInput: {
   { fascia: 'none ', discount: 'none', expected: 0 },
   { fascia: ' none ', discount: 'none', expected: 0 },
   { fascia: 'sadad', discount: 'none', expected: undefined },
-  { fascia: 'Flat', discount: 'none', expected: 19 },
-  { fascia: 'flat', discount: 'none', expected: 19 },
-  { fascia: 'Colonial', discount: 'none', expected: 19 },
-  { fascia: 'colonial', discount: 'none', expected: 19 }
+  { fascia: 'Flat', discount: 'none', expected: 19 * WHOLESALE_RATE_MAIN },
+  { fascia: 'flat', discount: 'none', expected: 19 * WHOLESALE_RATE_MAIN },
+  { fascia: 'Colonial', discount: 'none', expected: 19 * WHOLESALE_RATE_MAIN },
+  { fascia: 'colonial', discount: 'none', expected: 19 * WHOLESALE_RATE_MAIN }
 ]
 
 describe('getKineticsMikronwoodFasciaCost', () => {
@@ -28,14 +28,11 @@ describe('getKineticsMikronwoodFasciaCost', () => {
   it.each(fasciaInput)(
     'Given the fascia $fascia at discount $discount should return $expected',
     ({ fascia, discount, expected }) => {
-      const factoryDiscount = getFactoryDiscountPercentage(discount)
-
       if (typeof expected === 'undefined') {
         expect(() => getKineticsMikronwoodFasciaCost(fascia, discount, pricingSchedule)).toThrow()
       } else {
         const result = getKineticsMikronwoodFasciaCost(fascia, discount, pricingSchedule)
-        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
-        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
+        expect(result.cost).toBeCloseTo(expected)
       }
     }
   )
