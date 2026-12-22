@@ -1,4 +1,4 @@
-import { windowTableEntryDefaultUpdate } from '@/components/windowTable/utility/updateData'
+import { windowTableEntryDefaultUpdate } from '@/components/windowTable/utility/updateData/updateWindowTableEntryData'
 import { kineticsDestructureControlString } from '@/utility/process/tableEntry/shared/kinetics'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 

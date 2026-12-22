@@ -7,9 +7,9 @@ import {
 } from '../utility'
 import { Blind } from '@shared/types/blind/blind.types'
 import { getTableEntryListAsync } from '@renderer/utility/process/tableEntry'
-import { getLewissAluminiumExtraListAsync } from '@/utility/process/worksheet/cost'
 import { VenetianProcessInputValue } from '@shared/types/process/SubmitSheet.types'
 import { VenetianBlind } from '@shared/types/blind/venetian.types'
+import { getLewissAluminiumExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissAluminiumExtraList'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',

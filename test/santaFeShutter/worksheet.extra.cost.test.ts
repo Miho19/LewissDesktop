@@ -7,8 +7,8 @@ import {
 } from '../utility'
 import { Blind } from '@shared/types/blind/blind.types'
 import { getTableEntryListAsync } from '@/utility/process/tableEntry'
-import { getSantaFeShutterExtraListAsync } from '@/utility/process/worksheet/cost'
 import { SantaFeShutterProcessInputValue } from '@shared/types/process/SubmitSheet.types'
+import { getSantaFeShutterExtraListAsync } from '@/utility/process/worksheet/cost/santaFe/getSantaFeShutterExtraList'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',

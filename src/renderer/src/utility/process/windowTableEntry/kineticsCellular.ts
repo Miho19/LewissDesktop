@@ -1,13 +1,11 @@
-// its a table entry + blindType --> meant to enable expansion in future if needed
-
 import { capitalise } from '@/utility/general/capitalise'
+import { getKineticsCellularControl } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularControlCost'
+import { getKineticsCellularCost } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularCost'
 import {
   getKineticsCellularButtingString,
   getKineticsCellularCombSize,
-  getKineticsCellularControl,
-  getKineticsCellularCost,
   getKineticsCellularSideChannelColour
-} from '@/utility/process/tableEntry/kineticsCellular'
+} from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularTableEntry'
 import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'

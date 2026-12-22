@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { getKineticsCellularDimensionCost } from '@renderer/utility/process/tableEntry/kineticsCellular'
 import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import { getKineticsCellularDimensionCost } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularDimensionCost'
 
 const dimensionInput: {
   width: number

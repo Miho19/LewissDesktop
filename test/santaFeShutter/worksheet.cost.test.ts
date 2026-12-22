@@ -6,10 +6,10 @@ import {
   getWindowDisplayAndProjectFile,
   tableEntryListMapToWindowTableEntryList
 } from '../utility'
-import { getWorksheetCostAsync } from '@renderer/utility/process/worksheet/cost'
 import { getTableEntryListAsync } from '@renderer/utility/process/tableEntry'
 import { SantaFeShutterProcessInputValue } from '@shared/types/process/SubmitSheet.types'
 import { SantaFeShutterBlind } from '@shared/types/blind/santaFe.types'
+import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost/getWorksheetCost'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',

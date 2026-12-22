@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { getKineticsCellularSideChannelCost } from '@renderer/utility/process/tableEntry/kineticsCellular'
 import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import { getKineticsCellularSideChannelCost } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularSideChannelCost'
 
 const sideChannelInput: {
   height: number

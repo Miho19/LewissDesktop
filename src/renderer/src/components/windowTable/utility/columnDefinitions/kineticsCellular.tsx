@@ -5,13 +5,13 @@ import { isKineticsCellularTableEntry } from '@shared/types/tableEntry/kineticsC
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { createColumnHelper } from '@tanstack/react-table'
 import SelectValueCell from '@/components/windowTable/utility/columnDefinitions/SelectValueCell'
-import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions'
-import { KineticsCellularControlOption } from '@/utility/process/tableEntry/kineticsCellular'
+import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions/windowTableColumnDef'
 import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import {
   KineticsControlLength,
   kineticsDestructureControlString
 } from '@/utility/process/tableEntry/shared/kinetics'
+import { KineticsCellularControlOption } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularControlCost'
 
 const columnHelper = createColumnHelper<WindowFormTableFeatures, WindowTableEntry>()
 

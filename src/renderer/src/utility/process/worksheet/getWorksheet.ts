@@ -1,6 +1,6 @@
 import { preProcessAsync } from '@/utility/process/tableEntry/shared/preProcess'
 import { getWindowTableEntryNetPriceAsync } from '@/utility/process/windowTableEntry/getWindowTableEntryNetPrice'
-import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost'
+import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost/getWorksheetCost'
 import { getWorksheetReference } from '@/utility/process/worksheet/getInstallWorksheet'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { ProcessFile } from '@shared/types/process/Process.types'

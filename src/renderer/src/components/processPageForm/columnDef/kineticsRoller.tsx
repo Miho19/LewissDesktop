@@ -6,7 +6,7 @@ import {
   getKineticsRollerBracketSelectItemList,
   getKineticsRollerGetBottomRailSelectItemList,
   getSelectItemList
-} from '@/components/windowTable/utility/columnDefinitions'
+} from '@/components/windowTable/utility/columnDefinitions/windowTableColumnDef'
 
 import {
   KineticsRollerControlOption,

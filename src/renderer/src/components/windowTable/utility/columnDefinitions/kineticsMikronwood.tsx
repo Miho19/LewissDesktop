@@ -1,4 +1,4 @@
-import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions'
+import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions/windowTableColumnDef'
 import { windowTableColumnBase } from '@/components/windowTable/utility/columnDefinitions/defaultDefinition'
 import EditableCell from '@/components/windowTable/utility/columnDefinitions/EditableCell'
 import SelectValueCell from '@/components/windowTable/utility/columnDefinitions/SelectValueCell'

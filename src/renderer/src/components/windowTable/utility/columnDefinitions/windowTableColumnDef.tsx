@@ -12,12 +12,6 @@ import { SantaFeShutterWindowTableColumnDefinition } from '@/components/windowTa
 import { capitalise } from '@/utility/general/capitalise'
 import { SelectItem } from '@/components/ui/select'
 
-export * from './kineticsCellular'
-export * from './kineticsRoller'
-export * from './kineticsMikronwood'
-export * from './santaFeShutter'
-export * from './venetian'
-
 export function getWindowFormTableColumnDefinition(blindType: Blind) {
   switch (blindType) {
     case 'Kinetics 10mm Cellular Blind':

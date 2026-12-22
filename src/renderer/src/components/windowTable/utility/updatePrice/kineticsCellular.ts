@@ -1,4 +1,4 @@
-import { getKineticsCellularCost } from '@/utility/process/tableEntry/kineticsCellular'
+import { getKineticsCellularCost } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularCost'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { isKineticsCellularTableEntry } from '@shared/types/tableEntry/kineticsCellular.types'

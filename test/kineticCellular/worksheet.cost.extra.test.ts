@@ -8,7 +8,7 @@ import {
 import { Blind } from '@shared/types/blind/blind.types'
 import { getTableEntryListAsync } from '@renderer/utility/process/tableEntry'
 import { KineticsProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
-import { getKineticsExtraListAsync } from '@/utility/process/worksheet/cost'
+import { getKineticsExtraListAsync } from '@/utility/process/worksheet/cost/kinetics/getKineticsExtraList'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',

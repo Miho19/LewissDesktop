@@ -1,5 +1,5 @@
 import { getStaffList } from '@/hook/useStaffList'
-import { getWorksheetExtraCostFunctionMap } from '@/utility/process/worksheet/cost'
+import { getWorksheetExtraCostFunctionMap } from '@/utility/process/worksheet/cost/getWorksheetCost'
 import { Blind } from '@shared/types/blind/blind.types'
 import { isProcessFile, ProcessFile } from '@shared/types/process/Process.types'
 import { ProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
@@ -154,29 +154,3 @@ function getPersonalCustomerInformation(file: ProjectFile | ProcessFile) {
 
   throw new Error('Invalid file format')
 }
-
-//   const {
-//     customerName,
-//     customerNumber,
-//     invoiceNumber,
-//     salesConsultant,
-//     factoryInstructions,
-//     installInstructions
-//   } = processSheetInputValue
-
-//   const customer: Customer = {
-//     customerName,
-//     reference: getReference(customerNumber, invoiceNumber),
-//     salesConsultant
-//   }
-
-//   const worksheet: Worksheet = {
-//     blindType,
-//     customer,
-//     worksheetCost,
-//     windowTableEntryList: windowTableEntryList,
-//     factoryInstructions,
-//     installInstructions
-//   }
-
-//   return worksheet
