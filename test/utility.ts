@@ -23,7 +23,7 @@ import kineticsMikronwoodProcessFile from './fixtures/processFileMikronwood.json
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
-import { getTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+import { getProjectFileTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 
 export function getWindowDisplayAndProjectFile(blindType: Blind) {
   const projectFile = getExampleProjectFile()
@@ -134,7 +134,7 @@ export async function getWindowTableEntryListFromProjectFile(blindType: Blind, f
 
   const output: WindowTableEntry[] = []
 
-  await getTableEntryListAsync(
+  await getProjectFileTableEntryListAsync(
     blindType,
     windowDisplayList,
     file,

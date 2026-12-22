@@ -7,6 +7,7 @@ import { updateWindowTableEntryCost } from '@/components/windowTable/utility/upd
 import WindowFormTableFooter from '@/components/windowTable/WindowFormTableFooter'
 import WindowTable from '@/components/windowTable/WindowTable'
 import { getProjectFileTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
@@ -138,23 +139,21 @@ async function getWindowTableEntryList(
 
   const entries: WindowTableEntry[] = []
 
-  function createWindowTableEntry(
-    blindType: Blind,
-    tableEntry: TableEntry,
-    roomId: string,
-    windowId: string
-  ) {
-    const newEntry: WindowTableEntry = {
-      blindType,
-      roomId: roomId,
-      windowId: windowId,
-      tableEntry
+  await getProjectFileTableEntryListAsync(
+    blindType,
+    windowDisplayList,
+    file,
+    (blindType: Blind, tableEntry: TableEntry, roomId: string, windowId: string) => {
+      const newEntry: WindowTableEntry = {
+        blindType,
+        roomId: roomId,
+        windowId: windowId,
+        tableEntry
+      }
+
+      entries.push(newEntry)
     }
-
-    entries.push(newEntry)
-  }
-
-  await getTableEntryListAsync(blindType, windowDisplayList, file, createWindowTableEntry)
+  )
 
   return entries
 }
