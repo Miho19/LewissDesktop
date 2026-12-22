@@ -4,7 +4,7 @@ import { ProjectFile } from '@shared/types/Project.types'
 import { getWindowDisplayList } from '@/utility/process/windowDisplay/getWindowDisplayList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { getExamplePricingSchedule, getExampleAccessorySchedule } from '../utility'
-import { getTableEntryListAsync } from '@/utility/process/tableEntry'
+import { getTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { isKineticsRollerTableEntryList } from '@shared/types/tableEntry/kineticsRoller.types'
 
 // for this specfic file

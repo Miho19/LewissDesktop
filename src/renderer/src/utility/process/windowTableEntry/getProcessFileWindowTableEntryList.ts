@@ -312,15 +312,6 @@ const createFnMap: Record<Blind, CreateWindowTableEntryListFn> = {
   }
 }
 
-export function windowTableEntryThrowError(blindType: Blind, errorMessage: string) {
-  const error: Error = {
-    name: blindType,
-    message: errorMessage
-  }
-
-  throw error
-}
-
 function getWindowFromProcessFile(cover: Cover, file: ProcessFile) {
   const { windowId } = cover
   if (typeof windowId === 'undefined') throw new Error(`Cover is missing window id`)

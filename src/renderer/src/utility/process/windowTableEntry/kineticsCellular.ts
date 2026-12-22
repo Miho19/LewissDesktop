@@ -7,7 +7,7 @@ import {
   getKineticsCellularSideChannelColour
 } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularTableEntry'
 import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
-import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
+import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/windowTableEntryThrowError'
 import { Blind } from '@shared/types/blind/blind.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'

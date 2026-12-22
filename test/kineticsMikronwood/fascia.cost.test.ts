@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { getKineticsMikronwoodFasciaCost } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodFasciaCost'
 

@@ -1,5 +1,8 @@
 import { capitalise } from '@/utility/general/capitalise'
-import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import {
+  getFactoryDiscountPercentage,
+  WHOLESALE_RATE_MAIN
+} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import {
   isKineticsRollerPricingSchedule,
   KineticsRollerPricingSchedule

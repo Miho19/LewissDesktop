@@ -5,7 +5,7 @@ import { getKineticsMikronwoodFascia } from '@/utility/process/tableEntry/kineti
 import { getKineticsMikronwoodHoldDownBracket } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodHoldDownBracketCost'
 import { getKineticsMikronwoodButtingString } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodTableEntry'
 import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
-import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
+import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/windowTableEntryThrowError'
 import { Blind } from '@shared/types/blind/blind.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'

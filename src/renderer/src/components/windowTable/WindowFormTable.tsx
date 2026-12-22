@@ -6,7 +6,7 @@ import { updateWindowTableEntryData } from '@/components/windowTable/utility/upd
 import { updateWindowTableEntryCost } from '@/components/windowTable/utility/updatePrice/updateWindowTableEntryCost'
 import WindowFormTableFooter from '@/components/windowTable/WindowFormTableFooter'
 import WindowTable from '@/components/windowTable/WindowTable'
-import { getTableEntryListAsync } from '@/utility/process/tableEntry'
+import { getProjectFileTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'

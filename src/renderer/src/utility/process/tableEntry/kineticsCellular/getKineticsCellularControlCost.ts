@@ -1,4 +1,7 @@
-import { FREE_MOTORISATION_NET_PRICE, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
+import {
+  FREE_MOTORISATION_NET_PRICE,
+  WHOLESALE_RATE_MOTOR
+} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { kineticsDestructureControlString } from '@/utility/process/tableEntry/shared/kinetics'
 import {
   isKineticsCellularPricingSchedule,

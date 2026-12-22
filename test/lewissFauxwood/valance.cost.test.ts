@@ -3,7 +3,7 @@ import { getExampleAccessorySchedule } from '../utility'
 
 import { Blind } from '@shared/types/blind/blind.types'
 import { getLewissFauxwoodValanceCost } from '@/utility/process/tableEntry/lewissFauxwood'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 
 type ValanceInput = {
   blindType: Blind

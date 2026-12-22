@@ -4,8 +4,6 @@ import type { CreateTableEntryFn, TableEntry } from '@shared/types/tableEntry/Ta
 import type { WindowDisplay } from '@shared/types/WindowDisplay.types'
 import { getRoom } from '../windowDisplay/getRoom'
 import { getWindow } from '../windowDisplay/getWindow'
-
-import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { getKineticsRollerTableEntryAsync } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerTableEntry'
 import { getKineticsCellularTableEntryAsync } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularTableEntry'
 import { getKineticsMikronwoodTableEntryAsync } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodTableEntry'
@@ -15,10 +13,6 @@ import { getLewissFauxwoodTableEntryAsync } from '@/utility/process/tableEntry/l
 import { getLewisPhoenixwoodTableEntryAsync } from '@/utility/process/tableEntry/lewissPhoenixwood/getLewissPhoenixwoodTableEntry'
 import { getRomanTableEntryAsync } from '@/utility/process/tableEntry/roman/getRomanTableEntry'
 import { getCurtainTableEntryAsync } from '@/utility/process/tableEntry/curtain/getCurtainTableEntry'
-
-export const WHOLESALE_RATE_MAIN = 1.0 - 0.57
-export const WHOLESALE_RATE_MOTOR = 1.0 - 0.5
-export const FREE_MOTORISATION_NET_PRICE = 35.0
 
 const getTableEntryFunctionMap: Readonly<Record<Blind, CreateTableEntryFn>> = Object.freeze({
   'Kinetics Blockout Roller Blind': getKineticsRollerTableEntryAsync,
@@ -50,7 +44,7 @@ const getTableEntryFunctionMap: Readonly<Record<Blind, CreateTableEntryFn>> = Ob
   'Interlined Curtain': getCurtainTableEntryAsync
 })
 
-export async function getTableEntryListAsync(
+export async function getProjectFileTableEntryListAsync(
   blindType: Blind,
   windowDisplayList: WindowDisplay[],
   file: ProjectFile,
@@ -100,17 +94,4 @@ function getCurrentTableEntryIndex(tableEntryList: TableEntry[]) {
   const currentMax = tableEntryList.reduce((max, curr) => (curr.index > max ? curr.index : max), -1)
   if (currentMax <= 0) return 1
   return currentMax + 1
-}
-
-export function getFactoryDiscountPercentage(factoryDiscount: FactoryDiscount) {
-  switch (factoryDiscount) {
-    case 'none':
-      return 1
-    case 'free motorisation':
-      return 1
-    case '15%':
-      return 1.0 - 0.15
-    default:
-      throw new Error(`discount: ${factoryDiscount} is not specified`)
-  }
 }

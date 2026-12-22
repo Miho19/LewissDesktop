@@ -1,4 +1,4 @@
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { AccessorySchedule } from '@shared/types/pricing/pricingSchedule.types'
 import {
   isLewissAccessorySchedule,

@@ -8,7 +8,10 @@ import {
   KineticsRollerConnectedBracketColourOption,
   KineticsRollerConnectedBracketOption
 } from '@shared/types/spec/kineticsRoller.types'
-import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import {
+  getFactoryDiscountPercentage,
+  WHOLESALE_RATE_MAIN
+} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 const bracketInput: {

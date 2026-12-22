@@ -5,7 +5,7 @@ import {
   FREE_MOTORISATION_NET_PRICE,
   WHOLESALE_RATE_MAIN,
   WHOLESALE_RATE_MOTOR
-} from '@/utility/process/tableEntry'
+} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 // need to add net price test

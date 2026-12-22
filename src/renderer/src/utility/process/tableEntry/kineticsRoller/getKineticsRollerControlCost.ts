@@ -3,7 +3,7 @@ import {
   getFactoryDiscountPercentage,
   WHOLESALE_RATE_MAIN,
   WHOLESALE_RATE_MOTOR
-} from '@/utility/process/tableEntry'
+} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { kineticsDestructureControlString } from '@/utility/process/tableEntry/shared/kinetics'
 import {
   isKineticsRollerPricingSchedule,

@@ -1,7 +1,7 @@
 import { isKineticsAccessorySchedule } from '@shared/types/pricing/kineticsAccessories.types'
 import { Extra } from '@shared/types/worksheet/Cost.types'
 import { retrieveAccessorySchedule } from '@renderer/utility/process/pricingSchedule/retrievePricingSchedule'
-import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
+import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import {

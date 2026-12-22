@@ -23,7 +23,7 @@ import kineticsMikronwoodProcessFile from './fixtures/processFileMikronwood.json
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
-import { getTableEntryListAsync } from '@/utility/process/tableEntry'
+import { getTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 
 export function getWindowDisplayAndProjectFile(blindType: Blind) {
   const projectFile = getExampleProjectFile()

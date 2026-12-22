@@ -3,7 +3,7 @@ import { getExamplePricingSchedule } from '../utility'
 
 import { Blind } from '@shared/types/blind/blind.types'
 import { getLewissFauxwoodFasciaCost } from '@/utility/process/tableEntry/lewissFauxwood'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 
 type Input = {
   blindType: Blind
