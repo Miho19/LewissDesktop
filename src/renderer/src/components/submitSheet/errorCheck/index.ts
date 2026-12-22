@@ -83,16 +83,7 @@ const map: Record<Blind, ProcessSheetInputValueIsErrorFn> = {
   ): boolean {
     throw new Error('Function not implemented.')
   },
-  'Kinetics Mikronwood 50mm Venetian': function (
-    _values: ProcessSheetInputValue,
-    _setError: (
-      inputName: keyof ProcessSheetErrorObject,
-      message: string,
-      pageNumber: number
-    ) => void
-  ): boolean {
-    throw new Error('Function not implemented.')
-  },
+  'Kinetics Mikronwood 50mm Venetian': kineticsProcessSheetInputValueIsError,
   'Santa Fe Woodlore Shutter': function (
     _values: ProcessSheetInputValue,
     _setError: (

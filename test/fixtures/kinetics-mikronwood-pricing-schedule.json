@@ -3,7 +3,7 @@
   "buttingMultiplier": { "id": "buttingMultiplier", "name": "Butting Multiplier", "cost": 2.1 },
   "control": [
     { "id": "cord", "name": "Cord", "cost": 0 },
-    { "id": "lithium", "name": "Lithium-ion", "cost": 257 }
+    { "id": "103172", "name": "Lithium-ion", "cost": 257 }
   ],
   "fascia": [
     { "id": "flat", "name": "Fascia Flat", "cost": 19 },

@@ -27,7 +27,7 @@ export function getKineticsMikronwoodControlCost(
 
   const motorisationCost = getMotorisationCost(pricingSchedule)
   if (typeof motorisationCost === 'undefined')
-    throw new Error(`failed to retrieve motorisatio cost`)
+    throw new Error(`failed to retrieve motorisation cost`)
 
   const motorCost = motorisationCost * WHOLESALE_RATE_MOTOR
   const netPrice = factoryDiscount === 'free motorisation' ? FREE_MOTORISATION_NET_PRICE : motorCost
@@ -52,7 +52,9 @@ function isMotorised(control: string) {
 
 function getMotorisationCost(pricingSchedule: KineticsMikronwoodPricingSchedule) {
   const { control } = pricingSchedule
-  const found = control.find((c) => c.id === 'lithium')
+  const found = control.find(
+    (c) => c.name.localeCompare('lithium-ion', undefined, { sensitivity: 'base' }) === 0
+  )
   if (typeof found === 'undefined') return undefined
   return found.cost
 }
