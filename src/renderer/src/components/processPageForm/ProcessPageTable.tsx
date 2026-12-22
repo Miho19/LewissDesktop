@@ -1,4 +1,4 @@
-import { getProcessPageTableColumnDef } from '@/components/processPageForm/columnDef'
+import { getProcessPageTableColumnDef } from '@/components/processPageForm/columnDef/getProcessPageTableColumnDef'
 import { ProcessTableRefHandler } from '@/components/processPageForm/ProcessPageForm'
 import { ProcessPageTableFeatures } from '@/components/processPageForm/ProcessPageTableUtility'
 import { Button } from '@/components/ui/button'

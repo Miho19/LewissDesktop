@@ -6,7 +6,7 @@ import {
   ProcessSheetInputValue
 } from '@shared/types/process/SubmitSheet.types'
 
-export function processSheetIsError(
+export function processSheetInputValueIsError(
   blindType: Blind,
   values: ProcessSheetInputValue,
   setError: (inputName: keyof ProcessSheetErrorObject, message: string, pageNumber: number) => void

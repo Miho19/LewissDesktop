@@ -1,6 +1,6 @@
 import ToastMessage from '@/components/toastMessage/ToastMessage'
 import { Marker, MarkerContent } from '@/components/ui/marker'
-import { getWindowFormTableColumnDefinition } from '@/components/windowTable/utility/columnDefinitions/windowTableColumnDef'
+import { getWindowFormTableColumnDef } from '@/components/windowTable/utility/columnDefinitions/getWindowFormTableColumnDef'
 import { windowFormTableFeatures } from '@/components/windowTable/utility/features'
 import { updateWindowTableEntryData } from '@/components/windowTable/utility/updateData/updateWindowTableEntryData'
 import { updateWindowTableEntryCost } from '@/components/windowTable/utility/updatePrice/updateWindowTableEntryCost'
@@ -62,7 +62,7 @@ function WindowFormTable(props: Props) {
 
   const table = useTable({
     features: windowFormTableFeatures,
-    columns: getWindowFormTableColumnDefinition(blindType),
+    columns: getWindowFormTableColumnDef(blindType),
     data: data,
     columnResizeMode: 'onChange',
     defaultColumn: {

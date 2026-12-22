@@ -5,7 +5,7 @@ import { isKineticsCellularTableEntry } from '@shared/types/tableEntry/kineticsC
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { createColumnHelper } from '@tanstack/react-table'
 import SelectValueCell from '@/components/windowTable/utility/columnDefinitions/SelectValueCell'
-import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions/windowTableColumnDef'
+import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions/getWindowFormTableColumnDef'
 import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import {
   KineticsControlLength,

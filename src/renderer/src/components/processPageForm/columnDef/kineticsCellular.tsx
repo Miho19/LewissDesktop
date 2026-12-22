@@ -2,7 +2,7 @@ import { processPageTableBaseColumnDef } from '@/components/processPageForm/colu
 import EditableCell from '@/components/processPageForm/columnDef/ProcessPageEditableCell'
 import ProcessPageSelectValueCell from '@/components/processPageForm/columnDef/ProcessPageSelectValueCell'
 import { ProcessPageTableFeatures } from '@/components/processPageForm/ProcessPageTableUtility'
-import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions/windowTableColumnDef'
+import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions/getWindowFormTableColumnDef'
 import { KineticsCellularControlOption } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularControlCost'
 import {
   KineticsControlLength,

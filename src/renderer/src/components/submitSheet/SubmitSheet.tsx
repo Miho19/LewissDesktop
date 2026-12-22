@@ -1,5 +1,5 @@
 import CustomerFieldSet from '@/components/submitSheet/CustomerFieldSet'
-import { processSheetIsError } from '@/components/submitSheet/errorCheck'
+import { processSheetInputValueIsError } from '@/components/submitSheet/errorCheck/processSheetInputValueIsError'
 import InstructionsFieldSet from '@/components/submitSheet/InstructionsFieldSet'
 import MotorAccessory from '@/components/submitSheet/MotorAccessory'
 import OptionFieldSet from '@/components/submitSheet/OptionFieldSet'
@@ -86,7 +86,7 @@ function SubmitSheet(props: Props) {
       setIsSubmitPending(true)
       isSubmitPendingRef.current = true
 
-      if (processSheetIsError(blindType, processSheetInputValue, setError)) return
+      if (processSheetInputValueIsError(blindType, processSheetInputValue, setError)) return
 
       switch (submitType) {
         case 'process':

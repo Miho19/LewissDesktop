@@ -12,7 +12,7 @@ import { SantaFeShutterWindowTableColumnDefinition } from '@/components/windowTa
 import { capitalise } from '@/utility/general/capitalise'
 import { SelectItem } from '@/components/ui/select'
 
-export function getWindowFormTableColumnDefinition(blindType: Blind) {
+export function getWindowFormTableColumnDef(blindType: Blind) {
   switch (blindType) {
     case 'Kinetics 10mm Cellular Blind':
     case 'Kinetics 20mm Cellular Blind':

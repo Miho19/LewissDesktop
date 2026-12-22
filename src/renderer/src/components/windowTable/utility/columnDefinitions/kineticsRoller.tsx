@@ -1,5 +1,5 @@
 import { SelectGroup, SelectItem, SelectLabel } from '@/components/ui/select'
-import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions/windowTableColumnDef'
+import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions/getWindowFormTableColumnDef'
 import { windowTableColumnBase } from '@/components/windowTable/utility/columnDefinitions/defaultDefinition'
 import EditableCell from '@/components/windowTable/utility/columnDefinitions/EditableCell'
 import SelectValueCell from '@/components/windowTable/utility/columnDefinitions/SelectValueCell'

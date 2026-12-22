@@ -2,11 +2,11 @@ import { processPageTableBaseColumnDef } from '@/components/processPageForm/colu
 import ProcessPageEditableCell from '@/components/processPageForm/columnDef/ProcessPageEditableCell'
 import ProcessPageSelectValueCell from '@/components/processPageForm/columnDef/ProcessPageSelectValueCell'
 import { ProcessPageTableFeatures } from '@/components/processPageForm/ProcessPageTableUtility'
+import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions/getWindowFormTableColumnDef'
 import {
   getKineticsRollerBracketSelectItemList,
-  getKineticsRollerGetBottomRailSelectItemList,
-  getSelectItemList
-} from '@/components/windowTable/utility/columnDefinitions/windowTableColumnDef'
+  getKineticsRollerGetBottomRailSelectItemList
+} from '@/components/windowTable/utility/columnDefinitions/kineticsRoller'
 
 import {
   KineticsRollerControlOption,
