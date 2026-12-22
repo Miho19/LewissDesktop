@@ -3,11 +3,9 @@ import { describe, vi, it, expect } from 'vitest'
 import {
   getExamplePricingSchedule,
   getExampleAccessorySchedule,
-  getWindowDisplayAndProjectFile,
-  tableEntryListMapToWindowTableEntryList
+  getExampleProjectFile,
+  getWindowTableEntryListFromProjectFile
 } from '../utility'
-
-import { getTableEntryListAsync } from '@renderer/utility/process/tableEntry'
 
 import { KineticsProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost/getWorksheetCost'
@@ -34,11 +32,12 @@ vi.mock(
 describe('getWorksheetCostAsync', () => {
   const blindType: Blind = 'Kinetics 10mm Cellular Blind'
 
-  const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
-
   it('should a worksheet cost object', async () => {
-    const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
-    const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
+    const projectFile = getExampleProjectFile()
+    const windowTableEntryList = await getWindowTableEntryListFromProjectFile(
+      blindType,
+      projectFile
+    )
 
     const extraInput: KineticsProcessSheetInputValue = {
       blindType,

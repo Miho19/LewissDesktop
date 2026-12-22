@@ -3,10 +3,10 @@ import { describe, vi, it, expect } from 'vitest'
 import {
   getExamplePricingSchedule,
   getExampleAccessorySchedule,
-  getWindowDisplayAndProjectFile,
-  tableEntryListMapToWindowTableEntryList
+  getExampleProjectFile,
+  getWindowTableEntryListFromProjectFile
 } from '../utility'
-import { getTableEntryListAsync } from '@renderer/utility/process/tableEntry'
+
 import { KineticsProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost/getWorksheetCost'
 
@@ -36,10 +36,11 @@ const input: { blindType: Blind }[] = [
 
 describe.skip('getWorksheetCostAsync', () => {
   it.each(input)('should a worksheet cost object for $blindType', async ({ blindType }) => {
-    const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
-
-    const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
-    const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
+    const projectFile = getExampleProjectFile()
+    const windowTableEntryList = await getWindowTableEntryListFromProjectFile(
+      blindType,
+      projectFile
+    )
 
     // we need to update tests but later
     const extraInput: KineticsProcessSheetInputValue = {

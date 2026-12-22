@@ -3,10 +3,10 @@ import { describe, vi, it, expect } from 'vitest'
 import {
   getExamplePricingSchedule,
   getExampleAccessorySchedule,
-  getWindowDisplayAndProjectFile,
-  tableEntryListMapToWindowTableEntryList
+  getExampleProjectFile,
+  getWindowTableEntryListFromProjectFile
 } from '../utility'
-import { getTableEntryListAsync } from '@renderer/utility/process/tableEntry'
+
 import { SantaFeShutterProcessInputValue } from '@shared/types/process/SubmitSheet.types'
 import { SantaFeShutterBlind } from '@shared/types/blind/santaFe.types'
 import { getWorksheetCostAsync } from '@/utility/process/worksheet/cost/getWorksheetCost'
@@ -37,12 +37,13 @@ const input: { blindType: Extract<Blind, SantaFeShutterBlind> }[] = [
   { blindType: 'Santa Fe Woodlore Shutter' }
 ]
 
-describe.skip('getWorksheetCostAsync', () => {
+describe('getWorksheetCostAsync', () => {
   it.each(input)('should return a worksheet object for $blindType', async ({ blindType }) => {
-    const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
-
-    const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
-    const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
+    const projectFile = getExampleProjectFile()
+    const windowTableEntryList = await getWindowTableEntryListFromProjectFile(
+      blindType,
+      projectFile
+    )
 
     const extraInput: SantaFeShutterProcessInputValue = {
       blindType,

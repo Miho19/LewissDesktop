@@ -2,11 +2,11 @@ import { describe, vi, it, expect } from 'vitest'
 import {
   getExampleAccessorySchedule,
   getExamplePricingSchedule,
-  getWindowDisplayAndProjectFile,
-  tableEntryListMapToWindowTableEntryList
+  getExampleProjectFile,
+  getWindowTableEntryListFromProjectFile
 } from '../utility'
 import { Blind } from '@shared/types/blind/blind.types'
-import { getTableEntryListAsync } from '@renderer/utility/process/tableEntry'
+
 import { VenetianProcessInputValue } from '@shared/types/process/SubmitSheet.types'
 import { VenetianBlind } from '@shared/types/blind/venetian.types'
 import { getLewissAluminiumExtraListAsync } from '@/utility/process/worksheet/cost/venetian/getLewissAluminiumExtraList'
@@ -39,9 +39,11 @@ const input: {
 
 describe('getLewissAluminiumExtraListAsync', () => {
   it.each(input)('should return a list of extras for $blindType', async ({ blindType }) => {
-    const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
-    const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
-    const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
+    const projectFile = getExampleProjectFile()
+    const windowTableEntryList = await getWindowTableEntryListFromProjectFile(
+      blindType,
+      projectFile
+    )
 
     const processInput: VenetianProcessInputValue = {
       blindType,

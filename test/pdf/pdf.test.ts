@@ -3,12 +3,11 @@ import { describe, vi, it, expect, afterAll, beforeEach } from 'vitest'
 import {
   getExamplePricingSchedule,
   getExampleAccessorySchedule,
-  getWindowDisplayAndProjectFile,
-  tableEntryListMapToWindowTableEntryList
+  getExampleProjectFile,
+  getWindowTableEntryListFromProjectFile
 } from '../utility'
 
 import { getWorksheetAsync } from '@/utility/process/worksheet/getWorksheet'
-import { getTableEntryListAsync } from '@/utility/process/tableEntry'
 import { KineticsProcessSheetInputValue } from '@shared/types/process/SubmitSheet.types'
 import { KineticsCellularBlind, KineticsRollerBlind } from '@shared/types/blind/kinetics.types'
 import { KineticsMikronwood } from '@shared/types/blind/venetian.types'
@@ -43,7 +42,7 @@ const input: {
   // { blindType: 'Kinetics Sunscreen Roller Blind' }
 ]
 
-describe.skip('Kinetics Generate Worksheet PDF', () => {
+describe('Kinetics Generate Worksheet PDF', () => {
   afterAll(() => {
     vi.clearAllMocks()
     vi.unstubAllGlobals()
@@ -61,10 +60,11 @@ describe.skip('Kinetics Generate Worksheet PDF', () => {
   })
 
   it.each(input)('should return a worksheet pdf for $blindType', async ({ blindType }) => {
-    const { projectFile, windowDisplayList } = getWindowDisplayAndProjectFile(blindType)
-
-    const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
-    const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
+    const projectFile = getExampleProjectFile()
+    const windowTableEntryList = await getWindowTableEntryListFromProjectFile(
+      blindType,
+      projectFile
+    )
 
     const extraInput: KineticsProcessSheetInputValue = {
       blindType,
@@ -79,7 +79,7 @@ describe.skip('Kinetics Generate Worksheet PDF', () => {
       salesConsultant: ''
     }
 
-    if (windowDisplayList.length === 0) return
+    if (windowTableEntryList.length === 0) return
 
     const worksheet = await getWorksheetAsync(windowTableEntryList, extraInput, 'none', projectFile)
     expect(worksheet).toBeDefined()

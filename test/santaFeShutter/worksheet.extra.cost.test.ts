@@ -2,11 +2,11 @@ import { describe, vi, it, expect } from 'vitest'
 import {
   getExampleAccessorySchedule,
   getExamplePricingSchedule,
-  getWindowDisplayAndProjectFile,
-  tableEntryListMapToWindowTableEntryList
+  getExampleProjectFile,
+  getWindowTableEntryListFromProjectFile
 } from '../utility'
 import { Blind } from '@shared/types/blind/blind.types'
-import { getTableEntryListAsync } from '@/utility/process/tableEntry'
+
 import { SantaFeShutterProcessInputValue } from '@shared/types/process/SubmitSheet.types'
 import { getSantaFeShutterExtraListAsync } from '@/utility/process/worksheet/cost/santaFe/getSantaFeShutterExtraList'
 
@@ -29,14 +29,15 @@ vi.mock(
   }
 )
 
-describe.skip('getSantaFeShutterExtraListAsync', () => {
+describe('getSantaFeShutterExtraListAsync', () => {
   const blindType: Blind = 'Santa Fe Normandy Shutter'
 
-  const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
-
   it('should return a list of extras', async () => {
-    const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
-    const windowTableEntryList = tableEntryListMapToWindowTableEntryList(blindType, tableEntryList)
+    const projectFile = getExampleProjectFile()
+    const windowTableEntryList = await getWindowTableEntryListFromProjectFile(
+      blindType,
+      projectFile
+    )
 
     const processInput: SantaFeShutterProcessInputValue = {
       blindType,

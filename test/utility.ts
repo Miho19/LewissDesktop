@@ -23,6 +23,7 @@ import kineticsMikronwoodProcessFile from './fixtures/processFileMikronwood.json
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
+import { getTableEntryListAsync } from '@/utility/process/tableEntry'
 
 export function getWindowDisplayAndProjectFile(blindType: Blind) {
   const projectFile = getExampleProjectFile()
@@ -128,19 +129,26 @@ export function getExampleAccessorySchedule(blindType: Blind): AccessorySchedule
   }
 }
 
-export function tableEntryListMapToWindowTableEntryList(
-  blindType: Blind,
-  tableEntryList: TableEntry[]
-) {
-  const windowTableEntryList = tableEntryList.map((t, index) => {
-    const newEntry: WindowTableEntry = {
-      blindType,
-      roomId: 'test room',
-      windowId: index.toString(),
-      tableEntry: t
-    }
-    return newEntry
-  })
+export async function getWindowTableEntryListFromProjectFile(blindType: Blind, file: ProjectFile) {
+  const windowDisplayList = getFilterWindowDisplay(blindType, file)
 
-  return windowTableEntryList
+  const output: WindowTableEntry[] = []
+
+  await getTableEntryListAsync(
+    blindType,
+    windowDisplayList,
+    file,
+    (blindType: Blind, tableEntry: TableEntry, roomId: string, windowId: string) => {
+      const newEntry: WindowTableEntry = {
+        blindType,
+        roomId,
+        windowId,
+        tableEntry
+      }
+
+      output.push(newEntry)
+    }
+  )
+
+  return output
 }
