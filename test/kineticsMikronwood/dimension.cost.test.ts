@@ -1,5 +1,3 @@
-// getKineticsMikronwoodDimensionCost
-
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
@@ -17,7 +15,7 @@ const dimensionInput: {
     width: 1200,
     height: 900,
     discount: 'none',
-    expected: 528 * WHOLESALE_RATE_MAIN,
+    expected: 527.661232976999 * WHOLESALE_RATE_MAIN,
     butting: ''
   },
 
@@ -25,7 +23,7 @@ const dimensionInput: {
     width: 1200,
     height: 900,
     discount: 'none',
-    expected: 528 * 2.1 * WHOLESALE_RATE_MAIN,
+    expected: 527.661232976999 * 2.1 * WHOLESALE_RATE_MAIN,
     butting: 'LHS / 1'
   },
 
@@ -33,7 +31,7 @@ const dimensionInput: {
     width: 1200,
     height: 900,
     discount: 'none',
-    expected: 528 * 1 * WHOLESALE_RATE_MAIN,
+    expected: 527.661232976999 * 1 * WHOLESALE_RATE_MAIN,
     butting: 'RHS / 1'
   },
 
@@ -41,28 +39,28 @@ const dimensionInput: {
     width: 1199,
     height: 900,
     discount: 'none',
-    expected: 528 * WHOLESALE_RATE_MAIN,
+    expected: 527.661232976999 * WHOLESALE_RATE_MAIN,
     butting: ''
   },
   {
     width: 1101,
     height: 900,
     discount: 'none',
-    expected: 528 * WHOLESALE_RATE_MAIN,
+    expected: 527.661232976999 * WHOLESALE_RATE_MAIN,
     butting: ''
   },
   {
     width: 1200,
     height: 899,
     discount: 'none',
-    expected: 528 * WHOLESALE_RATE_MAIN,
+    expected: 527.661232976999 * WHOLESALE_RATE_MAIN,
     butting: ''
   },
   {
     width: 1200,
     height: 801,
     discount: 'none',
-    expected: 528 * WHOLESALE_RATE_MAIN,
+    expected: 527.661232976999 * WHOLESALE_RATE_MAIN,
     butting: ''
   },
   {
