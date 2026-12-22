@@ -47,15 +47,16 @@ async function getUpdatedControl(blindType: Blind, windowTableEntry: WindowTable
 }
 
 function adjustControlString(control: string, pricingSchedule: KineticsCellularPricingSchedule) {
-  if (kineticsCellularIsControlCord(control)) {
-    control = control.replaceAll('/', '-')
-    if (!control.endsWith('mm')) return `${control}mm`
-    return control
-  }
-
   const controlObject = kineticsDestructureControlString(control)
+
+  const { type, length } = controlObject
+
+  if (kineticsCellularIsControlCord(control)) {
+    const lengthAdjusted = !length.endsWith('mm') ? `${length}mm` : `${length}`
+    return `${type} - ${lengthAdjusted}`
+  }
 
   const motorCostObject = getKineticsCellularMotorCostObject(control, pricingSchedule)
 
-  return `${controlObject.type} - (${motorCostObject.id})`
+  return `${type} -\n(${motorCostObject.id})`
 }

@@ -57,5 +57,5 @@ function adjustControlString(control: string, pricingSchedule: KineticsRollerPri
 
   const motorCostObject = getKineticsRollerMotorisationCostObject(control, pricingSchedule)
 
-  return `${controlObject.type} - (${motorCostObject.id})`
+  return `${controlObject.type} -\n(${motorCostObject.id})`
 }
