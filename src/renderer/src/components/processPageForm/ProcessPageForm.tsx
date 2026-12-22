@@ -1,6 +1,6 @@
 import ProcessPageTable from '@/components/processPageForm/ProcessPageTable'
 import { Spinner } from '@/components/ui/spinner'
-import { mapProcessFileLineListToBlindType } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
+import { mapProcessFileLineListToBlindType } from '@/utility/process/windowTableEntry/getProcessFileWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { Line, ProcessFile } from '@shared/types/process/Process.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'

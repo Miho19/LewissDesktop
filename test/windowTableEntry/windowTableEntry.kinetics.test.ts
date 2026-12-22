@@ -8,7 +8,7 @@ import { vi, describe, it, expect, afterAll } from 'vitest'
 import {
   getProcessFileWindowTableEntryListAsync,
   mapProcessFileLineListToBlindType
-} from '@/utility/process/windowTableEntry/getWindowTableEntryList'
+} from '@/utility/process/windowTableEntry/getProcessFileWindowTableEntryList'
 import { isKineticsCellularTableEntryList } from '@shared/types/tableEntry/kineticsCellular.types'
 import { isKineticsRollerTableEntryList } from '@shared/types/tableEntry/kineticsRoller.types'
 import { isKineticsMikronwoodTableEntryList } from '@shared/types/tableEntry/kineticsMikronwood.types'

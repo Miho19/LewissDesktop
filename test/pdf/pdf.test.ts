@@ -36,11 +36,11 @@ vi.mock(
 const input: {
   blindType: Extract<Blind, KineticsCellularBlind | KineticsRollerBlind | KineticsMikronwood>
 }[] = [
-  // { blindType: 'Kinetics 10mm Cellular Blind' },
-  // { blindType: 'Kinetics 20mm Cellular Blind' },
-  // { blindType: 'Kinetics Blockout Roller Blind' }
-  { blindType: 'Kinetics Light Filtering Roller Blind' }
-  // { blindType: 'Kinetics Sunscreen Roller Blind' }
+  { blindType: 'Kinetics 10mm Cellular Blind' },
+  { blindType: 'Kinetics 20mm Cellular Blind' },
+  { blindType: 'Kinetics Blockout Roller Blind' },
+  { blindType: 'Kinetics Light Filtering Roller Blind' },
+  { blindType: 'Kinetics Sunscreen Roller Blind' }
 ]
 
 describe.skip('Kinetics Generate Worksheet PDF', () => {

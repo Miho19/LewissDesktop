@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/table'
 import { updateWindowTableEntryData } from '@/components/windowTable/utility/updateData'
 import { updateWindowTableEntryCost } from '@/components/windowTable/utility/updatePrice'
-import { getProcessFileWindowTableEntryListAsync } from '@/utility/process/windowTableEntry/getWindowTableEntryList'
+import { getProcessFileWindowTableEntryListAsync } from '@/utility/process/windowTableEntry/getProcessFileWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { Line, ProcessFile } from '@shared/types/process/Process.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
