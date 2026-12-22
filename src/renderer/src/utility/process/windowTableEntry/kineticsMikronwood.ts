@@ -6,7 +6,7 @@ import {
   getKineticsMikronwoodFascia,
   getKineticsMikronwoodHoldDownBracket
 } from '@/utility/process/tableEntry/kineticsMikronwood'
-import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
+import { getBlindCount } from '@/utility/process/windowTableEntry/getBlindCount'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getProcessFileWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
@@ -48,10 +48,7 @@ export async function getKineticsMikronwoodWindowTableEntryListAsync(
   const fascia = getKineticsMikronwoodFascia(spec)
   const holdDownBracket = getKineticsMikronwoodHoldDownBracket(spec)
 
-  const blindCount = fit === 'inside' ? window.blindCount : window.outsideBlindCount
-  const blindCountString = getBlindCountDisplay(blindCount)
-  if (typeof blindCountString === 'undefined')
-    throw windowTableEntryThrowError(blindType, 'Incorrect blind count')
+  const blindCountString = getBlindCount(fit, window)
 
   const leftButtingString = getKineticsMikronwoodButtingString(blindCountString, index, 'LHS')
 

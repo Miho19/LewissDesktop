@@ -1,31 +1,33 @@
 import { WindowMeasurement } from '@shared/types/Project.types'
 import { Fit } from '@shared/types/WindowDisplay.types'
 
-export function getWindowHeight(window: WindowMeasurement, fit: Fit): number | undefined {
+export function getWindowHeight(fit: Fit, window: WindowMeasurement) {
   switch (fit) {
     case 'inside':
-      return getInsideHeight(window)
+      return getInsideHeight(fit, window)
     case 'outside':
-      return getOutsideHeight(window)
+      return getOutsideHeight(fit, window)
     default:
       return undefined
   }
 }
 
-function getInsideHeight(window: WindowMeasurement): number | undefined {
+function getInsideHeight(_fit: Fit, window: WindowMeasurement) {
+  if (!isInsideHeightMeasurementsValid(window)) return undefined
   const { internalHeightL, internalHeightR } = window
-
-  if (typeof internalHeightL === 'undefined' && typeof internalHeightR === 'undefined')
-    return undefined
-
-  if (typeof internalHeightL === 'undefined') return internalHeightR
-  if (typeof internalHeightR === 'undefined') return internalHeightL
-
   return Math.max(internalHeightL, internalHeightR)
 }
 
-function getOutsideHeight(window: WindowMeasurement): number | undefined {
-  const insideHeight = getInsideHeight(window)
+function isInsideHeightMeasurementsValid(window: WindowMeasurement) {
+  const { internalHeightL, internalHeightR } = window
+
+  if (typeof internalHeightL === 'undefined' || typeof internalHeightR === 'undefined') return false
+
+  return true
+}
+
+function getOutsideHeight(_fit: Fit, window: WindowMeasurement): number | undefined {
+  const insideHeight = getInsideHeight(_fit, window)
   if (typeof insideHeight === 'undefined') return undefined
 
   const { blindAbove, blindUnderhang } = window

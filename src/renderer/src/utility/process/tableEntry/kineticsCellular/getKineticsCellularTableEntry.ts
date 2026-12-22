@@ -12,6 +12,7 @@ import { BlindCount, Fit, WindowDisplay } from '@shared/types/WindowDisplay.type
 import { getRemoteAndChannel } from '../shared/kinetics'
 import { getKineticsCellularCost } from './getKineticsCellularCost'
 import { getKineticsCellularControl } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularControlCost'
+import { Spec } from '@shared/types/spec/Spec.types'
 
 export async function getKineticsCellularTableEntryAsync(
   blindType: Blind,
@@ -155,4 +156,29 @@ export function getKineticsCellularButtingString(
   if (blindCountString !== 'butting') return ''
 
   return `${side} / ${index}`
+}
+
+export async function getProjectFileKineticsCellularTableEntryAsync(
+  blindType: Blind,
+  index: number,
+  width: number,
+  height: number,
+  fit: Fit,
+  roomName: string,
+  windowName: string,
+  blindCount: BlindCount,
+  blindSide: 'LHS' | 'RHS',
+  window: WindowMeasurement,
+  spec: Spec,
+  file: ProjectFile
+) {
+  if (!isKineticsCellularSpec(spec)) throw new Error(`Incorrect spec format for Kinetics Cellular`)
+
+  const location = `${roomName} - ${windowName}`
+  const fitting = capitalise(fit) as Fit
+  const comb = getKineticsCellularCombSize(blindType)
+
+  const { fabric } = spec
+  if (fabric == null) throw new Error(`${blindType} Spec is missing fabric information`)
+  const fabricName = fabric.name
 }

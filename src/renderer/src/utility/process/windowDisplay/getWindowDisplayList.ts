@@ -1,9 +1,9 @@
 import { ProjectFile, Treatment, WindowMeasurement } from '@shared/types/Project.types'
 import { Fit, WindowDisplay } from '@shared/types/WindowDisplay.types'
-import { getBlindCountDisplay } from './getBlindCountDisplay'
 import { getWindowWidth } from './getWindowWidth'
 import { getWindowHeight } from './getWindowHeight'
 import { isSpecDual } from '@shared/types/spec/Spec.types'
+import { getBlindCount } from '@/utility/process/windowTableEntry/getBlindCount'
 
 export function getWindowDisplayList(file: ProjectFile) {
   if (typeof file === 'undefined') throw new Error(`Project file is undefined`)
@@ -80,12 +80,10 @@ function createWindowDisplay(
   treatment: Treatment,
   roomName: string
 ) {
-  const widthArray = getWindowWidth(window, fit) ?? [0]
-  const height = getWindowHeight(window, fit) ?? 0
+  const widthArray = getWindowWidth(fit, window) ?? [0]
+  const height = getWindowHeight(fit, window) ?? 0
 
-  const blindCount = getBlindCountDisplay(
-    fit === 'inside' ? window.blindCount : window.outsideBlindCount
-  )
+  const blindCount = getBlindCount(fit, window)
 
   if (typeof blindCount === 'undefined')
     throw new Error(`${roomId} ${windowId} ${fit} incorrect blind count`)

@@ -7,9 +7,9 @@ import {
   getKineticsRollerPelmet
 } from '@/utility/process/tableEntry/kineticsRoller'
 import { getKineticsRollerBracket } from '@/utility/process/tableEntry/kineticsRoller/getKineticsBracketCost'
-import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
-import { getSpecFromFile } from '@/utility/process/windowDisplay/getSpecFromFile'
+import { getBlindCount } from '@/utility/process/windowTableEntry/getBlindCount'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getProcessFileWindowTableEntryList'
+import { getSpecFromFile } from '@/utility/process/windowTableEntry/getSpecFromFile'
 import { Blind } from '@shared/types/blind/blind.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { Cover, ProcessFile } from '@shared/types/process/Process.types'
@@ -55,10 +55,7 @@ export async function getKineticsRollerWindowTableEntryListAsync(
   const bracket = getKineticsRollerBracket(spec)
   const pelmet = getKineticsRollerPelmet(spec)
 
-  const blindCount = fit === 'inside' ? window.blindCount : window.outsideBlindCount
-  const blindCountString = getBlindCountDisplay(blindCount)
-  if (typeof blindCountString === 'undefined')
-    throw windowTableEntryThrowError(blindType, 'Incorrect blind count')
+  const blindCountString = getBlindCount(fit, window)
 
   const leftBlindButting = getKineticsRollerButting(blindCountString, 'LHS', index)
 

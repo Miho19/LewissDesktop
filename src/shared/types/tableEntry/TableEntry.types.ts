@@ -1,6 +1,6 @@
 import { Blind } from '../blind/blind.types'
 import { ProjectFile, Room, WindowMeasurement } from '../Project.types'
-import { WindowDisplay } from '../WindowDisplay.types'
+import { BlindCount, Fit, WindowDisplay } from '../WindowDisplay.types'
 import { KineticsCellularTableEntry } from './kineticsCellular.types'
 import { KineticsMikronwoodTableEntry } from './kineticsMikronwood.types'
 import { KineticsRollerTableEntry } from './kineticsRoller.types'
@@ -10,6 +10,7 @@ import { LewissAluminiumTableEntry } from '@shared/types/tableEntry/lewissAlumin
 import { LewissFauxwoodTableEntry } from '@shared/types/tableEntry/lewissFauxwood.types'
 import { RomanTableEntry } from '@shared/types/tableEntry/roman.types'
 import { CurtainTableEntry } from '@shared/types/tableEntry/curtain.types'
+import { Spec } from '@shared/types/spec/Spec.types'
 
 export type KineticsTableEntry =
   KineticsCellularTableEntry | KineticsRollerTableEntry | KineticsMikronwoodTableEntry
@@ -33,6 +34,21 @@ export type CreateTableEntryFn = (
   entries: TableEntry[],
   file: ProjectFile
 ) => Promise<TableEntry[]>
+
+export type CreateTableEntryFnProjectFile = (
+  blindType: Blind,
+  index: number,
+  width: number,
+  height: number,
+  fit: Fit,
+  roomName: string,
+  windowName: string,
+  blindCount: BlindCount,
+  blindSide: 'LHS' | 'RHS',
+  window: WindowMeasurement,
+  spec: Spec,
+  file: ProjectFile
+) => Promise<TableEntry>
 
 export type TableEntryCost = {
   cost: number

@@ -152,7 +152,7 @@ export type WindowMeasurement = {
   blindWidthError: string
   blindExtras: any[]
   blindPrice: any
-  blindCount: number
+  blindCount: number | string
   blindLeftWidth: string
   pelmetType: string
   bracketColour: string
@@ -193,7 +193,7 @@ export type WindowMeasurement = {
   outsideBlindType: string
   outsideBlindFabric: string
   outsideBlindExtras: any[]
-  outsideBlindCount: number
+  outsideBlindCount: number | string
   outsideBlindLeftWidth: string
   outsideBlind2Type: string
   outsideBlind2Fabric: string

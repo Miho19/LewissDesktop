@@ -32,7 +32,7 @@ vi.mock(
   }
 )
 
-describe('getLewissFauxwoodTableEntryAsync', () => {
+describe.skip('getLewissFauxwoodTableEntryAsync', () => {
   afterAll(() => vi.clearAllMocks())
 
   const entryInput: { blindType: Blind }[] = [

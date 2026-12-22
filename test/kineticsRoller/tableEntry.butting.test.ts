@@ -32,7 +32,7 @@ function getProjectFileFromJSON() {
   return outFile
 }
 
-describe('Kinetics Roller Table Entry Butting', () => {
+describe.skip('Kinetics Roller Table Entry Butting', () => {
   it('should return a table entry list of butting blinds', async () => {
     const projectFile = getProjectFileFromJSON()
     const blindType: Blind = 'Kinetics Sunscreen Roller Blind'

@@ -8,7 +8,7 @@ import {
   getKineticsCellularCost,
   getKineticsCellularSideChannelColour
 } from '@/utility/process/tableEntry/kineticsCellular'
-import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
+import { getBlindCount } from '@/utility/process/windowTableEntry/getBlindCount'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/getProcessFileWindowTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
@@ -54,10 +54,7 @@ export async function getKineticsCellularWindowTableEntryListAsync(
 
   const sideChannelColour = getKineticsCellularSideChannelColour(spec)
 
-  const blindCount = fit === 'inside' ? window.blindCount : window.outsideBlindCount
-  const blindCountString = getBlindCountDisplay(blindCount)
-  if (typeof blindCountString === 'undefined')
-    throw windowTableEntryThrowError(blindType, 'Incorrect blind count')
+  const blindCountString = getBlindCount(fit, window)
 
   const leftBlindButting = getKineticsCellularButtingString(blindCountString, index, 'LHS')
 

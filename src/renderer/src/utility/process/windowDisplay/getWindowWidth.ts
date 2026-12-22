@@ -1,24 +1,22 @@
 import { WindowMeasurement } from '@shared/types/Project.types'
 import { Fit } from '@shared/types/WindowDisplay.types'
-import { getBlindCountDisplay } from './getBlindCountDisplay'
+import { getBlindCount } from '../windowTableEntry/getBlindCount'
 
-export function getWindowWidth(window: WindowMeasurement, fit: Fit): number[] | undefined {
+export function getWindowWidth(fit: Fit, window: WindowMeasurement) {
   switch (fit) {
     case 'inside':
-      return getWidthInside(window)
+      return getWidthInside(fit, window)
     case 'outside':
-      return getWidthOutside(window)
+      return getWidthOutside(fit, window)
     default:
       return undefined
   }
 }
 
-function getWidthInside(window: WindowMeasurement): number[] | undefined {
+function getWidthInside(fit: Fit, window: WindowMeasurement) {
   if (!isValidWindowInside(window)) return undefined
 
-  const blindCount = getBlindCountDisplay(window.blindCount)
-  if (typeof blindCount === 'undefined') return undefined
-
+  const blindCount = getBlindCount(fit, window)
   if (blindCount === 'single' || blindCount === 'dual') return [window.internalWidth]
 
   if (typeof window.blindLeftWidth === 'undefined') return undefined
@@ -37,15 +35,14 @@ function isValidWindowInside(window: WindowMeasurement) {
   return true
 }
 
-function getWidthOutside(window: WindowMeasurement): number[] | undefined {
+function getWidthOutside(fit: Fit, window: WindowMeasurement) {
   if (!isValidWindowOutside(window)) return undefined
 
-  const { internalWidth, blindLeft, blindRight, outsideBlindCount } = window
+  const { internalWidth, blindLeft, blindRight } = window
 
   const outsideWidth = internalWidth + blindLeft + blindRight
 
-  const blindCount = getBlindCountDisplay(outsideBlindCount)
-  if (typeof blindCount === 'undefined') return undefined
+  const blindCount = getBlindCount(fit, window)
   if (blindCount === 'single' || blindCount === 'dual') return [outsideWidth]
 
   try {
@@ -56,7 +53,7 @@ function getWidthOutside(window: WindowMeasurement): number[] | undefined {
   }
 }
 
-function isValidWindowOutside(window: WindowMeasurement): boolean {
+function isValidWindowOutside(window: WindowMeasurement) {
   if (
     typeof window.internalWidth === 'undefined' ||
     typeof window.blindLeft === 'undefined' ||

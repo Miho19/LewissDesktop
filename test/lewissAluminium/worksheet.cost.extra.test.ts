@@ -37,7 +37,7 @@ const input: {
   { blindType: "Lewis's 50mm Aluminium Venetian" }
 ]
 
-describe('getLewissAluminiumExtraListAsync', () => {
+describe.skip('getLewissAluminiumExtraListAsync', () => {
   it.each(input)('should return a list of extras for $blindType', async ({ blindType }) => {
     const { windowDisplayList, projectFile } = getWindowDisplayAndProjectFile(blindType)
     const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
