@@ -3,11 +3,10 @@ import { windowTableColumnBase } from '@/components/windowTable/utility/columnDe
 import EditableCell from '@/components/windowTable/utility/columnDefinitions/EditableCell'
 import SelectValueCell from '@/components/windowTable/utility/columnDefinitions/SelectValueCell'
 import { WindowFormTableFeatures } from '@/components/windowTable/utility/features'
-import {
-  kineticsMikronwoodControlOption,
-  kineticsMikronwoodFasciaOption,
-  kineticsMikronwoodHoldDownBracketOption
-} from '@/utility/process/tableEntry/kineticsMikronwood'
+import { kineticsMikronwoodControlOption } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodControlCost'
+import { kineticsMikronwoodFasciaOption } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodFasciaCost'
+import { kineticsMikronwoodHoldDownBracketOption } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodHoldDownBracketCost'
+
 import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import { isKineticsMikronwoodTableEntry } from '@shared/types/tableEntry/kineticsMikronwood.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'

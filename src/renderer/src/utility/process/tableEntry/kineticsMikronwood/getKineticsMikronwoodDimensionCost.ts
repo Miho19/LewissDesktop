@@ -2,13 +2,17 @@ import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/pro
 import { getHeightIndex } from '@/utility/process/tableEntry/shared/getHeightIndex'
 import { getWidthIndex } from '@/utility/process/tableEntry/shared/getWidthIndex'
 import { getToNearest } from '@/utility/process/tableEntry/shared/roundMeasurementUp'
-import { isKineticsMikronwoodPricingSchedule } from '@shared/types/pricing/kineticsMikronwood.types'
+import {
+  isKineticsMikronwoodPricingSchedule,
+  KineticsMikronwoodPricingSchedule
+} from '@shared/types/pricing/kineticsMikronwood.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 
 export function getKineticsMikronwoodDimensionCost(
   width: number,
   height: number,
+  butting: string,
   factoryDiscount: FactoryDiscount,
   pricingSchedule: PricingSchedule
 ) {
@@ -24,7 +28,13 @@ export function getKineticsMikronwoodDimensionCost(
   const heightIndex = getHeightIndex(height, toNearest, pricingSchedule)
   if (typeof heightIndex === 'undefined') throw new Error(`height: ${height} is out of range`)
 
-  const cost = pricingSchedule.dimension.data[heightIndex][widthIndex] * WHOLESALE_RATE_MAIN
+  const buttingMultiplier = getButtingMultiplier(butting, pricingSchedule)
+
+  const cost =
+    pricingSchedule.dimension.data[heightIndex][widthIndex] *
+    WHOLESALE_RATE_MAIN *
+    buttingMultiplier
+
   const netPrice = cost * getFactoryDiscountPercentage(factoryDiscount)
 
   return { cost, netPrice }
@@ -35,4 +45,12 @@ function isInputValid(input: number) {
   if (input <= 0) return false
 
   return true
+}
+
+function getButtingMultiplier(butting: string, pricingSchedule: KineticsMikronwoodPricingSchedule) {
+  const { buttingMultiplier } = pricingSchedule
+
+  if (!butting.toLocaleLowerCase().includes('lhs')) return 1
+
+  return buttingMultiplier.cost
 }

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { getKineticsMikronwoodHoldDownBracketCost } from '@/utility/process/tableEntry/kineticsMikronwood'
-import { getFactoryDiscountPercentage, WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import { getKineticsMikronwoodHoldDownBracketCost } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodHoldDownBracketCost'
 
 const fasciaInput: {
   holdDownBracket: string

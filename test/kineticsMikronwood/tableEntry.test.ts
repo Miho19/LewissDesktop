@@ -11,7 +11,7 @@ import { getWindow } from '@/utility/process/windowDisplay/getWindow'
 
 import type { Blind } from '@shared/types/blind/blind.types'
 import { isKineticsMikronwoodTableEntry } from '@shared/types/tableEntry/kineticsMikronwood.types'
-import { getKineticsMikronwoodTableEntryAsync } from '@/utility/process/tableEntry/kineticsMikronwood'
+import { getKineticsMikronwoodTableEntryAsync } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodTableEntry'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',

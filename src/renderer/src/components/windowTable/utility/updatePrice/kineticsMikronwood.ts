@@ -1,4 +1,4 @@
-import { getKineticsMikronwoodCostAsync } from '@/utility/process/tableEntry/kineticsMikronwood'
+import { getKineticsMikronwoodCostAsync } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodCost'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile } from '@shared/types/Project.types'
 import { isKineticsMikronwoodTableEntry } from '@shared/types/tableEntry/kineticsMikronwood.types'
@@ -12,7 +12,7 @@ export async function updateKineticsMikronwoodCellPriceAsync(
 
   if (!isKineticsMikronwoodTableEntry(tableEntry)) return windowTableEntry
 
-  const { width, height, control, fascia } = tableEntry
+  const { width, height, control, fascia, butting } = tableEntry
   const holdDownBracket = tableEntry['hold down bracket']
 
   const updatedPrice = await getKineticsMikronwoodCostAsync(
@@ -22,6 +22,7 @@ export async function updateKineticsMikronwoodCellPriceAsync(
     control,
     fascia,
     holdDownBracket,
+    butting,
     'none'
   )
 

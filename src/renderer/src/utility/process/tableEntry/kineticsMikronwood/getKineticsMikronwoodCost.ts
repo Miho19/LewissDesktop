@@ -9,10 +9,6 @@ import { isKineticsMikronwoodPricingSchedule } from '@shared/types/pricing/kinet
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { TableEntryCost } from '@shared/types/tableEntry/TableEntry.types'
 
-// Butting blind 2.1 factor, does it apply to the entire blind
-// how does this work
-// calculate both blinds width / height cost ??? then 2.1 or 2.1 on one of them
-
 export async function getKineticsMikronwoodCostAsync(
   blindType: Blind,
   width: number,
@@ -20,6 +16,7 @@ export async function getKineticsMikronwoodCostAsync(
   control: string,
   fascia: string,
   holdDownBracket: string,
+  butting: string,
   factoryDiscount: FactoryDiscount
 ) {
   try {
@@ -32,6 +29,7 @@ export async function getKineticsMikronwoodCostAsync(
     const dimensionCost = getKineticsMikronwoodDimensionCost(
       width,
       height,
+      butting,
       factoryDiscount,
       pricingSchedule
     )

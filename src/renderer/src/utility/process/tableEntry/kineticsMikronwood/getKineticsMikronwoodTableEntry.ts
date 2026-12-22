@@ -58,6 +58,7 @@ export async function getKineticsMikronwoodTableEntryAsync(
     control,
     fascia,
     holdDownBracket,
+    leftBlindButting,
     'none'
   )
 
@@ -87,6 +88,9 @@ export async function getKineticsMikronwoodTableEntryAsync(
 
   const rightBlindWidth = width[1]
 
+  const rightBlindButting = getKineticsMikronwoodButtingString(blindCount, index, 'RHS')
+  const rightBlindChannel = leftEntry.channel > 0 ? leftEntry.channel + 1 : 0
+
   const rightBlindCost = await getKineticsMikronwoodCostAsync(
     blindType,
     rightBlindWidth,
@@ -94,14 +98,12 @@ export async function getKineticsMikronwoodTableEntryAsync(
     control,
     fascia,
     holdDownBracket,
+    rightBlindButting,
     'none'
   )
 
   if (typeof rightBlindCost === 'undefined')
     throw new Error(`${blindType} right blind cost is undefined`)
-
-  const rightBlindButting = getKineticsMikronwoodButtingString(blindCount, index, 'RHS')
-  const rightBlindChannel = leftEntry.channel > 0 ? leftEntry.channel + 1 : 0
 
   const rightEntry: KineticsMikronwoodTableEntry = {
     ...leftEntry,

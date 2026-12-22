@@ -1,6 +1,6 @@
 {
   "blindType": ["Kinetics Mikronwood 50mm Venetian"],
-  "buttingMultiplier": { "id": "buttingMultiplier", "name": "Butting Multiplier", "cost": 2.1 },
+  "buttingMultiplier": { "id": "buttingMultiplier", "name": "butting", "cost": 2.1 },
   "control": [
     { "id": "cord", "name": "Cord", "cost": 0 },
     { "id": "103172", "name": "Lithium-ion", "cost": 257 }

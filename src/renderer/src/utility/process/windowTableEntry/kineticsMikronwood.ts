@@ -62,6 +62,7 @@ export async function getKineticsMikronwoodWindowTableEntryListAsync(
     control,
     fascia,
     holdDownBracket,
+    leftButtingString,
     'none'
   )
 
@@ -107,7 +108,7 @@ export async function getKineticsMikronwoodWindowTableEntryNetPrice(
     if (!isKineticsMikronwoodTableEntry(tableEntry))
       throw new Error(`${roomId}:${windowId} incorrect spec type`)
 
-    const { width, height, control, fascia } = tableEntry
+    const { width, height, control, fascia, butting } = tableEntry
     const holdDownBracket = tableEntry['hold down bracket']
 
     const cost = await getKineticsMikronwoodCostAsync(
@@ -117,6 +118,7 @@ export async function getKineticsMikronwoodWindowTableEntryNetPrice(
       control,
       fascia,
       holdDownBracket,
+      butting,
       factoryDiscount
     )
 

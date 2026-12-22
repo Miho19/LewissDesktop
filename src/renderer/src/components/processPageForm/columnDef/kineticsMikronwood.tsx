@@ -3,11 +3,9 @@ import ProcessPageEditableCell from '@/components/processPageForm/columnDef/Proc
 import ProcessPageSelectValueCell from '@/components/processPageForm/columnDef/ProcessPageSelectValueCell'
 import { ProcessPageTableFeatures } from '@/components/processPageForm/ProcessPageTableUtility'
 import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions'
-import {
-  kineticsMikronwoodControlOption,
-  kineticsMikronwoodFasciaOption,
-  kineticsMikronwoodHoldDownBracketOption
-} from '@/utility/process/tableEntry/kineticsMikronwood'
+import { kineticsMikronwoodControlOption } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodControlCost'
+import { kineticsMikronwoodFasciaOption } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodFasciaCost'
+import { kineticsMikronwoodHoldDownBracketOption } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodHoldDownBracketCost'
 import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import { isKineticsMikronwoodTableEntry } from '@shared/types/tableEntry/kineticsMikronwood.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
