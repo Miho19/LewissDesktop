@@ -58,7 +58,6 @@ export async function getTableEntryListAsync(
 ) {
   const createFn = getTableEntryFunctionMap[blindType]
   if (typeof createFn === 'undefined') {
-    console.log(getTableEntryFunctionMap)
     throw new Error('Blind type does not have table entry creation function')
   }
 

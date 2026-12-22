@@ -34,7 +34,7 @@ describe('Project File Window Table Entry List', () => {
   it.each(input)(
     'should return a list of window table entry list of $blindType',
     async ({ blindType }) => {
-      const projectFile = getExampleProjectFile()
+      const projectFile = getExampleProjectFile(blindType)
 
       const result = await getProjectFileWindowTableEntryList(projectFile)
 

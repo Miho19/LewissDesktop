@@ -24,6 +24,8 @@ import { ProcessFile } from '@shared/types/process/Process.types'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
+import kineticsCellularProjectFile from './fixtures/project-file-kinetics-cellular.json'
+
 export function getWindowDisplayAndProjectFile(blindType: Blind) {
   const projectFile = getExampleProjectFile()
   const filteredList = getFilterWindowDisplay(blindType, projectFile)
@@ -31,9 +33,22 @@ export function getWindowDisplayAndProjectFile(blindType: Blind) {
   return { windowDisplayList: filteredList, projectFile }
 }
 
-export function getExampleProjectFile() {
-  const projectFile: ProjectFile = JSON.parse(JSON.stringify(exampleProjectFile))
-  return projectFile
+export function getExampleProjectFile(blindType?: Blind) {
+  if (blindType == null) {
+    const projectFile: ProjectFile = JSON.parse(JSON.stringify(exampleProjectFile))
+    return projectFile
+  }
+
+  let fileType: unknown
+  switch (blindType) {
+    case 'Kinetics 10mm Cellular Blind':
+      fileType = kineticsCellularProjectFile
+      break
+    default:
+      throw new Error(`blindType: ${blindType} does not have an unique file`)
+  }
+
+  return JSON.parse(JSON.stringify(fileType))
 }
 
 export function getExampleProcessFile(blindType: Blind): ProcessFile {
