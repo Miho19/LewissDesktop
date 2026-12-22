@@ -10,10 +10,12 @@ import {
 
 import {
   KineticsRollerControlOption,
-  KineticsRollerChainColour,
-  KineticsRollerChainLength
+  KineticsRollerChainColour
 } from '@/utility/process/tableEntry/kineticsRoller'
-import { kineticsDestructureControlString } from '@/utility/process/tableEntry/shared/kinetics'
+import {
+  KineticsControlLength,
+  kineticsDestructureControlString
+} from '@/utility/process/tableEntry/shared/kinetics'
 import { KineticsRollerRollOption } from '@shared/types/spec/kineticsRoller.types'
 import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
@@ -130,7 +132,7 @@ export const kineticsRollerProcessPageTableColumnDef = columnHelper.columns([
           {...props}
           selectOptions={getSelectItemList(
             props.cell.row.original.blindType,
-            KineticsRollerChainLength as readonly string[]
+            KineticsControlLength as readonly string[]
           )}
         />
       )

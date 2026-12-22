@@ -6,8 +6,6 @@ import { Line, ProcessFile } from '@shared/types/process/Process.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { Suspense, useRef } from 'react'
 
-// getWindowTableEntryListAsync
-
 type Props = {
   file: ProcessFile
   startProcess: (windowTableEntryList: WindowTableEntry[]) => void

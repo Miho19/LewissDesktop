@@ -7,10 +7,12 @@ import { WindowFormTableFeatures } from '@/components/windowTable/utility/featur
 import { capitalise } from '@/utility/general/capitalise'
 import {
   KineticsRollerChainColour,
-  KineticsRollerChainLength,
   KineticsRollerControlOption
 } from '@/utility/process/tableEntry/kineticsRoller'
-import { kineticsDestructureControlString } from '@/utility/process/tableEntry/shared/kinetics'
+import {
+  KineticsControlLength,
+  kineticsDestructureControlString
+} from '@/utility/process/tableEntry/shared/kinetics'
 
 import { Blind } from '@shared/types/blind/blind.types'
 import {
@@ -70,7 +72,7 @@ export const kineticsRollerWindowTableColumnDefinition = columnHelper.columns([
       if (!isKineticsRollerTableEntry(row.tableEntry)) return
       const controlString = row.tableEntry.control
       const controlObject = kineticsDestructureControlString(controlString)
-      if (typeof controlObject === 'undefined') return 'error'
+
       const { type } = controlObject
       return type
     },
@@ -139,7 +141,7 @@ export const kineticsRollerWindowTableColumnDefinition = columnHelper.columns([
           {...props}
           selectOptions={getSelectItemList(
             props.cell.row.original.blindType,
-            KineticsRollerChainLength as readonly string[]
+            KineticsControlLength as readonly string[]
           )}
         />
       )

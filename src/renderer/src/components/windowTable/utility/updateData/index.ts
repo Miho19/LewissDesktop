@@ -1,4 +1,4 @@
-import { kineticsRollerUpdateWindowTableEntry } from '@/components/windowTable/utility/updateData/kineticsRoller'
+import { kineticsUpdateWindowTableEntry } from '@/components/windowTable/utility/updateData/kinetics'
 import { Blind } from '@shared/types/blind/blind.types'
 import { UpdateWindowTableEntryFn, WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
@@ -16,11 +16,11 @@ export function updateWindowTableEntryData(
 }
 
 const updateDataMap: Record<Blind, UpdateWindowTableEntryFn> = {
-  'Kinetics 10mm Cellular Blind': windowTableEntryDefaultUpdate,
-  'Kinetics 20mm Cellular Blind': windowTableEntryDefaultUpdate,
-  'Kinetics Sunscreen Roller Blind': kineticsRollerUpdateWindowTableEntry,
-  'Kinetics Blockout Roller Blind': kineticsRollerUpdateWindowTableEntry,
-  'Kinetics Light Filtering Roller Blind': kineticsRollerUpdateWindowTableEntry,
+  'Kinetics 10mm Cellular Blind': kineticsUpdateWindowTableEntry,
+  'Kinetics 20mm Cellular Blind': kineticsUpdateWindowTableEntry,
+  'Kinetics Sunscreen Roller Blind': kineticsUpdateWindowTableEntry,
+  'Kinetics Blockout Roller Blind': kineticsUpdateWindowTableEntry,
+  'Kinetics Light Filtering Roller Blind': kineticsUpdateWindowTableEntry,
   "Lewis's 25mm Aluminium Venetian": windowTableEntryDefaultUpdate,
   "Lewis's 50mm Aluminium Venetian": windowTableEntryDefaultUpdate,
   "Lewis's 50mm Fauxwood Venetian": windowTableEntryDefaultUpdate,

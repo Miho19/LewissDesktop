@@ -5,6 +5,10 @@ import { ProcessPageTableFeatures } from '@/components/processPageForm/ProcessPa
 import { getSelectItemList } from '@/components/windowTable/utility/columnDefinitions'
 
 import { KineticsCellularControlOption } from '@/utility/process/tableEntry/kineticsCellular'
+import {
+  KineticsControlLength,
+  kineticsDestructureControlString
+} from '@/utility/process/tableEntry/shared/kinetics'
 import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import { isKineticsCellularTableEntry } from '@shared/types/tableEntry/kineticsCellular.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
@@ -39,17 +43,49 @@ export const kineticsCellularProcessPageTableColumnDef = columnHelper.columns([
   columnHelper.accessor(
     (row) => {
       if (!isKineticsCellularTableEntry(row.tableEntry)) return
-      return row.tableEntry.control
+      const controlString = row.tableEntry.control
+      const controlObject = kineticsDestructureControlString(controlString)
+      const { type } = controlObject
+      return type
     },
     {
-      id: 'control',
-      header: 'Control',
+      id: 'controlType',
+      header: 'Control Type',
+      size: 200,
+      minSize: 150,
+      maxSize: 300,
       cell: (props) => (
         <ProcessPageSelectValueCell
           {...props}
           selectOptions={getSelectItemList(
             props.cell.row.original.blindType,
-            KineticsCellularControlOption
+            KineticsCellularControlOption as readonly string[]
+          )}
+        />
+      )
+    }
+  ),
+
+  columnHelper.accessor(
+    (row) => {
+      if (!isKineticsCellularTableEntry(row.tableEntry)) return
+      const controlString = row.tableEntry.control
+      const controlObject = kineticsDestructureControlString(controlString)
+      const { length } = controlObject
+      return length
+    },
+    {
+      id: 'controlLength',
+      header: 'Control Length (mm)',
+      size: 200,
+      minSize: 150,
+      maxSize: 300,
+      cell: (props) => (
+        <ProcessPageSelectValueCell
+          {...props}
+          selectOptions={getSelectItemList(
+            props.cell.row.original.blindType,
+            KineticsControlLength as readonly string[]
           )}
         />
       )

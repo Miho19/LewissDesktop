@@ -2,6 +2,20 @@ import { isKineticsTableEntry, isKineticsTableEntryList } from '@shared/types/ta
 import { KineticsTableEntry, TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 
+export const KineticsControlLength = [
+  '500',
+  '750',
+  '1000',
+  '1250',
+  '1500',
+  '1750',
+  '2000',
+  '2250',
+  '2500',
+  '2750',
+  '3000'
+] as const
+
 export function getMaxRemote(entries: KineticsTableEntry[]) {
   if (!isKineticsTableEntryList(entries)) throw new Error(`Type error`)
   const max = entries.reduce((max, curr) => (curr.remote > max ? curr.remote : max), 0)
