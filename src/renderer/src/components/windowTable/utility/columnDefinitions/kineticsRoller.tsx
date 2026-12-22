@@ -8,9 +8,9 @@ import { capitalise } from '@/utility/general/capitalise'
 import {
   KineticsRollerChainColour,
   KineticsRollerChainLength,
-  KineticsRollerControlOption,
-  kineticsRollerDestructureControlString
+  KineticsRollerControlOption
 } from '@/utility/process/tableEntry/kineticsRoller'
+import { kineticsDestructureControlString } from '@/utility/process/tableEntry/shared/kinetics'
 
 import { Blind } from '@shared/types/blind/blind.types'
 import {
@@ -69,7 +69,7 @@ export const kineticsRollerWindowTableColumnDefinition = columnHelper.columns([
     (row) => {
       if (!isKineticsRollerTableEntry(row.tableEntry)) return
       const controlString = row.tableEntry.control
-      const controlObject = kineticsRollerDestructureControlString(controlString)
+      const controlObject = kineticsDestructureControlString(controlString)
       if (typeof controlObject === 'undefined') return 'error'
       const { type } = controlObject
       return type
@@ -96,7 +96,7 @@ export const kineticsRollerWindowTableColumnDefinition = columnHelper.columns([
     (row) => {
       if (!isKineticsRollerTableEntry(row.tableEntry)) return
       const controlString = row.tableEntry.control
-      const controlObject = kineticsRollerDestructureControlString(controlString)
+      const controlObject = kineticsDestructureControlString(controlString)
       if (typeof controlObject === 'undefined') return 'error'
       const { colour } = controlObject
       return colour
@@ -123,7 +123,7 @@ export const kineticsRollerWindowTableColumnDefinition = columnHelper.columns([
     (row) => {
       if (!isKineticsRollerTableEntry(row.tableEntry)) return
       const controlString = row.tableEntry.control
-      const controlObject = kineticsRollerDestructureControlString(controlString)
+      const controlObject = kineticsDestructureControlString(controlString)
       if (typeof controlObject === 'undefined') return 'error'
       const { length } = controlObject
       return length

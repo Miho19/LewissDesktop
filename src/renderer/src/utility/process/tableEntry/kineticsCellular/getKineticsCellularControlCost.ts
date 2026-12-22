@@ -1,10 +1,13 @@
 import { FREE_MOTORISATION_NET_PRICE, WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry'
+import { kineticsDestructureControlString } from '@/utility/process/tableEntry/shared/kinetics'
 import {
   isKineticsCellularPricingSchedule,
   KineticsCellularPricingSchedule
 } from '@shared/types/pricing/kineticsCellular.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import { WindowMeasurement } from '@shared/types/Project.types'
+import { KineticsCellularSpec } from '@shared/types/spec/kineticsCellular.types'
 
 export const KineticsCellularControlOption = ['cord', 'lithium-ion'] as const
 
@@ -17,11 +20,10 @@ export function getKineticsCellularControlCost(
     throw new Error('Kinetics Cellular Pricing Schedule required for control cost')
 
   if (!isControlValid(control)) throw new Error('Control input is invalid')
-  if (isControlCord(control)) return { cost: 0, netPrice: 0 }
+  if (kineticsCellularIsControlCord(control)) return { cost: 0, netPrice: 0 }
 
-  if (!isControlMotorised(control)) throw new Error('Control is neither cord or motorised')
-
-  const motorCost = getMotorCostObject(pricingSchedule).cost * WHOLESALE_RATE_MOTOR
+  const motorCost =
+    getKineticsCellularMotorCostObject(control, pricingSchedule).cost * WHOLESALE_RATE_MOTOR
 
   const netPrice = getMotorNetPrice(control, motorCost, factoryDiscount, pricingSchedule)
 
@@ -57,10 +59,17 @@ function getMotorNetPrice(
   return FREE_MOTORISATION_NET_PRICE + externalBatteryPackCostObject.cost * WHOLESALE_RATE_MOTOR
 }
 
-function getMotorCostObject(pricingSchedule: KineticsCellularPricingSchedule) {
+export function getKineticsCellularMotorCostObject(
+  control: string,
+  pricingSchedule: KineticsCellularPricingSchedule
+) {
+  const splitMotor = kineticsDestructureControlString(control)
+
+  const { type } = splitMotor
+
   const controlArray = pricingSchedule.control
   const motorCostObject = controlArray.find(
-    (c) => c.name.localeCompare('lithium-ion', undefined, { sensitivity: 'base' }) === 0
+    (c) => c.name.localeCompare(type, undefined, { sensitivity: 'base' }) === 0
   )
 
   if (typeof motorCostObject === 'undefined')
@@ -75,12 +84,18 @@ function isControlValid(control: string) {
   return true
 }
 
-function isControlCord(control: string) {
-  const controlAdjusted = control.trim().toLowerCase()
-  return controlAdjusted.localeCompare('cord', undefined, { sensitivity: 'base' }) === 0
+export function kineticsCellularIsControlCord(control: string) {
+  return control.trim().toLocaleLowerCase().includes('cord')
 }
 
-function isControlMotorised(control: string) {
-  const controlAdjusted = control.trim().toLowerCase()
-  return controlAdjusted.localeCompare('lithium-ion', undefined, { sensitivity: 'base' }) === 0
+export function getKineticsCellularControl(
+  spec: KineticsCellularSpec,
+  windowMeasurement: WindowMeasurement
+) {
+  const controlLength = windowMeasurement.controlLength || '1000'
+
+  const { motorisation } = spec
+  if (motorisation == null) return `Cord / white / ${controlLength}`
+
+  return `Lithium-ion / white / ${controlLength}`
 }

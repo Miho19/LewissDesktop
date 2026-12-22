@@ -4,6 +4,7 @@ import {
   WHOLESALE_RATE_MAIN,
   WHOLESALE_RATE_MOTOR
 } from '@/utility/process/tableEntry'
+import { kineticsDestructureControlString } from '@/utility/process/tableEntry/shared/kinetics'
 import {
   isKineticsRollerPricingSchedule,
   KineticsRollerPricingSchedule
@@ -84,9 +85,8 @@ function getMotorNetPrice(
 ) {
   if (factoryDiscount !== 'free motorisation') return motorCost
 
-  const splitMotor = kineticsRollerDestructureControlString(control)
-  if (typeof splitMotor === 'undefined')
-    throw new Error(`control: ${control} unable to split control string`)
+  const splitMotor = kineticsDestructureControlString(control)
+
   const { type } = splitMotor
 
   const typeQuery = type.trim().toLocaleLowerCase()
@@ -135,7 +135,7 @@ export function kineticsRollerIsChain(control: string) {
 }
 
 function getChainCost(control: string, pricingSchedule: KineticsRollerPricingSchedule) {
-  const splitChain = kineticsRollerDestructureControlString(control)
+  const splitChain = kineticsDestructureControlString(control)
 
   const { colour, length } = splitChain
   if (!isControlLengthValid(length)) throw new Error(`length: ${length} invalid chain length`)
@@ -159,21 +159,11 @@ function getChainCost(control: string, pricingSchedule: KineticsRollerPricingSch
   return (surcharge + baseCost.cost) * WHOLESALE_RATE_MAIN
 }
 
-export function kineticsRollerDestructureControlString(control: string): {
-  type: string
-  colour: string
-  length: string
-} {
-  const split = control.split('/').map((s) => s.trim())
-  if (split.length !== 3) throw new Error(`control: ${control} must split into three components`)
-  return { type: split[0], colour: split[1], length: split[2] }
-}
-
 export function getKineticsRollerMotorisationCostObject(
   control: string,
   pricingSchedule: KineticsRollerPricingSchedule
 ) {
-  const splitMotor = kineticsRollerDestructureControlString(control)
+  const splitMotor = kineticsDestructureControlString(control)
 
   const { type } = splitMotor
 

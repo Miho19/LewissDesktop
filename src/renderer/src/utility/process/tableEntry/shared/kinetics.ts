@@ -119,3 +119,13 @@ function splitKineticsButtingString(butting: string) {
     toIndex: split[1].toLocaleLowerCase().trim()
   }
 }
+
+export function kineticsDestructureControlString(control: string): {
+  type: string
+  colour: string
+  length: string
+} {
+  const split = control.split('/').map((s) => s.trim())
+  if (split.length !== 3) throw new Error(`control: ${control} must split into three components`)
+  return { type: split[0], colour: split[1], length: split[2] }
+}

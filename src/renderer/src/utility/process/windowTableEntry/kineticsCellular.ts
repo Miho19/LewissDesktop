@@ -50,7 +50,7 @@ export async function getKineticsCellularWindowTableEntryListAsync(
 
   const fabricName = fabric.name
 
-  const control = getKineticsCellularControl(spec)
+  const control = getKineticsCellularControl(spec, window)
 
   const sideChannelColour = getKineticsCellularSideChannelColour(spec)
 

@@ -9,11 +9,11 @@ import {
 } from '@/components/windowTable/utility/columnDefinitions'
 
 import {
-  kineticsRollerDestructureControlString,
   KineticsRollerControlOption,
   KineticsRollerChainColour,
   KineticsRollerChainLength
 } from '@/utility/process/tableEntry/kineticsRoller'
+import { kineticsDestructureControlString } from '@/utility/process/tableEntry/shared/kinetics'
 import { KineticsRollerRollOption } from '@shared/types/spec/kineticsRoller.types'
 import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
@@ -60,7 +60,7 @@ export const kineticsRollerProcessPageTableColumnDef = columnHelper.columns([
     (row) => {
       if (!isKineticsRollerTableEntry(row.tableEntry)) return
       const controlString = row.tableEntry.control
-      const controlObject = kineticsRollerDestructureControlString(controlString)
+      const controlObject = kineticsDestructureControlString(controlString)
       if (typeof controlObject === 'undefined') return 'error'
       const { type } = controlObject
       return type
@@ -87,7 +87,7 @@ export const kineticsRollerProcessPageTableColumnDef = columnHelper.columns([
     (row) => {
       if (!isKineticsRollerTableEntry(row.tableEntry)) return
       const controlString = row.tableEntry.control
-      const controlObject = kineticsRollerDestructureControlString(controlString)
+      const controlObject = kineticsDestructureControlString(controlString)
       if (typeof controlObject === 'undefined') return 'error'
       const { colour } = controlObject
       return colour
@@ -114,7 +114,7 @@ export const kineticsRollerProcessPageTableColumnDef = columnHelper.columns([
     (row) => {
       if (!isKineticsRollerTableEntry(row.tableEntry)) return
       const controlString = row.tableEntry.control
-      const controlObject = kineticsRollerDestructureControlString(controlString)
+      const controlObject = kineticsDestructureControlString(controlString)
       if (typeof controlObject === 'undefined') return 'error'
       const { length } = controlObject
       return length

@@ -1,12 +1,12 @@
 import { retrievePricingScheduleAsync } from '@/utility/process/pricingSchedule/retrievePricingSchedule'
 import {
   getKineticsRollerMotorisationCostObject,
-  kineticsRollerDestructureControlString,
   kineticsRollerIsChain
 } from '@/utility/process/tableEntry/kineticsRoller'
 import {
   getKineticsUpdatedButtingPreProcessing,
-  getKineticsUpdatedIndexPreProcessing
+  getKineticsUpdatedIndexPreProcessing,
+  kineticsDestructureControlString
 } from '@/utility/process/tableEntry/shared/kinetics'
 import { Blind } from '@shared/types/blind/blind.types'
 import {
@@ -45,7 +45,6 @@ async function getUpdatedControl(blindType: Blind, windowTableEntry: WindowTable
   })
 }
 
-// remove colour and length from motor option
 function adjustControlString(control: string, pricingSchedule: KineticsRollerPricingSchedule) {
   if (kineticsRollerIsChain(control)) {
     control = control.replaceAll('/', '-')
@@ -54,12 +53,9 @@ function adjustControlString(control: string, pricingSchedule: KineticsRollerPri
     return control
   }
 
-  const controlObject = kineticsRollerDestructureControlString(control)
-  if (typeof controlObject === 'undefined') return control
+  const controlObject = kineticsDestructureControlString(control)
 
   const motorCostObject = getKineticsRollerMotorisationCostObject(control, pricingSchedule)
-  if (typeof motorCostObject === 'undefined')
-    throw new Error(`control: ${control} was not found in Kinetics Roller Pricing Schedule`)
 
   return `${controlObject.type} - (${motorCostObject.id})`
 }

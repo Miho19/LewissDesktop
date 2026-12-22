@@ -11,6 +11,7 @@ import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
 import { BlindCount, Fit, WindowDisplay } from '@shared/types/WindowDisplay.types'
 import { getRemoteAndChannel } from '../shared/kinetics'
 import { getKineticsCellularCost } from './getKineticsCellularCost'
+import { getKineticsCellularControl } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularControlCost'
 
 export async function getKineticsCellularTableEntryAsync(
   blindType: Blind,
@@ -36,7 +37,7 @@ export async function getKineticsCellularTableEntryAsync(
 
   const fabricName = fabric.name
 
-  const control = getKineticsCellularControl(spec)
+  const control = getKineticsCellularControl(spec, windowMeasurement)
 
   const controlSide =
     (fit === 'inside' ? windowMeasurement.controlSide : windowMeasurement.outsideControlSide) ??
@@ -83,8 +84,6 @@ export async function getKineticsCellularTableEntryAsync(
     'net price': leftBlindCost.netPrice.toFixed(2)
   }
 
-  // `RHS / ${index}`
-
   if (blindCount !== 'butting') return [leftEntry]
 
   const rightBlindCost = await getKineticsCellularCost(
@@ -126,14 +125,6 @@ export function getKineticsCellularCombSize(blindType: Blind) {
     default:
       return 'Invalid'
   }
-}
-
-// move these functions into files associated with their cost
-export function getKineticsCellularControl(spec: KineticsCellularSpec) {
-  const { motorisation } = spec
-  if (motorisation == null) return 'Cord'
-
-  return 'Lithium-ion'
 }
 
 export function getKineticsCellularSideChannelColour(spec: KineticsCellularSpec) {
