@@ -7,11 +7,11 @@ import { getHeightIndex } from '@renderer/utility/process/tableEntry/shared/getH
 import { getWidthIndex } from '@renderer/utility/process/tableEntry/shared/getWidthIndex'
 import { getFabricOpacity } from '@renderer/utility/process/tableEntry/kineticsCellular/getKineticsCellularTableEntry'
 import { getToNearest } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
-import {
-  getFactoryDiscountPercentage,
-  WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import {
+  WHOLESALE_RATE_MAIN,
+  getFactoryDiscountPercentage
+} from '@/utility/process/tableEntry/factoryDiscount'
 
 export function getKineticsCellularDimensionCost(
   width: number,

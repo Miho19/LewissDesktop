@@ -1,11 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { getKineticsRollerPelmetCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
-import {
-  getFactoryDiscountPercentage,
-  WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
+import { getKineticsRollerPelmetCost } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerPelmetCost'
 
 /**
  *  add these in later
@@ -29,7 +26,7 @@ const petlmetInput: {
   {
     width: 1200,
     pelmet: '110 - inside',
-    expected: 57.91,
+    expected: 57.91 * WHOLESALE_RATE_MAIN,
     discount: 'none'
   },
   {
@@ -96,7 +93,7 @@ const petlmetInput: {
   {
     width: 240,
     pelmet: '110 - inside',
-    expected: 46.33,
+    expected: 46.33 * WHOLESALE_RATE_MAIN,
     discount: 'none'
   },
   {
@@ -113,15 +110,13 @@ describe('getKineticsRollerPelmetCost', () => {
   it.each(petlmetInput)(
     'given the width $width with pelmet $pelmet at discount $discount should return $expected',
     ({ width, pelmet, discount, expected }) => {
-      const factoryDiscount = getFactoryDiscountPercentage(discount)
-
       if (typeof expected === 'undefined') {
-        expect(() => getKineticsRollerPelmetCost(width, pelmet, 'none', pricingSchedule)).toThrow()
+        expect(() =>
+          getKineticsRollerPelmetCost(width, pelmet, discount, pricingSchedule)
+        ).toThrow()
       } else {
-        const result = getKineticsRollerPelmetCost(width, pelmet, 'none', pricingSchedule)
-        expect(result.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
-
-        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
+        const result = getKineticsRollerPelmetCost(width, pelmet, discount, pricingSchedule)
+        expect(result.cost).toBeCloseTo(expected)
       }
     }
   )

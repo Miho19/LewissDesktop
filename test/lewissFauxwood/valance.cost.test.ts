@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { getExampleAccessorySchedule } from '../utility'
 
 import { Blind } from '@shared/types/blind/blind.types'
-import { getLewissFauxwoodValanceCost } from '@/utility/process/tableEntry/lewissFauxwood'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
+import { getLewissFauxwoodValanceCost } from '@/utility/process/tableEntry/lewissFauxwood/getLewissFauxwoodValanceCost'
 
 type ValanceInput = {
   blindType: Blind

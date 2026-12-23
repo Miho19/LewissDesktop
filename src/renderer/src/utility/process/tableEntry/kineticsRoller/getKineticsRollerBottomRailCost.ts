@@ -5,11 +5,11 @@ import {
 } from '@shared/types/pricing/kineticsRoller.types'
 import { roundMeasurementUp } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
 import { KineticsRollerSpec } from '@shared/types/spec/kineticsRoller.types'
-import {
-  getFactoryDiscountPercentage,
-  WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import {
+  WHOLESALE_RATE_MAIN,
+  getFactoryDiscountPercentage
+} from '@/utility/process/tableEntry/factoryDiscount'
 
 export function getKineticsRollerBottomRailCost(
   width: number,

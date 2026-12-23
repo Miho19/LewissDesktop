@@ -8,7 +8,7 @@ import {
 import { getRoom } from '@/utility/process/windowDisplay/getRoom'
 import { getWindow } from '@/utility/process/windowDisplay/getWindow'
 import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
-import { getKineticsRollerTableEntryAsync } from '@renderer/utility/process/tableEntry/kineticsRoller'
+import { getKineticsRollerTableEntryAsync } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerTableEntry'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',

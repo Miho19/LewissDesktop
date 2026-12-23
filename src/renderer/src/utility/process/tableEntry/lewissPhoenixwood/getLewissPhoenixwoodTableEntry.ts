@@ -1,5 +1,5 @@
 import { capitalise } from '@/utility/general/capitalise'
-import { getLewissPhoenixwoodCostAsync } from '@/utility/process/tableEntry/lewissPhoenixwood'
+import { getLewissPhoenixwoodCostAsync } from '@/utility/process/tableEntry/lewissPhoenixwood/getLewissPhoenixwoodCost'
 import {
   getLewissVenetianControl,
   getLewissVenetianValance,

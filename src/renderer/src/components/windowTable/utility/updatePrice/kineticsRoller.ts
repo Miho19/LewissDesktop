@@ -1,4 +1,4 @@
-import { getKineticsRollerCostAsync } from '@/utility/process/tableEntry/kineticsRoller'
+import { getKineticsRollerCostAsync } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerCost'
 import { getSpecFromFile } from '@/utility/process/windowDisplay/getSpecFromFile'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import { ProjectFile } from '@shared/types/Project.types'

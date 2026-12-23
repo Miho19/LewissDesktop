@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { getKineticsMikronwoodDimensionCost } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodDimensionCost'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
 
 const dimensionInput: {
   width: number

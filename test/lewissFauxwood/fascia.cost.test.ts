@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 
 import { Blind } from '@shared/types/blind/blind.types'
-import { getLewissFauxwoodFasciaCost } from '@/utility/process/tableEntry/lewissFauxwood'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
+import { getLewissFauxwoodFasciaCost } from '@/utility/process/tableEntry/lewissFauxwood/getLewissFauxwoodFasciaCost'
 
 type Input = {
   blindType: Blind
@@ -35,7 +35,7 @@ const inputArray: Input[] = [
   {
     blindType: "Lewis's 50mm Fauxwood Venetian",
     fascia: 'fauxwood fascia',
-    expected: 8.4,
+    expected: 8.4 * WHOLESALE_RATE_MAIN,
     width: 1200
   },
   {

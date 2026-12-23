@@ -5,11 +5,11 @@ import {
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { KineticsCellularSideChannelColourOption } from '@shared/types/spec/kineticsCellular.types'
 import { roundMeasurementUp } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'
-import {
-  getFactoryDiscountPercentage,
-  WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import {
+  WHOLESALE_RATE_MAIN,
+  getFactoryDiscountPercentage
+} from '@/utility/process/tableEntry/factoryDiscount'
 
 export function getKineticsCellularSideChannelCost(
   height: number,

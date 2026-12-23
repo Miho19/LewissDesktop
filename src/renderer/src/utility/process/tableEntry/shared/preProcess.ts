@@ -1,5 +1,5 @@
 import { preProcessKineticsCellular } from '@/utility/process/tableEntry/kineticsCellular/preProcessKineticsCellular'
-import { preProcessKineticsRoller } from '@/utility/process/tableEntry/kineticsRoller'
+import { preProcessKineticsRoller } from '@/utility/process/tableEntry/kineticsRoller/preProcessKineticsRoller'
 import { Blind } from '@shared/types/blind/blind.types'
 import { WindowTableEntry, PreProcessFn } from '@shared/types/WindowTableEntry.types'
 

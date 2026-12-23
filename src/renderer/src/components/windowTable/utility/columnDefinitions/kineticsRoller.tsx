@@ -6,10 +6,6 @@ import SelectValueCell from '@/components/windowTable/utility/columnDefinitions/
 import { WindowFormTableFeatures } from '@/components/windowTable/utility/features'
 import { capitalise } from '@/utility/general/capitalise'
 import {
-  KineticsRollerChainColour,
-  KineticsRollerControlOption
-} from '@/utility/process/tableEntry/kineticsRoller'
-import {
   KineticsControlLength,
   kineticsDestructureControlString
 } from '@/utility/process/tableEntry/shared/kinetics'
@@ -30,6 +26,10 @@ import { ControlSideOption } from '@shared/types/spec/Spec.types'
 import { isKineticsRollerTableEntry } from '@shared/types/tableEntry/kineticsRoller.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { createColumnHelper } from '@tanstack/react-table'
+import {
+  KineticsRollerChainColour,
+  KineticsRollerControlOption
+} from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerControlCost'
 
 const columnHelper = createColumnHelper<WindowFormTableFeatures, WindowTableEntry>()
 

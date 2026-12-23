@@ -1,8 +1,8 @@
 import { retrievePricingScheduleAsync } from '@/utility/process/pricingSchedule/retrievePricingSchedule'
 import {
-  getKineticsRollerMotorisationCostObject,
-  kineticsRollerIsChain
-} from '@/utility/process/tableEntry/kineticsRoller'
+  kineticsRollerIsChain,
+  getKineticsRollerMotorisationCostObject
+} from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerControlCost'
 import {
   getKineticsUpdatedButtingPreProcessing,
   getKineticsUpdatedIndexPreProcessing,

@@ -1,7 +1,7 @@
 import {
-  getFactoryDiscountPercentage,
-  WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+  WHOLESALE_RATE_MAIN,
+  getFactoryDiscountPercentage
+} from '@/utility/process/tableEntry/factoryDiscount'
 import { isKineticsCellularPricingSchedule } from '@shared/types/pricing/kineticsCellular.types'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'

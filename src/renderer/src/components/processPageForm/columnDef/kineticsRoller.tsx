@@ -7,11 +7,10 @@ import {
   getKineticsRollerBracketSelectItemList,
   getKineticsRollerGetBottomRailSelectItemList
 } from '@/components/windowTable/utility/columnDefinitions/kineticsRoller'
-
 import {
-  KineticsRollerControlOption,
-  KineticsRollerChainColour
-} from '@/utility/process/tableEntry/kineticsRoller'
+  KineticsRollerChainColour,
+  KineticsRollerControlOption
+} from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerControlCost'
 import {
   KineticsControlLength,
   kineticsDestructureControlString

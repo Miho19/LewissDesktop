@@ -10,8 +10,8 @@ import { getRoom } from '@/utility/process/windowDisplay/getRoom'
 import { getWindow } from '@/utility/process/windowDisplay/getWindow'
 
 import type { Blind } from '@shared/types/blind/blind.types'
-import { getLewisPhoenixwoodTableEntryAsync } from '@/utility/process/tableEntry/lewissPhoenixwood'
 import { isLewissPhoenixwoodTableEntry } from '@shared/types/tableEntry/lewissPhoenixwood.types'
+import { getLewisPhoenixwoodTableEntryAsync } from '@/utility/process/tableEntry/lewissPhoenixwood/getLewissPhoenixwoodTableEntry'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',

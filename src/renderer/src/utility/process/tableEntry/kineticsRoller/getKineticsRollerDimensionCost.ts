@@ -1,7 +1,7 @@
 import {
-  getFactoryDiscountPercentage,
-  WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+  WHOLESALE_RATE_MAIN,
+  getFactoryDiscountPercentage
+} from '@/utility/process/tableEntry/factoryDiscount'
 import { getHeightIndex } from '@renderer/utility/process/tableEntry/shared/getHeightIndex'
 import { getWidthIndex } from '@renderer/utility/process/tableEntry/shared/getWidthIndex'
 import { getToNearest } from '@renderer/utility/process/tableEntry/shared/roundMeasurementUp'

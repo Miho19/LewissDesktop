@@ -1,7 +1,7 @@
 import {
-  FREE_MOTORISATION_NET_PRICE,
-  WHOLESALE_RATE_MOTOR
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+  WHOLESALE_RATE_MOTOR,
+  FREE_MOTORISATION_NET_PRICE
+} from '@/utility/process/tableEntry/factoryDiscount'
 import {
   isKineticsMikronwoodPricingSchedule,
   KineticsMikronwoodPricingSchedule

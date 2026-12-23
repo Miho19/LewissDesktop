@@ -1,4 +1,4 @@
-import { getSantaFeShutterFlushBoltCost } from '@renderer/utility/process/tableEntry/santaFeShutter'
+import { getSantaFeShutterFlushBoltCost } from '@/utility/process/tableEntry/santaFeShutter/getSantaFeShutterFlushBoltCost'
 import { getExamplePricingSchedule } from '../utility'
 import { describe, expect, it } from 'vitest'
 

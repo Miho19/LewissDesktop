@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { getSantaFeShutterControlCost } from '@renderer/utility/process/tableEntry/santaFeShutter'
+import { getSantaFeShutterControlCost } from '@/utility/process/tableEntry/santaFeShutter/getSantaFeShutterControlCost'
 
 const controlInput: {
   control: string

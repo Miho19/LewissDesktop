@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import { getKineticsCellularControlCost } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularControlCost'
 import {
   FREE_MOTORISATION_NET_PRICE,
   WHOLESALE_RATE_MOTOR
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
-import { FactoryDiscount } from '@shared/types/process/Discount.types'
-import { getKineticsCellularControlCost } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularControlCost'
+} from '@/utility/process/tableEntry/factoryDiscount'
 
 const controlInput: {
   control: string

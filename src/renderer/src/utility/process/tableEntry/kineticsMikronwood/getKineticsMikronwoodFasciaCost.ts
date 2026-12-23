@@ -1,7 +1,7 @@
 import {
   getFactoryDiscountPercentage,
   WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+} from '@/utility/process/tableEntry/factoryDiscount'
 import {
   isKineticsMikronwoodPricingSchedule,
   KineticsMikronwoodPricingSchedule

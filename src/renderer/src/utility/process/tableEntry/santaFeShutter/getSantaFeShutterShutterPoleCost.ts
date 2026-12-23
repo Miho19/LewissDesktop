@@ -1,4 +1,4 @@
-import { getSantaFeAccessoryCost } from '@/utility/process/tableEntry/santaFeShutter'
+import { getSantaFeAccessoryCost } from '@/utility/process/tableEntry/santaFeShutter/getSantaFeAccessoryCost'
 import { PricingSchedule } from '@shared/types/pricing/pricingSchedule.types'
 import { isSantaFeShutterPricingSchedule } from '@shared/types/pricing/santaFeShutter.types'
 

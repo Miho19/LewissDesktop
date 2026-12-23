@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { getKineticsRollerBottomRailCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
+import { getKineticsRollerBottomRailCost } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerBottomRailCost'
 
 // add in test cases for surcharge custom colours
 const bottomRailInput: {

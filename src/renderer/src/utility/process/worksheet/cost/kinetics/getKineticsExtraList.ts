@@ -1,7 +1,6 @@
 import { isKineticsAccessorySchedule } from '@shared/types/pricing/kineticsAccessories.types'
 import { Extra } from '@shared/types/worksheet/Cost.types'
 import { retrieveAccessorySchedule } from '@renderer/utility/process/pricingSchedule/retrievePricingSchedule'
-import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { ProcessFile } from '@shared/types/process/Process.types'
 import {
@@ -11,6 +10,7 @@ import {
 import { ProjectFile } from '@shared/types/Project.types'
 import { WindowTableEntry } from '@shared/types/WindowTableEntry.types'
 import { isKineticsTableEntryList } from '@shared/types/tableEntry/kinetics'
+import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry/factoryDiscount'
 
 // as per email, extras are not effected by factory discounts
 export async function getKineticsExtraListAsync(

@@ -1,12 +1,10 @@
 import { capitalise } from '@/utility/general/capitalise'
-import {
-  getKineticsRollerBottomRail,
-  getKineticsRollerButting,
-  getKineticsRollerControl,
-  getKineticsRollerCostAsync,
-  getKineticsRollerPelmet
-} from '@/utility/process/tableEntry/kineticsRoller'
 import { getKineticsRollerBracket } from '@/utility/process/tableEntry/kineticsRoller/getKineticsBracketCost'
+import { getKineticsRollerBottomRail } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerBottomRailCost'
+import { getKineticsRollerControl } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerControlCost'
+import { getKineticsRollerCostAsync } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerCost'
+import { getKineticsRollerPelmet } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerPelmetCost'
+import { getKineticsRollerButting } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerTableEntry'
 import { getBlindCountDisplay } from '@/utility/process/windowDisplay/getBlindCountDisplay'
 import { getSpecFromFile } from '@/utility/process/windowDisplay/getSpecFromFile'
 import { windowTableEntryThrowError } from '@/utility/process/windowTableEntry/windowTableEntryThrowError'

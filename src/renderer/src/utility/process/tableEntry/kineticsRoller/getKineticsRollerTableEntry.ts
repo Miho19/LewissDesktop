@@ -10,7 +10,7 @@ import { getKineticsRollerCostAsync } from '@renderer/utility/process/tableEntry
 import { getKineticsRollerPelmet } from '@renderer/utility/process/tableEntry/kineticsRoller/getKineticsRollerPelmetCost'
 import { getKineticsRollerControl } from '@renderer/utility/process/tableEntry/kineticsRoller/getKineticsRollerControlCost'
 import { getKineticsRollerBracket } from '@/utility/process/tableEntry/kineticsRoller/getKineticsBracketCost'
-import { getKineticsRollerBottomRail } from '@/utility/process/tableEntry/kineticsRoller'
+import { getKineticsRollerBottomRail } from '@/utility/process/tableEntry/kineticsRoller/getKineticsRollerBottomRailCost'
 
 export async function getKineticsRollerTableEntryAsync(
   blindType: Blind,

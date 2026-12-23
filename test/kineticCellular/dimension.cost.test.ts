@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
+import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import { getKineticsCellularDimensionCost } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularDimensionCost'
 import {
   getFactoryDiscountPercentage,
   WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
-import { FactoryDiscount } from '@shared/types/process/Discount.types'
-import { getKineticsCellularDimensionCost } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularDimensionCost'
+} from '@/utility/process/tableEntry/factoryDiscount'
 
 const dimensionInput: {
   width: number

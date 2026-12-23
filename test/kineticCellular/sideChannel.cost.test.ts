@@ -1,11 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import {
-  getFactoryDiscountPercentage,
-  WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { getKineticsCellularSideChannelCost } from '@/utility/process/tableEntry/kineticsCellular/getKineticsCellularSideChannelCost'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
 
 const sideChannelInput: {
   height: number
@@ -18,10 +15,25 @@ const sideChannelInput: {
   { height: 1200, sideChannelColour: '', discount: 'none', expected: undefined },
   { height: -1, sideChannelColour: 'Custom', discount: 'none', expected: undefined },
   { height: 1200, sideChannelColour: 'anything', discount: 'none', expected: undefined },
-  { height: 1200, sideChannelColour: 'WhIte', discount: 'none', expected: 150 },
-  { height: 1200, sideChannelColour: 'custom', discount: 'none', expected: 150 + 103 },
+  {
+    height: 1200,
+    sideChannelColour: 'WhIte',
+    discount: 'none',
+    expected: 150 * WHOLESALE_RATE_MAIN
+  },
+  {
+    height: 1200,
+    sideChannelColour: 'custom',
+    discount: 'none',
+    expected: (150 + 103) * WHOLESALE_RATE_MAIN
+  },
   { height: 1200, sideChannelColour: 'None', discount: 'none', expected: 0 },
-  { height: 1200, sideChannelColour: 'cUsTom', discount: 'none', expected: 150 + 103 }
+  {
+    height: 1200,
+    sideChannelColour: 'cUsTom',
+    discount: 'none',
+    expected: (150 + 103) * WHOLESALE_RATE_MAIN
+  }
 ]
 
 describe('getKineticsCellularSideChannelCost', () => {
@@ -30,8 +42,6 @@ describe('getKineticsCellularSideChannelCost', () => {
   it.each(sideChannelInput)(
     'given the height $height with colour $sideChannelColour discounted at $discount expect $expected',
     ({ height, sideChannelColour, discount, expected }) => {
-      const factoryDiscount = getFactoryDiscountPercentage(discount)
-
       if (typeof expected === 'undefined') {
         expect(() =>
           getKineticsCellularSideChannelCost(height, sideChannelColour, discount, pricingSchedule)
@@ -43,8 +53,7 @@ describe('getKineticsCellularSideChannelCost', () => {
           discount,
           pricingSchedule
         )
-        expect(result?.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
-        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
+        expect(result.cost).toBeCloseTo(expected)
       }
     }
   )

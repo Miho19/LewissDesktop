@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { getLewissAluminiumDimensionCost } from '@/utility/process/tableEntry/lewissAluminium'
 import { Blind } from '@shared/types/blind/blind.types'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
+import { getLewissAluminiumDimensionCost } from '@/utility/process/tableEntry/lewissAluminium/getLewissAluminiumDimensionCost'
 
 type TestInput = {
   blindType: Blind

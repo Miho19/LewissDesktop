@@ -1,4 +1,4 @@
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
 import { getWidthIndex } from '@/utility/process/tableEntry/shared/getWidthIndex'
 import {
   getToNearest,

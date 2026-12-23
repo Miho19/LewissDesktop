@@ -7,8 +7,8 @@ import {
 } from '../utility'
 import { getRoom } from '@/utility/process/windowDisplay/getRoom'
 import { getWindow } from '@/utility/process/windowDisplay/getWindow'
-import { getSantaFeShutterTableEntryAsync } from '@renderer/utility/process/tableEntry/santaFeShutter'
 import { isSantaFeShutterTableEntry } from '@shared/types/tableEntry/santaFeShutter.types'
+import { getSantaFeShutterTableEntryAsync } from '@/utility/process/tableEntry/santaFeShutter/getSantaFeShutterTableEntry'
 
 vi.mock(
   '@renderer/utility/process/pricingSchedule/retrievePricingSchedule',

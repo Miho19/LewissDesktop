@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
-import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
 import { getKineticsMikronwoodControlCost } from '@/utility/process/tableEntry/kineticsMikronwood/getKineticsMikronwoodControlCost'
+import { WHOLESALE_RATE_MOTOR } from '@/utility/process/tableEntry/factoryDiscount'
 
 const controlInput: {
   control: string

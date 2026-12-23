@@ -1,7 +1,7 @@
-import { getSantaFeShutterTrackCost } from '@renderer/utility/process/tableEntry/santaFeShutter'
 import { getExamplePricingSchedule } from '../utility'
 import { describe, expect, it } from 'vitest'
 import { SantaFeShutterTrack } from '@shared/types/spec/santaFe.types'
+import { getSantaFeShutterTrackCost } from '@/utility/process/tableEntry/santaFeShutter/getSantaFeShutterTrackCost'
 
 const controlInput: {
   width: number
