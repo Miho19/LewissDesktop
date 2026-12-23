@@ -1,12 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsRollerControlCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
-import {
-  FREE_MOTORISATION_NET_PRICE,
-  WHOLESALE_RATE_MAIN,
-  WHOLESALE_RATE_MOTOR
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import {
+  WHOLESALE_RATE_MAIN,
+  WHOLESALE_RATE_MOTOR,
+  FREE_MOTORISATION_NET_PRICE
+} from '@/utility/process/tableEntry/factoryDiscount'
 
 // need to add net price test
 

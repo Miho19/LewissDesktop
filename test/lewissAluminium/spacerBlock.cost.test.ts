@@ -3,7 +3,7 @@ import { getExampleAccessorySchedule } from '../utility'
 
 import { Blind } from '@shared/types/blind/blind.types'
 import { getLewissVenetianSpacerBlockCost } from '@/utility/process/tableEntry/shared/venetian'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
 
 type SpacerBlockInput = {
   blindType: Blind

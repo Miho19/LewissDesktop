@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import jsonProjectFile from '../fixtures/project-file-kinetics-roller-butting.json'
 import { ProjectFile } from '@shared/types/Project.types'
 import { getWindowDisplayList } from '@/utility/process/windowDisplay/getWindowDisplayList'
-import { getTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+import { getProjectFileTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { getExamplePricingSchedule, getExampleAccessorySchedule } from '../utility'
 import { TableEntry } from '@shared/types/tableEntry/TableEntry.types'
@@ -42,7 +42,11 @@ describe('Kinetics Roller Table Entry Butting', () => {
     expect(windowDisplayList).toBeDefined()
     expect(windowDisplayList.length).toBe(2)
 
-    const tableEntryList = await getTableEntryListAsync(blindType, windowDisplayList, projectFile)
+    const tableEntryList = await getProjectFileTableEntryListAsync(
+      blindType,
+      windowDisplayList,
+      projectFile
+    )
     expect(tableEntryList.length).toBe(4)
   })
 
@@ -72,7 +76,12 @@ describe('Kinetics Roller Table Entry Butting', () => {
       entries.push(newEntry)
     }
 
-    await getTableEntryListAsync(blindType, windowDisplayList, projectFile, createWindowTableEntry)
+    await getProjectFileTableEntryListAsync(
+      blindType,
+      windowDisplayList,
+      projectFile,
+      createWindowTableEntry
+    )
     expect(entries.length).toBe(4)
   })
 })

@@ -3,7 +3,7 @@ import { getExamplePricingSchedule } from '../utility'
 
 import { Blind } from '@shared/types/blind/blind.types'
 import { getLewissFauxwoodFasciaCost } from '@/utility/process/tableEntry/lewissFauxwood'
-import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
 
 type Input = {
   blindType: Blind
@@ -29,7 +29,7 @@ const inputArray: Input[] = [
   {
     blindType: "Lewis's 50mm Fauxwood Venetian",
     fascia: 'Fauxwood Fascia',
-    expected: 8.4,
+    expected: 8.4 * WHOLESALE_RATE_MAIN,
     width: 1200
   },
   {
@@ -70,7 +70,7 @@ describe('getLewissFauxwoodFasciaCost', () => {
       if (typeof expected === 'undefined') {
         expect(result).toBeUndefined()
       } else {
-        expect(result).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
+        expect(result).toBeCloseTo(expected)
       }
     }
   )

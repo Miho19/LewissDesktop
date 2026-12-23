@@ -1,11 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { getExamplePricingSchedule } from '../utility'
 import { getKineticsRollerBottomRailCost } from '@renderer/utility/process/tableEntry/kineticsRoller'
-import {
-  getFactoryDiscountPercentage,
-  WHOLESALE_RATE_MAIN
-} from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { FactoryDiscount } from '@shared/types/process/Discount.types'
+import { WHOLESALE_RATE_MAIN } from '@/utility/process/tableEntry/factoryDiscount'
 
 // add in test cases for surcharge custom colours
 const bottomRailInput: {
@@ -94,7 +91,7 @@ const bottomRailInput: {
     width: 1200,
     bottomRailType: 'deluxe',
     bottomRailColour: 'black',
-    expected: 15.6,
+    expected: 15.6 * WHOLESALE_RATE_MAIN,
     discount: 'none'
   }
 ]
@@ -105,17 +102,16 @@ describe('getKineticsRollerBottomRailCost', () => {
   it.each(bottomRailInput)(
     'given the width $width with bottom rail $bottomRailType - $bottomRailColour at discount $discount should return $expected',
     ({ width, bottomRailType, bottomRailColour, discount, expected }) => {
-      const factoryDiscount = getFactoryDiscountPercentage(discount)
       const bottomRail = `${bottomRailType} - ${bottomRailColour}`
 
       if (typeof expected === 'undefined') {
         expect(() =>
-          getKineticsRollerBottomRailCost(width, bottomRail, 'none', pricingSchedule)
+          getKineticsRollerBottomRailCost(width, bottomRail, discount, pricingSchedule)
         ).toThrow()
       } else {
-        const result = getKineticsRollerBottomRailCost(width, bottomRail, 'none', pricingSchedule)
-        expect(result.cost).toBeCloseTo(expected * WHOLESALE_RATE_MAIN)
-        expect(result.netPrice).toBeCloseTo(expected * WHOLESALE_RATE_MAIN * factoryDiscount)
+        const result = getKineticsRollerBottomRailCost(width, bottomRail, discount, pricingSchedule)
+        expect(result.cost).toBeCloseTo(expected)
+        expect(result.netPrice).toBeCloseTo(expected)
       }
     }
   )

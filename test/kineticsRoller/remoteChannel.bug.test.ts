@@ -4,7 +4,7 @@ import { ProjectFile } from '@shared/types/Project.types'
 import { getWindowDisplayList } from '@/utility/process/windowDisplay/getWindowDisplayList'
 import { Blind } from '@shared/types/blind/blind.types'
 import { getExamplePricingSchedule, getExampleAccessorySchedule } from '../utility'
-import { getTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
+import { getProjectFileTableEntryListAsync } from '@/utility/process/tableEntry/getProjectFileTableEntryList'
 import { isKineticsRollerTableEntryList } from '@shared/types/tableEntry/kineticsRoller.types'
 
 // for this specfic file
@@ -47,7 +47,7 @@ describe('Kinetics Roller Remote Channel Bug Fix', () => {
   it('should return a list of table entry with lithium-ion entries having a remote and channel', async () => {
     const list = getWindowDisplayList(projectFile)
 
-    const tableEntryList = await getTableEntryListAsync(blindType, list, projectFile)
+    const tableEntryList = await getProjectFileTableEntryListAsync(blindType, list, projectFile)
 
     expect(tableEntryList).toBeDefined()
     expect(tableEntryList.length).toBeGreaterThan(0)
